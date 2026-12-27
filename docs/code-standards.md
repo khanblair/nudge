@@ -20,7 +20,7 @@ See [project-structure.md](project-structure.md).
 
 ## Styling
 
-Use values from `src/theme/tokens.ts`. No raw colours, sizes or radii in components. `StyleSheet` only.
+Components take colours, type, spacing, radius and touch size from `useTheme()` or `useStyles()` in `src/theme/use-theme.ts`, not from `tokens.ts`, so palettes and sizes can change. No raw colours in components. `StyleSheet` only.
 
 ## Testing and coverage
 

@@ -25,6 +25,7 @@ Not applicable: one user, no roles or agent permission modes. Android permission
 | Exact alarm: `USE_EXACT_ALARM` (Android 13+), `SCHEDULE_EXACT_ALARM` (Android 12) | On-time nudges | Declared by the app; on Android 12 the owner may need to allow it in system settings | Times become approximate |
 | Start after reboot | Keep nudges scheduled | Added by the library | None |
 | Internet | AI requests | Normal permission | AI off |
+| Added by libraries | Vibration, network state, wake lock, biometric (secure storage), push receive, install referrer and launcher badge permissions | Not asked; none is a runtime prompt | None |
 | Calendar (later) | Slots and events | When turned on | Feature off |
 
 ## Secrets and credential storage
@@ -32,11 +33,11 @@ Not applicable: one user, no roles or agent permission modes. Android permission
 - The AI key is stored only in secure storage (Android Keystore backed), one entry per provider, never in SQLite, logs, backups, crash text or the repository.
 - A key is bound to the host it was entered for. Changing the URL to another host asks for the key again.
 - The key field is masked after saving.
-- The Android signing keystore is held by EAS on the `khanblair` Expo account. CI needs no secrets in v1.
+- The Android signing keystore is held by EAS on the `khanblair` Expo account. The release workflow needs one repository secret, `EXPO_TOKEN`, to read that keystore; only tag builds use it.
 
 ## Network exposure and remote access
 
-Nudge opens no port and accepts no connections. Remote access: not applicable. Outgoing calls go only to the chosen AI URL and, if the update check is on, to `api.github.com`, both over HTTPS; `http://` URLs are refused. No analytics, ads or crash service in v1.
+Nudge opens no port and accepts no connections. Remote access: not applicable. Outgoing calls go only to the chosen AI URL and, for the update check (daily if on, or by button), to `api.github.com`, both over HTTPS; `http://` URLs are refused. When a typed AI address cannot be reached, one request with no key or data goes to the provider's own address, to tell no network from a wrong address. No analytics, ads or crash service in v1.
 
 ## Webhook verification
 
@@ -64,7 +65,7 @@ The Android app sandbox holds all data. No storage permission is requested in v1
 - Add libraries only by the rules in [library-docs.md](library-docs.md). Commit `bun.lock`.
 - Before installing, check the exact package name on the registry and its repository, to avoid made-up or look-alike names.
 - Run the dependency audit in CI. Do not run install scripts from unknown packages.
-- Every APK is signed with the one EAS keystore (see [development.md](development.md)). Install only APKs from the project's own EAS builds. Over-the-air updates are not used in v1.
+- Every APK is signed with the one EAS keystore (see [development.md](development.md)). Install only APKs from the project's own EAS builds or GitHub releases. Over-the-air updates are not used in v1.
 
 ## Data privacy and retention
 

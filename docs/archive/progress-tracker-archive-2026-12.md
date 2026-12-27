@@ -1,0 +1,29 @@
+# Nudge: progress tracker archive, 2026-12
+
+## Decisions log
+| Date | Decision | Reason | Docs |
+| --- | --- | --- | --- |
+| 2026-12-27 | Android, Expo, local data, no backend | Owner | overview |
+| 2026-12-27 | Weekly targets and streak; AI, pack and own ideas | Owner | scope |
+| 2026-12-27 | DeepSeek and OpenRouter; EAS APK; public repo | Owner | overview |
+| 2026-12-27 | Target 2, times 09:00, 19:00, 20:00, 80% rule, pace formula | Default, accepted by "go with suggested" | scope |
+| 2026-12-27 | Exact alarms, 30-day nudge window, key bound to host, Auto Backup off | Default, not confirmed | architecture, security |
+| 2026-12-27 | Daily reminder continues after targets are met, as "Week done" | Default, not confirmed; a daily message was asked for | scope |
+| 2026-12-27 | EAS builds under the `khanblair` account only | Owner | development |
+| 2026-12-27 | Ship 10 palettes and appearance settings in v1 | Owner | tokens, scope |
+| 2026-12-27 | Default palette Paper orange, size steps, 1.6 text cap | Default, not confirmed | tokens |
+| 2026-12-27 | App font choice and an extra small size | Owner | tokens, scope |
+| 2026-12-27 | v1 adds reminder buttons, snooze, AI test, fill-ins, autosave, share in, shortcuts, improve, update check, search, haptics | Owner | scope, plan |
+| 2026-12-27 | iOS look and feel on Android; Inter as default font | Owner; font by default | tokens, rules |
+| 2026-12-27 | Build in the order of the design screens; reminders before calendar and stats | Owner | plan |
+| 2026-12-27 | Solid tab bar until blur is added; a past day in the week strip adds a past post | Default, not confirmed | tokens, scope |
+| 2026-12-27 | Intro slides are in v1; entrances play once, ambient motion loops | Owner; motion by default | scope |
+| 2026-12-27 | Added `docs/` (no code yet) |
+| 2026-12-27 | Created all docs; they replace `DESIGN.md` |
+| 2026-12-27 | Added palettes and appearance settings (F11, T1.6) |
+| 2026-12-27 | Added F12 to F19 and their tasks |
+| 2026-12-27 | Budgets, code limits, coverage floor, cut order, package id | Default, not confirmed | architecture, standards, plan |
+| 2026-12-27 | Added `.gitignore`; removed `DESIGN.md`, `QUESTIONS.md`, `form/` |
+| 2026-12-27 | iOS look rules, type scale, components |
+| 2026-12-27 | Each platform shows its own logo (Font Awesome brands), in one theme colour | Owner asked for proper icons; one colour by default | tokens |
+| 2026-12-27 | Removed stale file names from structure and T0.1 |

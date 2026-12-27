@@ -42,7 +42,7 @@ Nudge is an Android app for one person. It suggests what to post, reminds you to
 
 | Feature | In one line |
 | --- | --- |
-| Setup | Platforms, niches, targets, times |
+| Intro and setup | Four slides, then platforms, niches, targets, times |
 | Logging | One tap, link or note, backfill, undo, haptics |
 | Home | Posts left, days left, streak, icon shortcuts |
 | Calendar and Stats | Gaps, counts, history |

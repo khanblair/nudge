@@ -16,7 +16,7 @@ Check this file first. A new library needs: a clear need, recent releases and an
 | Data | expo-sqlite | 58 | Database | Built in, offline |
 | Secrets | expo-secure-store | 58 | AI key | Keystore backed |
 | Nudges | expo-notifications | 58 | Local notifications | Schedules dated alarms |
-| Look | expo-blur | 58 | Translucent bars | Official; needs `BlurTargetView` on Android |
+| Look | expo-blur (not installed yet) | 58 | Translucent bars | Official; needs `BlurTargetView` on Android |
 | Motion | react-native-reanimated, react-native-gesture-handler | SDK set | Springs, sheets, swipes, wheel | In the Expo template |
 | Ideas | expo-clipboard | 58 | Copy text | Official |
 | Ideas | expo-share-intent | 9 | Receive shared text | Community, MIT, supports SDK 58 |
@@ -27,6 +27,7 @@ Check this file first. A new library needs: a clear need, recent releases and an
 | Dates | date-fns | 4 | Week and month maths | Pure functions |
 | Icons | lucide-react-native | 1 | Icons | One consistent set |
 | Icons | react-native-svg | 15 | Needed by icons | Expo supported |
+| Icons | @fortawesome/free-brands-svg-icons | 7 | Platform logos, drawn with react-native-svg | Has all six; icons CC BY 4.0, code MIT |
 | Font | expo-font, @expo-google-fonts/* (bricolage-grotesque, inter, dm-sans, manrope, nunito, space-grotesk, lora, atkinson-hyperlegible, jetbrains-mono) | 58, 0.4 | User-chosen fonts | Bundled, offline |
 | Later | expo-file-system, expo-document-picker | 58 | Backup and import | Official |
 | Later | expo-calendar | 58 | Phone calendar | Official |
@@ -42,6 +43,8 @@ Packages the Expo template and these libraries require (for example navigation p
 | expo-notifications | Create the channel before asking permission on Android 13+; check exact alarm permission | Assuming exact time without it |
 | expo-sqlite | Use parameters and transactions | Building SQL from strings |
 | expo-secure-store | Store only small secrets | Using it as a database |
+| expo-share-intent | Keep `disableIOS: true` in `app.json`; without an `ios` section prebuild fails | Using it in Expo Go |
+| @expo-google-fonts/* | Import one weight by its path, such as `inter/400Regular` | Importing the package root, which bundles every weight |
 | zod | `safeParse` outside data | Casting with `as` |
 | date-fns | Pass `weekStartsOn` from settings | UTC dates for local days |
 | expo-calendar | Test in a development build | Expecting it in Expo Go |

@@ -6,11 +6,12 @@ Nudge looks and feels like an iOS app, although it runs on Android: large titles
 
 ## Colors
 
-The user picks one of ten palettes in Settings. Default: Paper orange (default, not confirmed). Every palette has the same tokens in light and dark. `src/theme/palettes.ts` (planned) becomes the source once it exists. Mockup: `design/home-colors.html`, local only.
+The user picks one of ten palettes in Settings. Default: Paper orange (default, not confirmed). Every palette has the same tokens in light and dark. `src/theme/palettes.ts` is the source in code; change both together. Design board: `design/Nudge design board.html`, local only.
 
 | Token | Use |
 | --- | --- |
-| `bg`, `surface` | Screen; cards, sheets, tab bar |
+| `bg`, `surface` | Screen; cards and sheets |
+| `bar` | Tab bar; solid until blur is added |
 | `text`, `textMuted` | Main and secondary text |
 | `line`, `control` | Decorative dividers; input and control borders, upcoming marks |
 | `accent`, `accentSoft`, `onAccent` | Primary action and progress; selected background; text on accent |
@@ -47,6 +48,8 @@ The user picks one of ten palettes in Settings. Default: Paper orange (default, 
 | Olive | #13140F | #1D1F17 | #ECEDE2 | #A2A591 | #31342A | #72766A | #B5C96A | #2A3119 | #161B04 | #6CC490 | #E0B34A | #F2928A | #272A20 |
 | Mono | #000000 | #0E0E0E | #FFFFFF | #BDBDBD | #2B2B2B | #7A7A7A | #FFFFFF | #242424 | #000000 | #7BD6A0 | #F0C35A | #FF9C94 | #1A1A1A |
 
+The intro adds `introTint`, `glass`, `glassLine`, `lift` and `shade` for its wash, floating cards and shadows, and gold `#F2B544` for the logo dot and sparkles. Its art is in `assets/art/` in Paper orange only.
+
 ## Contrast rules
 
 Body text needs 4.5:1. Large text and control borders need 3:1. `line` is decorative only. Never show meaning by colour alone: pair it with an icon or word.
@@ -72,7 +75,7 @@ All are bundled with the app, so they work offline; all are free to ship (open f
 
 | Token | Size / line | Weight | Use |
 | --- | --- | --- | --- |
-| `display` | 40 / 44 | 700 | Days left, streak |
+| `display` | 40 / 48 | 700 | Days left, streak |
 | `largeTitle` | 34 / 41 | 700 | Screen titles |
 | `title` | 22 / 28 | 700 | Section titles, sheet titles |
 | `headline` | 17 / 22 | 600 | Row and card titles |
@@ -119,7 +122,7 @@ A 2 px `accent` ring with 2 px offset for keyboard and switch access. Pressed st
 
 ## Layout sizes and breakpoints
 
-Screen padding 16. Touch target 48. Tab bar 64 plus bottom inset. Target widths: 360 to 430 dp. Base layout has no breakpoint; above 600 dp, content is centred at 600 wide.
+Screen padding 16. Touch target 48; the week strip days are the one exception, about 42 wide, since seven do not fit at 48. Tab bar 64 plus bottom inset. Target widths: 360 to 430 dp. Base layout has no breakpoint; above 600 dp, content is centred at 600 wide.
 
 ## Layers
 
@@ -127,7 +130,7 @@ Screen padding 16. Touch target 48. Tab bar 64 plus bottom inset. Target widths:
 
 ## Icons
 
-Lucide, stroke 1.75, sizes 16, 20, 24. Platforms show their name with a neutral icon, not copied brand logos.
+Lucide, stroke 1.75, sizes 16, 20, 24. Each platform shows its own logo from Font Awesome brands beside its name, in one theme colour (`components/ui/platform-icon.tsx`).
 
 ## Charts
 
@@ -135,4 +138,6 @@ One bar per platform in `accent` on an `accentSoft` track, list order, with the 
 
 ## Themes
 
-React Native has no CSS variables. `src/theme/tokens.ts` exports typed `light` and `dark` objects with the same keys. A theme hook picks palette, mode (phone, light, dark) and size multipliers from settings. Components never branch on the theme name.
+React Native has no CSS variables. `src/theme/palettes.ts` holds the ten palettes and `tokens.ts` the type scale, spacing and fixed sizes. `build-theme.ts` makes one theme from the appearance settings, the light or dark mode and the phone's font size. `useTheme()` returns colours, fonts, type, radius, spacing, `v()` for vertical spacing, `sz()` for sizes that follow the text size, and the button height; `useStyles(make)` builds a style sheet from them. Components never branch on the theme name or read a setting.
+
+Lucide icons do not yet follow the text size.

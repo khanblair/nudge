@@ -15,7 +15,7 @@
 | --- | --- |
 | Large title that shrinks into the bar on scroll | Material top app bar |
 | Grouped inset lists with inset hairlines and chevrons | Full-width Material lists |
-| Translucent, blurred tab and title bars | Elevated solid bars |
+| Translucent, blurred tab and title bars (the tab bar is solid until blur is added) | Elevated solid bars |
 | Segmented controls, round-knob switches, wheel pickers | Material tabs, switches, clock dialog |
 | Sheets with a grabber; action sheets; centred alerts | Floating action button, snackbar with shadow |
 | Press dims the row; springs on movement; light haptics | Ripple |
@@ -104,10 +104,10 @@ Budgets are in [architecture.md](architecture.md). Lists scroll without stutter.
 
 | Tell | Rule here |
 | --- | --- |
-| Gradient hero | None anywhere |
+| Gradient hero | Only the soft wash behind the intro art |
 | Uniform card grid with icon circles | Use rows ordered by need |
 | Emoji as icons | Lucide only |
-| Stock illustrations | Empty states are text and a button |
+| Stock illustrations | 3D art in the intro only; empty states are text and a button |
 | Placeholder copy | No lorem or "Coming soon" in a release |
 | Shadow on every card | Borders only |
 | Thick or dark borders | 1 px `line` |

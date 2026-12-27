@@ -1,0 +1,72 @@
+{
+  "expo": {
+    "name": "Nudge",
+    "slug": "nudge",
+    "owner": "khanblair",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "nudge",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon/icon.png",
+    "android": {
+      "package": "com.khanblair.nudge",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#A8490D",
+        "foregroundImage": "./assets/icon/foreground.png",
+        "monochromeImage": "./assets/icon/monochrome.png"
+      },
+      "permissions": [
+        "android.permission.USE_EXACT_ALARM",
+        "android.permission.SCHEDULE_EXACT_ALARM"
+      ],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F7F6F3",
+          "image": "./assets/icon/blank.png",
+          "imageWidth": 16,
+          "dark": {
+            "backgroundColor": "#161513",
+            "image": "./assets/icon/blank.png"
+          }
+        }
+      ],
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon/notification.png",
+          "color": "#A8490D"
+        }
+      ],
+      "expo-secure-store",
+      [
+        "expo-share-intent",
+        {
+          "disableIOS": true,
+          "androidIntentFilters": [
+            "text/*"
+          ]
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "18e762b9-759f-42a3-9467-14a1e592293b"
+      }
+    }
+  }
+}
