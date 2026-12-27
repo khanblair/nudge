@@ -1,26 +1,28 @@
 import type { ReactNode } from 'react';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 
-import { radius, space, touch, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 type Props = {
   label: string;
   onPress: () => void;
   variant?: 'primary' | 'soft' | 'plain';
   disabled?: boolean;
+  /** For actions that remove something. */
+  danger?: boolean;
   icon?: (color: string) => ReactNode;
 };
 
-export function Button({ label, onPress, variant = 'primary', disabled, icon }: Props) {
-  const { colors } = useTheme();
+export function Button({ label, onPress, variant = 'primary', disabled, danger, icon }: Props) {
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const look = {
     primary: { bg: colors.accent, fg: colors.onAccent },
     soft: { bg: colors.accentSoft, fg: colors.accent },
     plain: { bg: 'transparent', fg: colors.accent },
   }[variant];
   const bg = disabled ? colors.tile : look.bg;
-  const fg = disabled ? colors.textMuted : look.fg;
+  const fg = disabled ? colors.textMuted : danger ? colors.danger : look.fg;
   return (
     <Pressable
       accessibilityRole="button"
@@ -34,7 +36,7 @@ export function Button({ label, onPress, variant = 'primary', disabled, icon }: 
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ radius, space, touch }: Theme) => ({
   button: {
     minHeight: touch,
     borderRadius: radius.button,
@@ -44,4 +46,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: space.s2,
   },
-});
+}) as const;

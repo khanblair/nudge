@@ -1,11 +1,11 @@
 import { X } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text } from 'react-native';
+import { Pressable, Text } from 'react-native';
 
-import { radius, space, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 export function RemovableChip({ label, onRemove }: { label: string; onRemove: () => void }) {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -25,7 +25,7 @@ export function RemovableChip({ label, onRemove }: { label: string; onRemove: ()
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ radius, space }: Theme) => ({
   chip: {
     minHeight: 36,
     paddingHorizontal: space.s3,
@@ -35,4 +35,4 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: 5,
   },
-});
+}) as const;

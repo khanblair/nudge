@@ -1,8 +1,7 @@
 import { Minus, Plus } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
-import { radius, touch, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 type Props = {
   value: number;
@@ -13,7 +12,8 @@ type Props = {
 };
 
 export function NumberStepper({ value, min, max, label, onChange }: Props) {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const step = (delta: number) => {
     const next = value + delta;
     const off = next < min || next > max;
@@ -39,8 +39,8 @@ export function NumberStepper({ value, min, max, label, onChange }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ radius, touch }: Theme) => ({
   box: { flexDirection: 'row', alignItems: 'center', height: 44, borderRadius: radius.button },
   button: { width: 44, height: touch, alignItems: 'center', justifyContent: 'center' },
   value: { minWidth: 22, textAlign: 'center', fontVariant: ['tabular-nums'] },
-});
+}) as const;

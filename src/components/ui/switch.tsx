@@ -1,14 +1,14 @@
-import { Pressable, StyleSheet } from 'react-native';
+import { Pressable } from 'react-native';
 import Animated from 'react-native-reanimated';
 
-import { touch } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 type Props = { value: boolean; onChange: (value: boolean) => void; label: string };
 
 /** iOS round-knob switch. */
 export function Switch({ value, onChange, label }: Props) {
   const { colors } = useTheme();
+  const styles = useStyles(makeStyles);
   return (
     <Pressable
       accessibilityRole="switch"
@@ -40,7 +40,7 @@ export function Switch({ value, onChange, label }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ touch }: Theme) => ({
   hit: { width: 51, height: touch, justifyContent: 'center' },
   track: { width: 51, height: 31, borderRadius: 16, padding: 2 },
   knob: {
@@ -50,4 +50,4 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFFFF',
     boxShadow: '0px 1px 3px rgba(0,0,0,0.25)',
   },
-});
+}) as const;

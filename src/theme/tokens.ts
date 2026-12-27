@@ -12,6 +12,8 @@ export type Colors = {
   warning: string;
   danger: string;
   tile: string;
+  /** Tab bar and action sheets: nearly opaque so content scrolls under them. */
+  bar: string;
   /** Intro screens only: background glow, floating cards and soft shadows. */
   introTint: string;
   glass: string;
@@ -35,6 +37,7 @@ export const light: Colors = {
   warning: '#7D5800',
   danger: '#B3261E',
   tile: '#F1EFEA',
+  bar: '#FFFFFF',
   introTint: '#FBEEE4',
   glass: 'rgba(255,255,255,0.86)',
   glassLine: 'rgba(255,255,255,0.9)',
@@ -56,6 +59,7 @@ export const dark: Colors = {
   warning: '#E0B34A',
   danger: '#F2928A',
   tile: '#2A2925',
+  bar: '#1F1E1B',
   introTint: '#33251A',
   glass: 'rgba(31,30,27,0.86)',
   glassLine: 'rgba(255,255,255,0.09)',
@@ -73,6 +77,7 @@ export const font = {
 } as const;
 
 export const type = {
+  display: { fontFamily: font.bold, fontSize: 40, lineHeight: 48, letterSpacing: -1.2 },
   largeTitle: { fontFamily: font.bold, fontSize: 34, lineHeight: 41, letterSpacing: -0.68 },
   heading: { fontFamily: font.bold, fontSize: 28, lineHeight: 34, letterSpacing: -0.56 },
   title: { fontFamily: font.bold, fontSize: 22, lineHeight: 28 },
@@ -87,3 +92,5 @@ export const type = {
 export const radius = { card: 18, button: 14, tile: 11, full: 999 } as const;
 export const space = { s1: 4, s2: 8, s3: 12, s4: 16, s6: 24, s8: 32 } as const;
 export const touch = 48;
+/** Tab bar height without the bottom inset. */
+export const TAB_BAR_HEIGHT = 64;
