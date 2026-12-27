@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nudge: know what to post, and when you are behind</title>
+<meta name="description" content="An Android app that tracks weekly posting targets, reminds you on time and suggests what to post. No account.">
+<meta name="theme-color" content="#f7f6f3">
+<meta property="og:title" content="Nudge: know what to post, and when you are behind">
+<meta property="og:description" content="An Android app that tracks weekly posting targets, reminds you on time and suggests what to post. No account.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://khanblair.github.io/nudge/">
+<meta property="og:image" content="https://khanblair.github.io/nudge/assets/img/icon-192.png">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>
+(function(){var t;try{t=localStorage.getItem('nudge-theme')}catch(e){}
+var r=document.documentElement;r.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');r.classList.add('js')})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+  <nav class="wrap nav-in" aria-label="Main">
+    <a class="brand" href="index.html"><img src="assets/img/icon-192.png" alt="" width="30" height="30">Nudge</a>
+    <a class="link hide-s" href="#features">Features</a>
+    <a class="link" href="guide.html">Guide</a>
+    <a class="link" href="#download">Download</a>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme"><svg class="moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><svg class="sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <h1>Know what to post before the <em>week runs out</em></h1>
+      <div class="hero-row">
+        <p class="lead">Nudge tracks your weekly targets, reminds you on time and hands you an idea when you are stuck.</p>
+        <div>
+          <div class="actions">
+            <a class="btn btn-primary" href="#download"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg>Download for Android</a>
+            <a class="btn btn-ghost" href="guide.html">Read the guide</a>
+          </div>
+          <p class="micro">Android 7 or later. No account. Your posts stay on your phone.</p>
+        </div>
+      </div>
+    </div>
+    <div class="stage">
+      <figure class="phone p1"><img src="assets/img/stats-light.webp" data-dark="assets/img/stats-dark.webp" alt="Weekly stats in Nudge" width="600" height="1300" decoding="async" loading="lazy"></figure>
+      <figure class="phone p2"><img src="assets/img/calendar-light.webp" data-dark="assets/img/calendar-dark.webp" alt="Nudge calendar with posted and missed days" width="600" height="1300" decoding="async" fetchpriority="high"></figure>
+      <figure class="phone p3"><img src="assets/img/home-light.webp" data-dark="assets/img/home-dark.webp" alt="Nudge Home screen: days left this week, an idea and each platform" width="600" height="1300" decoding="async" fetchpriority="high"></figure>
+      <figure class="phone p4"><img src="assets/img/ideas-light.webp" data-dark="assets/img/ideas-dark.webp" alt="Nudge ideas list" width="600" height="1300" decoding="async" fetchpriority="high"></figure>
+      <figure class="phone p5"><img src="assets/img/settings-light.webp" data-dark="assets/img/settings-dark.webp" alt="Nudge settings" width="600" height="1300" decoding="async" loading="lazy"></figure>
+      <img class="float" src="assets/img/notification.webp" alt="A Nudge reminder: LinkedIn, 2 left, 4 days to go, with Posted, Snooze 1 h and More" width="680" height="274">
+    </div>
+  </div>
+
+  <div class="wrap strip">
+    <ul class="platforms" aria-label="Platforms Nudge tracks"><li><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"/></svg>LinkedIn</li><li><svg viewBox="0 0 576 512" aria-hidden="true"><path d="M549.7 124.1C543.5 100.4 524.9 81.8 501.4 75.5 458.9 64 288.1 64 288.1 64S117.3 64 74.7 75.5C51.2 81.8 32.7 100.4 26.4 124.1 15 167 15 256.4 15 256.4s0 89.4 11.4 132.3c6.3 23.6 24.8 41.5 48.3 47.8 42.6 11.5 213.4 11.5 213.4 11.5s170.8 0 213.4-11.5c23.5-6.3 42-24.2 48.3-47.8 11.4-42.9 11.4-132.3 11.4-132.3s0-89.4-11.4-132.3zM232.2 337.6l0-162.4 142.7 81.2-142.7 81.2z"/></svg>YouTube</li><li><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"/></svg>X</li><li><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.3 141a115 115 0 1 0 -.6 230 115 115 0 1 0 .6-230zm-.6 40.4a74.6 74.6 0 1 1 .6 149.2 74.6 74.6 0 1 1 -.6-149.2zm93.4-45.1a26.8 26.8 0 1 1 53.6 0 26.8 26.8 0 1 1 -53.6 0zm129.7 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM399 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>Instagram</li><li><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448.5 209.9c-44 .1-87-13.6-122.8-39.2l0 178.7c0 33.1-10.1 65.4-29 92.6s-45.6 48-76.6 59.6-64.8 13.5-96.9 5.3-60.9-25.9-82.7-50.8-35.3-56-39-88.9 2.9-66.1 18.6-95.2 40-52.7 69.6-67.7 62.9-20.5 95.7-16l0 89.9c-15-4.7-31.1-4.6-46 .4s-27.9 14.6-37 27.3-14 28.1-13.9 43.9 5.2 31 14.5 43.7 22.4 22.1 37.4 26.9 31.1 4.8 46-.1 28-14.4 37.2-27.1 14.2-28.1 14.2-43.8l0-349.4 88 0c-.1 7.4 .6 14.9 1.9 22.2 3.1 16.3 9.4 31.9 18.7 45.7s21.3 25.6 35.2 34.6c19.9 13.1 43.2 20.1 67 20.1l0 87.4z"/></svg>TikTok</li><li><svg viewBox="0 0 512 512" aria-hidden="true"><path d="M512 256C512 114.6 397.4 0 256 0S0 114.6 0 256C0 376 82.7 476.8 194.2 504.5l0-170.3-52.8 0 0-78.2 52.8 0 0-33.7c0-87.1 39.4-127.5 125-127.5 16.2 0 44.2 3.2 55.7 6.4l0 70.8c-6-.6-16.5-1-29.6-1-42 0-58.2 15.9-58.2 57.2l0 27.8 83.6 0-14.4 78.2-69.3 0 0 175.9C413.8 494.8 512 386.9 512 256z"/></svg>Facebook</li></ul>
+  </div>
+
+  <section class="block wrap reveal" id="features">
+    <div class="block-head">
+      <h2>One tap to log, one glance to catch up</h2>
+      <p class="lead">Set a weekly target for each platform. Nudge puts the one furthest behind at the top.</p>
+    </div>
+    <div class="tour">
+      <div class="tabs" role="tablist" aria-label="What logging looks like" aria-orientation="vertical"><button class="tab" type="button" role="tab" id="tab-logged" aria-controls="tour-screen" aria-selected="true" tabindex="0" data-screen="logged" data-alt="Home after logging a post, with Undo and Add link or note"><strong>Log it in one tap</strong>Press plus next to a platform. Undo it, or add the link and a note.</button><button class="tab" type="button" role="tab" id="tab-posted" aria-controls="tour-screen" aria-selected="false" tabindex="-1" data-screen="posted" data-alt="Nudge asking Posted? with a Log post button"><strong>Get asked, so you do not forget</strong>Use an idea, post it, come back. Nudge asks whether it went out.</button><button class="tab" type="button" role="tab" id="tab-calendar" aria-controls="tour-screen" aria-selected="false" tabindex="-1" data-screen="calendar" data-alt="Month calendar with posted and missed days"><strong>See the gaps</strong>Posted days turn green, missed days red. Nothing is red before you installed.</button><button class="tab" type="button" role="tab" id="tab-stats" aria-controls="tour-screen" aria-selected="false" tabindex="-1" data-screen="stats" data-alt="Weekly stats with progress for each platform"><strong>Count what you shipped</strong>Progress per platform, your streak and every post, searchable.</button></div>
+      <div role="tabpanel" id="tour-screen" aria-labelledby="tab-logged"><figure class="phone"><img src="assets/img/logged-light.webp" data-dark="assets/img/logged-dark.webp" alt="Home after logging a post, with Undo and Add link or note" width="600" height="1300" decoding="async" loading="lazy"></figure></div>
+    </div>
+  </section>
+
+  <section class="block wrap reveal">
+    <div class="block-head">
+      <h2>It reaches you where you already are</h2>
+      <p class="lead">Reminders name the platform and the number, and you can answer them from the notification.</p>
+    </div>
+    <div class="bento">
+      <div class="tile tile-wide">
+        <img class="art" src="assets/img/bell.webp" data-dark="assets/img/bell-dark.webp" alt="" loading="lazy">
+        <div><h3>A reminder with an answer button</h3><p>Posted logs it. Snooze gives you an hour, the evening or tomorrow morning.</p></div>
+        <img class="note" src="assets/img/notification.webp" alt="Reminder notification with Posted, Snooze 1 h and More buttons" width="680" height="274" loading="lazy">
+      </div>
+      <div class="tile tile-side">
+        <h3>Times you choose</h3>
+        <p>Each one has its own switch.</p>
+        <ul class="times">
+          <li><span>Daily reminder</span><strong>09:00</strong></li>
+          <li><span>Follow-up, if behind</span><strong>19:00</strong></li>
+          <li><span>Week summary</span><strong>Sun 20:00</strong></li>
+        </ul>
+      </div>
+      <div class="tile tile-half">
+        <h3>Share from any app</h3>
+        <p>Found something worth posting about? Send it to Nudge.</p>
+        <figure class="phone"><img src="assets/img/share-menu.webp" alt="Android share sheet with Nudge as a target" width="600" height="1300" decoding="async" loading="lazy"></figure>
+      </div>
+      <div class="tile tile-half">
+        <h3>Shortcuts on the icon</h3>
+        <p>Long press to log a post or get an idea.</p>
+        <figure class="phone"><img src="assets/img/shortcuts.webp" alt="Long press on the Nudge icon showing Log a post and Get an idea" width="600" height="1300" decoding="async" loading="lazy"></figure>
+      </div>
+    </div>
+  </section>
+
+  <div class="band reveal" id="ideas">
+    <div class="wrap">
+      <div class="band-head">
+        <div>
+          <h2>Never start from a blank box</h2>
+          <p class="lead">48 templates ship with the app. Add your own AI key for fresh ideas in your niche.</p>
+        </div>
+        <img src="assets/img/bulb.webp" data-dark="assets/img/bulb-dark.webp" alt="" loading="lazy">
+      </div>
+      <div class="reel" tabindex="0" role="group" aria-label="Ways to get an idea"><figure class="item"><figure class="phone"><img src="assets/img/ideas-light.webp" data-dark="assets/img/ideas-dark.webp" alt="Ideas tab with AI suggestions for LinkedIn and X" width="600" height="1300" decoding="async" loading="lazy"></figure><figcaption><strong>AI ideas per platform</strong>A hook, a format, a caption and how long it takes.</figcaption></figure><figure class="item"><figure class="phone"><img src="assets/img/fill-blanks-light.webp" data-dark="assets/img/fill-blanks-dark.webp" alt="Filling the blanks in a saved idea, with a preview" width="600" height="1300" decoding="async" loading="lazy"></figure><figcaption><strong>Fill-in templates</strong>Answer two short questions and the post writes itself.</figcaption></figure><figure class="item"><figure class="phone"><img src="assets/img/one-idea-light.webp" data-dark="assets/img/one-idea-dark.webp" alt="One card for each platform made from a single thought" width="600" height="1300" decoding="async" loading="lazy"></figure><figcaption><strong>One thought, six posts</strong>Type it once. Get a different card for each platform.</figcaption></figure><figure class="item"><figure class="phone"><img src="assets/img/shared-light.webp" data-dark="assets/img/shared-dark.webp" alt="A shared link saved as a new idea" width="600" height="1300" decoding="async" loading="lazy"></figure><figcaption><strong>Share into Nudge</strong>Send a link or text from any app and keep it for later.</figcaption></figure></div>
+    </div>
+  </div>
+
+  <section class="block wrap reveal" id="appearance">
+    <div class="picker">
+      <figure class="phone" id="palette-screen"><img src="assets/img/pal-paper-light.webp" data-dark="assets/img/pal-paper-dark.webp" alt="Nudge Home screen in the Paper orange palette" width="600" height="1300" decoding="async" loading="lazy"></figure>
+      <div>
+        <h2>Make it look like yours</h2>
+        <p class="lead" style="margin-top:16px">Ten palettes in light and dark, ten fonts, five text sizes. Pick a palette and watch.</p>
+        <div class="swatches" role="group" aria-label="Palettes"><button class="swatch" type="button" data-palette="paper" aria-pressed="true" style="--l:#A8490D;--d:#F08C45"><i></i>Paper orange</button><button class="swatch" type="button" data-palette="graphite" aria-pressed="false" style="--l:#45474E;--d:#C6C8CE"><i></i>Graphite</button><button class="swatch" type="button" data-palette="forest" aria-pressed="false" style="--l:#1E6B4F;--d:#6FCBA3"><i></i>Forest</button><button class="swatch" type="button" data-palette="ink" aria-pressed="false" style="--l:#2B4FA8;--d:#8FACF5"><i></i>Ink blue</button><button class="swatch" type="button" data-palette="berry" aria-pressed="false" style="--l:#9C2F5B;--d:#F08BB4"><i></i>Berry</button><button class="swatch" type="button" data-palette="teal" aria-pressed="false" style="--l:#0E6B75;--d:#5CC8D0"><i></i>Teal</button><button class="swatch" type="button" data-palette="plum" aria-pressed="false" style="--l:#6B3FA0;--d:#BC9AF0"><i></i>Plum</button><button class="swatch" type="button" data-palette="espresso" aria-pressed="false" style="--l:#6F4A32;--d:#D9A87E"><i></i>Espresso</button><button class="swatch" type="button" data-palette="olive" aria-pressed="false" style="--l:#55651A;--d:#B5C96A"><i></i>Olive</button><button class="swatch" type="button" data-palette="mono" aria-pressed="false" style="--l:#111111;--d:#FFFFFF"><i></i>Mono</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wrap reveal">
+    <div class="facts">
+      <div class="block-head">
+        <h2>Private by design</h2>
+        <p class="lead">There is no Nudge server, so there is nothing to sign up to and nothing to collect.</p>
+      </div>
+      <dl>
+        <div><dt>Your history stays on the phone</dt><dd>Posts, ideas and settings live in the app's own storage. No analytics, no ads, no crash reporting.</dd></div>
+        <div><dt>Your AI key stays locked</dt><dd>It is kept in Android's secure storage and sent only to the provider you typed it for.</dd></div>
+        <div><dt>Two kinds of network request</dt><dd>AI requests to your chosen provider, and an update check with GitHub that you can turn off.</dd></div>
+        <div><dt>It never posts for you</dt><dd>Nudge copies the text and opens the app. You press the button.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block wrap reveal" id="download">
+    <div class="download">
+      <div>
+        <img class="app-icon" src="assets/img/icon-192.png" alt="" width="76" height="76">
+        <h2>Download Nudge</h2>
+        <p class="release" id="release-status" aria-live="polite">The newest version is listed on the releases page.</p>
+        <div class="actions">
+          <a class="btn btn-primary" id="release-button" href="https://github.com/khanblair/nudge/releases"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></svg><span>See releases</span></a>
+          <a class="btn btn-ghost" href="guide.html#install">Install help</a>
+        </div>
+        <p class="micro">An APK for Android 7 or later. Not on Google Play.</p>
+      </div>
+      <ol class="steps">
+        <li>Open this page on your phone and download the APK.</li>
+        <li>Tap the file. If Android asks, allow your browser to install unknown apps.</li>
+        <li>Tap Install, then open Nudge.</li>
+        <li>Choose your platforms, niches, targets and reminder times.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="block wrap reveal">
+    <div class="block-head"><h2>Questions</h2></div>
+    <div class="faq">
+      <details><summary>Does Nudge post to my accounts?</summary><p>No. It never signs in to any platform. It reminds you, gives you an idea and records what you say you posted.</p></details>
+      <details><summary>Do I need an AI key?</summary><p>No. Tracking, reminders, your own ideas and the built-in templates work without one. A DeepSeek or OpenRouter key adds fresh ideas, rewrites and one-thought-to-many posts, billed by that provider.</p></details>
+      <details><summary>Does it work offline?</summary><p>Yes, apart from AI requests and the update check.</p></details>
+      <details><summary>Is there a backup?</summary><p>Not yet. Uninstalling the app deletes your history. Install updates over the top of the old version.</p></details>
+      <details><summary>Is there an iPhone version?</summary><p>No, Nudge is for Android only.</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <p>Screens come from Nudge's design with sample data, so small details can differ in the app. Brand icons by Font Awesome, CC BY 4.0. Platform names and logos belong to their owners.</p>
+    <nav aria-label="Footer">
+      <a href="guide.html">Guide</a>
+      <a href="guide.html#privacy">Privacy</a>
+      <a href="https://github.com/khanblair/nudge">Source on GitHub</a>
+      <a href="https://github.com/khanblair/nudge/issues">Report a problem</a>
+    </nav>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
