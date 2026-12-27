@@ -1,20 +1,37 @@
 import { useMemo } from 'react';
-import { StyleSheet, useColorScheme, type ImageStyle, type TextStyle, type ViewStyle } from 'react-native';
+import {
+  StyleSheet,
+  useColorScheme,
+  useWindowDimensions,
+  type ImageStyle,
+  type TextStyle,
+  type ViewStyle,
+} from 'react-native';
 
-import { dark, font, gold, light, radius, space, touch, type } from './tokens';
+import type { Appearance } from '@/domain/appearance';
 
-const shared = { font, type, radius, space, touch, gold };
-const lightTheme = { ...shared, isDark: false, colors: light };
-const darkTheme = { ...shared, isDark: true, colors: dark };
+import { useAppearance } from './appearance-store';
+import { buildTheme } from './build-theme';
 
-export type Theme = typeof lightTheme;
+export type Theme = ReturnType<typeof buildTheme>;
 
-/**
- * The only place components get colours, type, spacing and radius from.
- * Appearance settings (T1.6) will build the theme here.
- */
+let last: { appearance: Appearance; isDark: boolean; scale: number; theme: Theme } | null = null;
+
+// Every component asks for the theme, so it is built once per change, not once per component.
+function themeFor(appearance: Appearance, isDark: boolean, scale: number): Theme {
+  if (last?.appearance !== appearance || last.isDark !== isDark || last.scale !== scale) {
+    last = { appearance, isDark, scale, theme: buildTheme(appearance, isDark, scale) };
+  }
+  return last.theme;
+}
+
+/** The only place components get colours, type, spacing and radius from. */
 export function useTheme(): Theme {
-  return useColorScheme() === 'dark' ? darkTheme : lightTheme;
+  const appearance = useAppearance();
+  const phone = useColorScheme();
+  const { fontScale } = useWindowDimensions();
+  const isDark = appearance.mode === 'phone' ? phone === 'dark' : appearance.mode === 'dark';
+  return themeFor(appearance, isDark, fontScale);
 }
 
 type Styles = Record<string, ViewStyle | TextStyle | ImageStyle>;
