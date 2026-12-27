@@ -1,5 +1,6 @@
 import { getReminderSwitches, getReminderTimes, getSnooze } from '@/data/reminders-repo';
 import { isSetupDone } from '@/data/setup-repo';
+import { getWeekRules } from '@/data/week-repo';
 import { buildPlan } from '@/domain/plan';
 import { weekPlatforms } from '@/features/progress/week-data';
 import { hasNotificationPermission, schedulePlan } from '@/services/notifications';
@@ -15,6 +16,7 @@ async function planAndSchedule() {
       on: getReminderSwitches(),
       platforms: weekPlatforms(now),
       snooze: getSnooze(),
+      weeks: getWeekRules(),
     }),
   );
 }

@@ -45,10 +45,10 @@ export function Field({ label, multiline, count, ...input }: Props) {
   );
 }
 
-const makeStyles = ({ radius, space, touch }: Theme) => ({
+const makeStyles = ({ v, radius, space, touch }: Theme) => ({
   field: { gap: space.s1 },
   label: { paddingHorizontal: space.s1 },
-  input: { minHeight: touch, borderRadius: radius.button, paddingHorizontal: 14, paddingVertical: space.s3 },
+  input: { minHeight: touch, borderRadius: radius.button, paddingHorizontal: 14, paddingVertical: v(space.s3) },
   // A long text scrolls inside the box, so Save stays in reach.
   tall: { minHeight: 70, maxHeight: 160, textAlignVertical: 'top' },
   count: { textAlign: 'right', paddingHorizontal: space.s1 },

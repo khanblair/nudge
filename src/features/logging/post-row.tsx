@@ -13,7 +13,7 @@ function Marked({ text, words, style }: { text: string; words: string[]; style: 
   return (
     <Text numberOfLines={2} style={style}>
       {markWords(text, words).map((part, index) => (
-        <Text key={index} style={part.hit && { backgroundColor: colors.accentSoft, fontFamily: font.semibold }}>
+        <Text key={index} style={part.hit && { backgroundColor: colors.accentSoft, ...font.semibold }}>
           {part.text}
         </Text>
       ))}
@@ -72,10 +72,10 @@ export function PostRow({ post, time, words = [], onPress, onDelete }: Props) {
   );
 }
 
-const makeStyles = ({ radius, space, touch }: Theme) => ({
-  row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', paddingRight: 4 },
-  main: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingVertical: space.s2, paddingLeft: 14 },
-  tile: { width: 32, height: 32, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
+const makeStyles = ({ v, radius, space, touch, sz }: Theme) => ({
+  row: { minHeight: Math.max(touch, v(56)), flexDirection: 'row', alignItems: 'center', paddingRight: 4 },
+  main: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingVertical: v(space.s2), paddingLeft: 14 },
+  tile: { width: sz(32), height: sz(32), borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   head: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: space.s2 },
   link: { flexDirection: 'row', alignItems: 'center', gap: 6 },

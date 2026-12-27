@@ -32,7 +32,7 @@ export function DateWheel({ value, onChange }: { value: Date; onChange: (date: D
   );
 }
 
-const makeStyles = ({ radius, space }: Theme) => ({
+const makeStyles = ({ v, radius, space }: Theme) => ({
   box: {
     marginHorizontal: space.s4,
     borderWidth: 1,
@@ -41,5 +41,5 @@ const makeStyles = ({ radius, space }: Theme) => ({
     overflow: 'hidden',
   },
   band: { position: 'absolute', left: space.s2, right: space.s2, top: ROW * 2, height: ROW, borderRadius: 9 },
-  note: { paddingTop: 6, paddingHorizontal: space.s8 },
+  note: { paddingTop: v(6), paddingHorizontal: space.s8 },
 }) as const;

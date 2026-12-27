@@ -28,7 +28,7 @@ export function WeekStrip({ days, onPickPast }: { days: WeekDay[]; onPickPast: (
             // Half the gap on each side: seven days cannot each be 48 wide at 360 dp.
             hitSlop={{ left: 4, right: 4, top: 4, bottom: 4 }}
             style={styles.day}>
-            <Text maxFontSizeMultiplier={1.3} style={[type.caption, ink, day.today && { fontFamily: font.bold }]}>
+            <Text maxFontSizeMultiplier={1.3} style={[type.caption, ink, day.today && { ...font.bold }]}>
               {day.letter}
             </Text>
             <View
@@ -52,13 +52,13 @@ export function WeekStrip({ days, onPickPast }: { days: WeekDay[]; onPickPast: (
   );
 }
 
-const makeStyles = ({ radius }: Theme) => ({
-  week: { flexDirection: 'row', justifyContent: 'space-between' },
-  day: { alignItems: 'center' },
+const makeStyles = ({ v, sz, radius }: Theme) => ({
+  week: { flexDirection: 'row', flexWrap: 'wrap', rowGap: v(8) },
+  day: { width: '14.28%', alignItems: 'center' },
   mark: {
-    width: 34,
-    height: 34,
-    marginTop: 2,
+    width: sz(34),
+    height: sz(34),
+    marginTop: v(2),
     borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',

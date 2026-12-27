@@ -4,6 +4,7 @@ import { Pressable, Text, View } from 'react-native';
 import { Card } from '@/components/ui/card';
 import { PlatformIcon } from '@/components/ui/platform-icon';
 import type { PlatformId } from '@/domain/setup';
+import { streakLabel } from '@/domain/streak';
 import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import type { HomePlatform } from './load-home';
@@ -21,10 +22,11 @@ function Status({ platform, daysLeft }: { platform: HomePlatform; daysLeft: numb
     met: { color: colors.success, Icon: Check, text: `${count}, met` },
     'on-pace': { color: colors.textMuted, Icon: null, text: `${count}, on pace` },
   }[platform.status];
+  const run = platform.streak ? `, ${streakLabel(platform.streak)}` : '';
   return (
     <View style={styles.status}>
       {look.Icon && <look.Icon size={14} strokeWidth={2} color={look.color} style={styles.statusIcon} />}
-      <Text style={[type.footnote, styles.flex, { color: look.color }]}>{look.text}</Text>
+      <Text style={[type.footnote, styles.flex, { color: look.color }]}>{`${look.text}${run}`}</Text>
     </View>
   );
 }
@@ -61,6 +63,7 @@ export function PlatformList({ title, platforms, daysLeft, onLog }: Props) {
                 accessibilityRole="button"
                 accessibilityLabel={`Log a post on ${platform.name}`}
                 onPress={() => onLog(platform.id)}
+                hitSlop={4}
                 style={({ pressed }) => [
                   styles.log,
                   { backgroundColor: behind ? colors.accent : colors.accentSoft, opacity: pressed ? 0.7 : 1 },
@@ -75,12 +78,12 @@ export function PlatformList({ title, platforms, daysLeft, onLog }: Props) {
   );
 }
 
-const makeStyles = ({ radius, space, touch }: Theme) => ({
-  title: { paddingTop: 14, paddingHorizontal: space.s8, paddingBottom: 6 },
-  row: { minHeight: 64, flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingVertical: 6, paddingLeft: 14, paddingRight: 10 },
-  tile: { width: 32, height: 32, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
+const makeStyles = ({ v, sz, radius, space, touch, buttonHeight }: Theme) => ({
+  title: { paddingTop: v(14), paddingHorizontal: space.s8, paddingBottom: v(6) },
+  row: { minHeight: Math.max(touch, v(64)), flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingVertical: v(6), paddingLeft: 14, paddingRight: 10 },
+  tile: { width: sz(32), height: sz(32), borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
   flex: { flex: 1 },
   status: { flexDirection: 'row', alignItems: 'flex-start', gap: 5 },
-  statusIcon: { marginTop: 2 },
-  log: { width: touch, height: touch, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+  statusIcon: { marginTop: v(2) },
+  log: { width: buttonHeight, height: buttonHeight, borderRadius: radius.log, alignItems: 'center', justifyContent: 'center' },
 }) as const;

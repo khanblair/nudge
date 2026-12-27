@@ -9,6 +9,7 @@ import { Notice } from '@/components/ui/notice';
 import { Sheet } from '@/components/ui/sheet';
 import { POST_LIMITS, postLength } from '@/domain/limits';
 import { platformName } from '@/domain/setup';
+import { clearDraft, getDraft, saveDraft } from '@/data/drafts-repo';
 import { updatePost, type Post, type PostInput } from '@/data/posts-repo';
 import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
@@ -34,12 +35,32 @@ function Row({ label, value, onPress }: { label: string; value: string; onPress:
   );
 }
 
+/** Typed link and note are kept until the post is saved, so closing the app loses nothing. */
+function useTypedText(post: Post | null) {
+  const key = `post:${post?.id ?? 'new'}`;
+  const [text, setText] = useState(() => {
+    const stored = getDraft(key);
+    const draft = stored ? (JSON.parse(stored) as { link: string; note: string }) : null;
+    return { link: draft?.link ?? post?.link ?? '', note: draft?.note ?? post?.note ?? '', restored: !!draft };
+  });
+  const change = (patch: { link?: string; note?: string }) => {
+    const next = { ...text, ...patch };
+    setText(next);
+    try {
+      saveDraft(key, JSON.stringify({ link: next.link, note: next.note }));
+    } catch (error) {
+      console.warn('Draft not saved', error);
+    }
+  };
+  return { ...text, change, clear: () => clearDraft(key) };
+}
+
 function usePostForm(target: SheetTarget, onClose: () => void) {
   const post = target.mode === 'edit' ? target.post : null;
   const [platformId, setPlatformId] = useState(target.mode === 'edit' ? target.post.platformId : target.platformId);
   const [date, setDate] = useState(target.mode === 'edit' ? new Date(target.post.postedAt) : target.date);
-  const [link, setLink] = useState(post?.link ?? '');
-  const [note, setNote] = useState(post?.note ?? '');
+  const typed = useTypedText(post);
+  const { link, note } = typed;
   const [error, setError] = useState<string | null>(null);
   // Changing the platform can leave a note longer than the new one allows; nothing is cut.
   const limit = POST_LIMITS[platformId];
@@ -52,12 +73,16 @@ function usePostForm(target: SheetTarget, onClose: () => void) {
     try {
       if (post) updatePost(post.id, input);
       else logPost(input);
+      typed.clear();
       onClose();
     } catch (failure) {
       setError(`Not saved. ${saveFailure(failure)}`);
     }
   };
-  return { post, platformId, setPlatformId, date, setDate, link, setLink, note, setNote, error, save, limit, length, over };
+  const setLink = (value: string) => typed.change({ link: value });
+  const setNote = (value: string) => typed.change({ note: value });
+  const fields = { link, setLink, note, setNote, restored: typed.restored };
+  return { post, platformId, setPlatformId, date, setDate, ...fields, error, save, limit, length, over };
 }
 
 type Props = {
@@ -72,7 +97,7 @@ export function LogSheet({ target, platforms, onClose, onDelete }: Props) {
   const styles = useStyles(makeStyles);
   const form = usePostForm(target, onClose);
   const [open, setOpen] = useState<'platform' | 'date' | null>(null);
-  const [details, setDetails] = useState(target.mode === 'edit');
+  const [details, setDetails] = useState(target.mode === 'edit' || form.restored);
   const when = isToday(form.date) ? `Today, ${format(form.date, 'HH:mm')}` : format(form.date, 'EEE d MMMM');
   return (
     <Sheet title={target.mode === 'edit' ? 'Post details' : 'Add a past post'} onCancel={onClose}>
@@ -144,10 +169,10 @@ function Details({ form }: { form: ReturnType<typeof usePostForm> }) {
   );
 }
 
-const makeStyles = ({ space }: Theme) => ({
+const makeStyles = ({ v, space }: Theme) => ({
   body: { gap: space.s3 },
   row: { minHeight: 52, flexDirection: 'row', alignItems: 'center', gap: space.s3, paddingLeft: space.s4, paddingRight: space.s3 },
   label: { flex: 1 },
   fields: { paddingHorizontal: space.s4, gap: 10 },
-  actions: { paddingTop: 14, paddingHorizontal: space.s4, gap: space.s1 },
+  actions: { paddingTop: v(14), paddingHorizontal: space.s4, gap: space.s1 },
 }) as const;

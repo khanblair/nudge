@@ -5,13 +5,14 @@ import { isIdeaSaved, usedIdeas } from '@/data/ideas-repo';
 import { countByDay, type DayCount } from '@/data/posts-repo';
 import { getNiches, installedOn, syncWeekTargets } from '@/data/progress-repo';
 import { getSetting } from '@/data/settings-repo';
+import { getWeekRules } from '@/data/week-repo';
 import { dayState, type DayState } from '@/domain/day';
 import { pickIdea, type Idea, type Template } from '@/domain/ideas';
 import { isWeekDone, orderByNeed, paceStatus, type PaceStatus } from '@/domain/pace';
 import { platformName, type PlatformId } from '@/domain/setup';
-import { weekPasses } from '@/domain/streak';
 import {
   dayNumber,
+  weekLength,
   daysLeftInMonth,
   daysLeftInWeek,
   toLocalDate,
@@ -30,6 +31,8 @@ export type HomePlatform = {
   target: number;
   logged: number;
   status: PaceStatus;
+  /** This platform's own streak, under the per-platform rule. */
+  streak: number | null;
 };
 
 export type HomeData = {
@@ -41,6 +44,7 @@ export type HomeData = {
   platforms: HomePlatform[];
   done: boolean;
   streak: number;
+  streakOf: string | null;
   weekPassed: boolean;
   postsThisWeek: number;
   postsThisMonth: number;
@@ -52,7 +56,8 @@ export type HomeData = {
 const templates = pack as Template[];
 function weekStrip(now: Date, installed: LocalDate, counts: DayCount[]): WeekDay[] {
   const today = toLocalDate(now);
-  return weekDates(weekStartOf(now)).map((date) => ({
+  const rules = getWeekRules();
+  return weekDates(weekStartOf(now, rules), rules).map((date) => ({
     date,
     letter: format(parseISO(date), 'EEEEE'),
     number: parseISO(date).getDate(),
@@ -78,28 +83,32 @@ function trySyncWeekTargets(now: Date) {
 
 export function loadHome(now: Date): HomeData {
   trySyncWeekTargets(now);
-  const counts = weekCounts(weekStartOf(now));
-  const day = dayNumber(now);
-  const ordered = orderByNeed(weekPlatforms(now), day);
+  const rules = getWeekRules();
+  const counts = weekCounts(weekStartOf(now, rules));
+  const day = dayNumber(now, rules);
+  const length = weekLength(now, rules);
+  const ordered = orderByNeed(weekPlatforms(now), day, length);
+  const streak = currentStreak(now, ordered);
   const platforms = ordered.map(({ id, target, logged: count }) => ({
     id,
     name: platformName(id),
     target,
     logged: count,
-    status: paceStatus(count, target, day),
+    status: paceStatus(count, target, day, length),
+    streak: streak.each?.get(id) ?? null,
   }));
-  const result = ordered.map(({ target, logged: count }) => ({ target, logged: count }));
   const idea = suggestion(now, ordered[0]?.id);
   return {
     dateLabel: format(now, 'EEEE d MMMM'),
     monthName: format(now, 'MMMM'),
-    daysLeftWeek: daysLeftInWeek(now),
+    daysLeftWeek: daysLeftInWeek(now, rules),
     daysLeftMonth: daysLeftInMonth(now),
     week: weekStrip(now, installedOn(now), counts),
     platforms,
     done: isWeekDone(ordered),
-    streak: currentStreak(now, ordered),
-    weekPassed: weekPasses(result, 'share') === true,
+    streak: streak.weeks,
+    streakOf: streak.platformId ? platformName(streak.platformId) : null,
+    weekPassed: streak.passed,
     postsThisWeek: sumCounts(counts),
     postsThisMonth: sumCounts(countByDay(toLocalDate(startOfMonth(now)), toLocalDate(endOfMonth(now)))),
     idea,
