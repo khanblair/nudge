@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Nudge",
+    "slug": "nudge",
+    "owner": "khanblair",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "nudge",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon/icon.png",
+    "android": {
+      "package": "com.khanblair.nudge",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#A8490D",
+        "foregroundImage": "./assets/icon/foreground.png",
+        "monochromeImage": "./assets/icon/monochrome.png"
+      },
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#F7F6F3",
+          "image": "./assets/icon/blank.png",
+          "imageWidth": 16,
+          "dark": {
+            "backgroundColor": "#161513",
+            "image": "./assets/icon/blank.png"
+          }
+        }
+      ],
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon/notification.png",
+          "color": "#A8490D"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
