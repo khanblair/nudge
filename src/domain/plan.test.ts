@@ -19,6 +19,7 @@ const input = (change: Partial<PlanInput> = {}): PlanInput => ({
   on: { daily: true, followUp: true, summary: true },
   platforms: [platform('linkedin', 0), platform('youtube', 0), platform('tiktok', 2)],
   snooze: null,
+  weeks: [],
   ...change,
 });
 

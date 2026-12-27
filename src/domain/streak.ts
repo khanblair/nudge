@@ -1,6 +1,11 @@
+import type { PlatformId } from './setup';
+
 export type WeekResult = { target: number; logged: number }[];
 
-export type StreakRule = 'share' | 'all';
+export type PlatformResult = { platformId: PlatformId; target: number; logged: number };
+
+/** `platform` keeps one streak per platform, each passed at 80% of its own target. */
+export type StreakRule = 'share' | 'all' | 'platform';
 
 const PASS_SHARE = 0.8;
 
@@ -32,4 +37,13 @@ export function countStreak(current: WeekResult, past: WeekResult[], rule: Strea
 export function streakLabel(streak: number): string {
   if (streak === 0) return 'No streak yet';
   return `${streak} ${streak === 1 ? 'week' : 'weeks'} streak`;
+}
+
+export function platformStreaks(current: PlatformResult[], past: PlatformResult[][]): Map<PlatformId, number> {
+  return new Map(
+    current.map((now) => {
+      const own = past.map((week) => week.filter((p) => p.platformId === now.platformId));
+      return [now.platformId, countStreak([now], own, 'platform')];
+    }),
+  );
 }

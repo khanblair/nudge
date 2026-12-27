@@ -6,13 +6,13 @@ const look = (date: string, posted = false) => calendarLook(date, january, '2027
 
 describe('monthGrid', () => {
   it('covers the month in whole weeks starting on Monday', () => {
-    const days = monthGrid(january);
+    const days = monthGrid(january, 1);
     expect(days).toHaveLength(35);
     expect([days[0], days[34]]).toEqual(['2026-12-28', '2027-01-31']);
   });
 
   it('takes six weeks when the month needs them', () => {
-    expect(monthGrid(new Date(2027, 7, 1))).toHaveLength(42);
+    expect(monthGrid(new Date(2027, 7, 1), 1)).toHaveLength(42);
   });
 });
 
