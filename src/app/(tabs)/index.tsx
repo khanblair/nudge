@@ -1,13 +1,12 @@
 import { parseISO, set } from 'date-fns';
-import { BellOff } from 'lucide-react-native';
+import { BellOff, Bookmark, BookmarkCheck, RefreshCw } from 'lucide-react-native';
 import { Linking, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Notice } from '@/components/ui/notice';
-import { platformName } from '@/domain/setup';
-import { IdeaCard } from '@/features/ideas/idea-card';
-import { useIdeaFlow } from '@/features/ideas/use-idea-flow';
+import { showAnother, toggleSaved } from '@/data/ideas-repo';
+import { IconButton, IdeaCard } from '@/features/ideas/idea-card';
+import { usablePack, useIdea, type Usable } from '@/features/ideas/use-idea';
 import { LogOverlay, SaveFailedNotice } from '@/features/logging/log-overlay';
 import { useLogging } from '@/features/logging/use-logging';
 import type { HomeData, WeekDay } from '@/features/progress/load-home';
@@ -38,7 +37,9 @@ function Banners({ logging, notificationsOff }: { logging: Logging; notification
 }
 
 /** The idea card and the platform rows, in the order the settings ask for. */
-function Body({ data, logging, flow }: { data: HomeData; logging: Logging; flow: ReturnType<typeof useIdeaFlow> }) {
+type BodyProps = { data: HomeData; logging: Logging; onUse: (idea: Usable) => void };
+
+function Body({ data, logging, onUse }: BodyProps) {
   const { colors, type } = useTheme();
   const styles = useStyles(makeStyles);
   const behind = data.platforms.filter((p) => p.status === 'behind');
@@ -55,13 +56,15 @@ function Body({ data, logging, flow }: { data: HomeData; logging: Logging; flow:
       )}
       {split && <PlatformList title="Behind pace" platforms={behind} {...list} />}
       {idea && (
-        <IdeaCard
-          idea={idea}
-          saved={data.ideaSaved}
-          onUse={() => flow.use(idea)}
-          onSave={() => flow.save(idea)}
-          onAnother={flow.another}
-        />
+        <IdeaCard idea={{ ...idea, platformId: idea.platform }} onUse={() => onUse(usablePack(idea))}>
+          <IconButton
+            label={data.ideaSaved ? 'Remove saved idea' : 'Save idea'}
+            icon={data.ideaSaved ? BookmarkCheck : Bookmark}
+            on={data.ideaSaved}
+            onPress={() => toggleSaved(idea)}
+          />
+          <IconButton label="Show another idea" icon={RefreshCw} onPress={showAnother} />
+        </IdeaCard>
       )}
       {rest.length > 0 && (
         <PlatformList
@@ -80,7 +83,7 @@ export default function Home() {
   const insets = useSafeAreaInsets();
   const { data, notificationsOff } = useHome();
   const logging = useLogging();
-  const flow = useIdeaFlow(logging);
+  const ideas = useIdea(logging.setToast);
   const tabHeight = TAB_BAR_HEIGHT + insets.bottom;
   const addPast = (day: WeekDay) => {
     const date = parseISO(day.date);
@@ -104,26 +107,17 @@ export default function Home() {
         </View>
         <Banners logging={logging} notificationsOff={notificationsOff} />
         <SummaryCard data={data} onPickPast={addPast} />
-        <Body data={data} logging={logging} flow={flow} />
+        <Body data={data} logging={logging} onUse={ideas.use} />
       </ScrollView>
       <LogOverlay logging={logging} />
       <ReminderResponses logging={logging} />
-      {flow.pending && (
-        <ConfirmDialog
-          title="Posted?"
-          body={`${platformName(flow.pending.platformId)}: ${flow.pending.hook}`}
-          cancel="Not now"
-          confirm="Log post"
-          onCancel={flow.dismiss}
-          onConfirm={flow.confirm}
-        />
-      )}
+      {ideas.sheets}
     </View>
   );
 }
 
-const makeStyles = ({ space }: Theme) => ({
+const makeStyles = ({ v, space }: Theme) => ({
   screen: { flex: 1 },
-  header: { paddingTop: space.s1, paddingHorizontal: space.s4, paddingBottom: 10 },
-  done: { paddingTop: 10, paddingHorizontal: space.s8 },
+  header: { paddingTop: v(space.s1), paddingHorizontal: space.s4, paddingBottom: v(10) },
+  done: { paddingTop: v(10), paddingHorizontal: space.s8 },
 }) as const;
