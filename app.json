@@ -48,6 +48,16 @@
           "icon": "./assets/icon/notification.png",
           "color": "#A8490D"
         }
+      ],
+      "expo-secure-store",
+      [
+        "expo-share-intent",
+        {
+          "disableIOS": true,
+          "androidIntentFilters": [
+            "text/*"
+          ]
+        }
       ]
     ],
     "experiments": {
