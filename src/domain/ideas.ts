@@ -30,7 +30,7 @@ export function hashtag(niche: string): string {
   return words.length ? `#${words.map((w) => w[0].toUpperCase() + w.slice(1)).join('')}` : '';
 }
 
-function fill(template: Template, niche: string): Idea {
+export function fillTemplate(template: Template, niche: string): Idea {
   // The niche is free text, so only the first letter of the result is forced to upper case.
   const put = (text: string) => {
     const filled = text.replaceAll('{topic}', niche);
@@ -72,7 +72,7 @@ export function pickIdea({ templates, niches, platform, used, turn }: PickInput)
   const pool = fresh.length ? fresh : [...all].sort((a, b) => usedAt(a).localeCompare(usedAt(b)));
   // Recycled ideas start from the oldest, so only fresh ones move with the day.
   const chosen = pool[fresh.length ? turn % pool.length : 0];
-  return fill(chosen.template, chosen.niche);
+  return fillTemplate(chosen.template, chosen.niche);
 }
 
 export function ideaText(idea: Pick<Idea, 'hook' | 'caption' | 'hashtags'>): string {
