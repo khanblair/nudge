@@ -16,7 +16,7 @@ At the end of each session that changed code or docs:
 `Not started`, `In progress`, `In review`, `Blocked` (reason in open questions), `Done` (the "done when" passes).
 
 ## Current phase
-Build order stages 1 to 6 run on the emulator. Stages 1 to 4 are pushed on `feat/home-logging`; 5 and 6 are not committed. Next: the APK on the phone (T0.3, T3.4), then quality and release.
+Build order stages 1 to 6 run on the emulator. All six are pushed on `feat/home-logging`, not yet merged. Next: the APK on the phone (T0.3, T3.4), then quality and release.
 
 ## Phase status
 | Phase | Status |
