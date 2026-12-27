@@ -114,9 +114,9 @@ export default function Stats() {
   );
 }
 
-const makeStyles = ({ space }: Theme) => ({
+const makeStyles = ({ v, space }: Theme) => ({
   screen: { flex: 1 },
-  title: { paddingTop: space.s1, paddingHorizontal: space.s4, paddingBottom: 10 },
+  title: { paddingTop: v(space.s1), paddingHorizontal: space.s4, paddingBottom: v(10) },
   // Laid over the list: taking a place of its own would make the list jump.
   bar: {
     position: 'absolute',
@@ -128,7 +128,7 @@ const makeStyles = ({ space }: Theme) => ({
     justifyContent: 'center',
     borderBottomWidth: 1,
   },
-  history: { paddingTop: 14, paddingHorizontal: space.s8, paddingBottom: 6 },
+  history: { paddingTop: v(14), paddingHorizontal: space.s8, paddingBottom: v(6) },
   searching: { paddingTop: BAR_HEIGHT + space.s3 },
-  empty: { alignItems: 'center', gap: space.s3, paddingTop: 80 },
+  empty: { alignItems: 'center', gap: space.s3, paddingTop: v(80) },
 }) as const;

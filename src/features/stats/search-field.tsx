@@ -3,14 +3,16 @@ import { Pressable, TextInput, View } from 'react-native';
 
 import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
-export function SearchField({ value, onChange }: { value: string; onChange: (text: string) => void }) {
+type Props = { value: string; onChange: (text: string) => void; label?: string };
+
+export function SearchField({ value, onChange, label = 'Search posts' }: Props) {
   const { colors, type } = useTheme();
   const styles = useStyles(makeStyles);
   return (
     <View style={[styles.field, { backgroundColor: colors.line }]}>
       <Search size={18} strokeWidth={1.75} color={colors.textMuted} />
       <TextInput
-        accessibilityLabel="Search posts"
+        accessibilityLabel={label}
         placeholder="Search"
         placeholderTextColor={colors.textMuted}
         value={value}
@@ -32,7 +34,7 @@ export function SearchField({ value, onChange }: { value: string; onChange: (tex
   );
 }
 
-const makeStyles = ({ radius, space, touch }: Theme) => ({
+const makeStyles = ({ v, radius, space, touch }: Theme) => ({
   field: {
     marginHorizontal: space.s4,
     minHeight: touch,
@@ -42,6 +44,6 @@ const makeStyles = ({ radius, space, touch }: Theme) => ({
     paddingLeft: space.s3,
     borderRadius: radius.tile,
   },
-  input: { flex: 1, paddingVertical: space.s2, lineHeight: undefined },
+  input: { flex: 1, paddingVertical: v(space.s2), lineHeight: undefined },
   clear: { width: touch, height: touch, alignItems: 'center', justifyContent: 'center' },
 }) as const;

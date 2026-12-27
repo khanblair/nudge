@@ -96,11 +96,11 @@ export function HistoryList({ ref, posts, query, header, bottom, onScroll, onCle
   );
 }
 
-const makeStyles = ({ radius, space }: Theme) => ({
-  title: { paddingTop: 14, paddingHorizontal: space.s8, paddingBottom: 6 },
+const makeStyles = ({ v, radius, space }: Theme) => ({
+  title: { paddingTop: v(14), paddingHorizontal: space.s8, paddingBottom: v(6) },
   item: { marginHorizontal: space.s4, borderLeftWidth: 1, borderRightWidth: 1, overflow: 'hidden' },
   first: { borderTopWidth: 1, borderTopLeftRadius: radius.card, borderTopRightRadius: radius.card },
   last: { borderBottomWidth: 1, borderBottomLeftRadius: radius.card, borderBottomRightRadius: radius.card },
   line: { height: 1, marginLeft: 60 },
-  none: { alignItems: 'center', gap: space.s3, paddingTop: space.s8 },
+  none: { alignItems: 'center', gap: space.s3, paddingTop: v(space.s8) },
 }) as const;

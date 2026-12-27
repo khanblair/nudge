@@ -71,8 +71,8 @@ export function DayPosts(props: Props) {
   );
 }
 
-const makeStyles = ({ space }: Theme) => ({
-  title: { paddingTop: 14, paddingHorizontal: space.s8, paddingBottom: 6 },
+const makeStyles = ({ v, space }: Theme) => ({
+  title: { paddingTop: v(14), paddingHorizontal: space.s8, paddingBottom: v(6) },
   row: { minHeight: 56, flexDirection: 'row', alignItems: 'center', paddingLeft: space.s4, paddingRight: space.s2 },
   flex: { flex: 1 },
   centered: { alignItems: 'center', textAlign: 'center', gap: space.s3, padding: space.s4 },

@@ -9,7 +9,6 @@ import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 export type CalendarCell = { date: LocalDate; look: CalendarLook; today: boolean };
 
-const LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
 const SAID: Record<CalendarLook, string> = { posted: ', posted', missed: ', missed', upcoming: '', plain: '' };
 const SWIPE = 48;
 
@@ -39,7 +38,7 @@ function Day({ cell, selected, onPress }: { cell: CalendarCell; selected: boolea
           style={[
             filled ? styles.small : type.subheadline,
             { color: filled ? colors.onAccent : cell.look === 'plain' ? colors.textMuted : colors.text },
-            cell.today && !filled && { fontFamily: font.bold },
+            cell.today && !filled && { ...font.bold },
           ]}>
           {day.getDate()}
         </Text>
@@ -97,9 +96,9 @@ export function MonthCard({ month, cells, selected, onSelect, onTurn }: Props) {
         {arrow(1)}
       </View>
       <View style={styles.grid}>
-        {LETTERS.map((letter, index) => (
-          <Text key={index} style={[type.caption, styles.letter, { color: colors.textMuted }]}>
-            {letter}
+        {cells.slice(0, 7).map((cell) => (
+          <Text key={cell.date} style={[type.caption, styles.letter, { color: colors.textMuted }]}>
+            {format(parseISO(cell.date), 'EEEEE')}
           </Text>
         ))}
         {cells.map((cell) => (
@@ -110,14 +109,14 @@ export function MonthCard({ month, cells, selected, onSelect, onTurn }: Props) {
   );
 }
 
-const makeStyles = ({ radius, space, touch, font }: Theme) => ({
-  card: { marginHorizontal: space.s4, borderWidth: 1, borderRadius: radius.card, paddingHorizontal: space.s2, paddingBottom: space.s2 },
-  head: { flexDirection: 'row', alignItems: 'center', paddingTop: 4, paddingLeft: space.s3 },
+const makeStyles = ({ v, radius, space, touch, font, sz }: Theme) => ({
+  card: { marginHorizontal: space.s4, borderWidth: 1, borderRadius: radius.card, paddingHorizontal: space.s2, paddingBottom: v(space.s2) },
+  head: { flexDirection: 'row', alignItems: 'center', paddingTop: v(4), paddingLeft: space.s3 },
   title: { flex: 1 },
   arrow: { width: touch, height: touch, alignItems: 'center', justifyContent: 'center' },
   grid: { flexDirection: 'row', flexWrap: 'wrap' },
   letter: { width: '14.28%', textAlign: 'center' },
   cell: { width: '14.28%', height: touch, alignItems: 'center', justifyContent: 'center' },
-  circle: { width: 36, height: 36, borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
-  small: { fontFamily: font.bold, fontSize: 12, lineHeight: 13 },
+  circle: { width: sz(36), height: sz(36), borderRadius: radius.full, alignItems: 'center', justifyContent: 'center' },
+  small: { ...font.bold, fontSize: 12, lineHeight: 13 },
 }) as const;

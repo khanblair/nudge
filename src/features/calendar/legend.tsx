@@ -34,13 +34,13 @@ export function Legend() {
   );
 }
 
-const makeStyles = ({ radius, space }: Theme) => ({
+const makeStyles = ({ v, radius, space }: Theme) => ({
   legend: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     columnGap: space.s3,
-    rowGap: space.s1,
-    paddingTop: space.s2,
+    rowGap: v(space.s1),
+    paddingTop: v(space.s2),
     paddingHorizontal: space.s8,
   },
   item: { flexDirection: 'row', alignItems: 'center', gap: 5 },

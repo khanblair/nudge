@@ -6,8 +6,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDataVersion } from '@/data/changes';
 import { countByDay, hasPosts, postsOn } from '@/data/posts-repo';
 import { installedOn } from '@/data/progress-repo';
+import { getWeekRules } from '@/data/week-repo';
 import { calendarLook, monthGrid } from '@/domain/calendar';
-import { toLocalDate, type LocalDate } from '@/domain/week';
+import { chosenStart, toLocalDate, type LocalDate } from '@/domain/week';
 import { DayPosts } from '@/features/calendar/day-posts';
 import { Legend } from '@/features/calendar/legend';
 import { MonthCard } from '@/features/calendar/month-card';
@@ -19,7 +20,7 @@ import { TAB_BAR_HEIGHT } from '@/theme/tokens';
 import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 function loadMonth(month: Date, selected: LocalDate, now: Date) {
-  const dates = monthGrid(month);
+  const dates = monthGrid(month, chosenStart(getWeekRules()));
   const today = toLocalDate(now);
   const installed = installedOn(now);
   const posted = new Set(countByDay(dates[0], dates[dates.length - 1]).map((row) => row.localDate));
@@ -96,7 +97,7 @@ export default function Calendar() {
   );
 }
 
-const makeStyles = ({ space }: Theme) => ({
+const makeStyles = ({ v, space }: Theme) => ({
   screen: { flex: 1 },
-  header: { paddingTop: space.s1, paddingHorizontal: space.s4, paddingBottom: 10 },
+  header: { paddingTop: v(space.s1), paddingHorizontal: space.s4, paddingBottom: v(10) },
 }) as const;
