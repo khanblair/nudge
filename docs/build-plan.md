@@ -2,21 +2,37 @@
 
 ## How to use this plan
 
-Work phases in order and take the lowest open task. A task is done only when its "done when" is checked with evidence. Add a task here before building anything not listed. Live status is in [progress-tracker.md](progress-tracker.md).
+Build in the order below, which follows the screens in the design. Within a stage take the lowest open task. Task IDs and phases group the work; they do not set the order. A task is done only when its "done when" is checked with evidence. Add a task here before building anything not listed. Live status is in [progress-tracker.md](progress-tracker.md).
+
+## Build order
+
+A stage also builds whatever it needs from a later one, and the task stays open until its own "done when" passes.
+
+| Order | Stage | Design frames | Tasks |
+| --- | --- | --- | --- |
+| Built | Intro and setup | I.0 to I.4, setup | T0.1, T0.4, T1.4, T1.7 |
+| 1 | Home and tabs | 2.x | T0.2, T1.1, T1.2, T1.3, T2.2, T2.3, T4.1, T4.3 |
+| 2 | Logging | 3.1 to 3.5 | T2.1 |
+| 3 | Reminders and snooze | 3.6 to 3.8, notifications | T0.3, then T3.1 to T3.6 |
+| 4 | Calendar and stats | Calendar, Stats | T2.4 to T2.6 |
+| 5 | Ideas and AI | Ideas | T4.2, T4.4 to T4.11 |
+| 6 | Settings and appearance | Settings | T1.5, T1.6, T4.12 |
+| 7 | Quality and release | All | T0.5 to T0.8, T5.1 to T5.4 |
+| After v1 | Backup, phone calendar | None yet | T6.x, T7.x |
 
 ## Milestones
 
-| Milestone | Phases | Target | Can demo |
+| Milestone | Stages | Target | Can demo |
 | --- | --- | --- | --- |
-| M1 First usable APK | 0 to 3 | Before M2 | Setup, logging, countdowns, nudges on the phone |
-| M2 v1 | 4 and 5 | 28 December 2026, evening | Ideas and AI |
-| M3 After v1 | 6 and 7 | No date | Backup and phone calendar |
+| M1 First usable app | 1 to 3 | Before M2 | Setup, logging, countdowns, nudges on the phone |
+| M2 v1 | 4 to 7 | 28 December 2026, evening | Calendar, stats, ideas, AI, settings |
+| M3 After v1 | After v1 | No date | Backup and phone calendar |
 
 Cut order if M2 is at risk (default, not confirmed): T4.12 update check, T3.6 shortcuts, T4.10 improve, T4.6 rewrite for all, then the per-platform streak rule, then automatic batch refill (keep "Get ideas" by hand).
 
 ## Phase 0: setup and quality
 
-Goal: an empty app installs on the phone and bad changes fail checks. Depends on: go-ahead (O1). Testing: each check is proved by a seeded violation.
+Goal: an empty app installs on the phone and bad changes fail checks. Testing: each check is proved by a seeded violation.
 
 | ID | Task | Done when |
 | --- | --- | --- |
@@ -31,7 +47,7 @@ Goal: an empty app installs on the phone and bad changes fail checks. Depends on
 
 ## Phase 1: data, settings, setup
 
-Goal: every choice is stored and editable. Depends on: Phase 0.
+Goal: every choice is stored and editable.
 
 | ID | Task | Done when |
 | --- | --- | --- |
@@ -47,7 +63,7 @@ Testing: unit tests for `domain/`; repository tests for migrations.
 
 ## Phase 2: logging and progress
 
-Goal: log a post and see where the week stands. Depends on: Phase 1.
+Goal: log a post and see where the week stands.
 
 | ID | Task | Done when |
 | --- | --- | --- |
@@ -62,7 +78,7 @@ Testing: unit tests for streak; manual check of each screen at 360 dp.
 
 ## Phase 3: nudges
 
-Goal: the phone reminds you at the right times. Depends on: Phase 2.
+Goal: the phone reminds you at the right times.
 
 | ID | Task | Done when |
 | --- | --- | --- |
@@ -77,12 +93,12 @@ Testing: planner unit tests; on the phone set times a few minutes ahead. To forc
 
 ## Phase 4: ideas and AI
 
-Goal: there is always something to post. Depends on: Phase 3.
+Goal: there is always something to post.
 
 | ID | Task | Done when |
 | --- | --- | --- |
 | T4.1 | Idea pack with topic slots and recycling; idea card on Home | Home and Ideas show ideas in airplane mode, also after every template was used |
-| T4.2 | Own saved ideas | Add, edit, delete work |
+| T4.2 | Own saved ideas, within the platform's post length | Add, edit, delete work; the counter matches `domain/limits.ts` |
 | T4.3 | Use idea, open platform, "Posted?" | Each of the six opens on the phone or falls back to the website; question survives a force-close |
 | T4.4 | AI client, key storage, default models from provider docs | Real key returns valid cards from both presets; `http` refused |
 | T4.5 | Batch and refill | Refill runs once per platform per day at most |
@@ -98,7 +114,7 @@ Testing: client tests with a fake server reply, including malformed output.
 
 ## Phase 5: release v1
 
-Goal: a safe, usable 1.0.0 on the phone. Depends on: Phase 4.
+Goal: a safe, usable 1.0.0 on the phone.
 
 | ID | Task | Done when |
 | --- | --- | --- |
@@ -111,7 +127,7 @@ Phone checklist: setup, log, restart, countdowns, three nudges, AI with key, pac
 
 ## Phase 6: backup
 
-Goal: history survives a lost phone. Depends on: Phase 5. Testing: export and import round-trip test, then a restart check on the phone.
+Goal: history survives a lost phone. Testing: export and import round-trip test, then a restart check on the phone.
 
 | ID | Task | Done when |
 | --- | --- | --- |
@@ -120,7 +136,7 @@ Goal: history survives a lost phone. Depends on: Phase 5. Testing: export and im
 
 ## Phase 7: phone calendar
 
-Goal: posting fits the calendar. Depends on: Phase 5. Testing: unit test of what is sent to AI, then event creation on the phone.
+Goal: posting fits the calendar. Testing: unit test of what is sent to AI, then event creation on the phone.
 
 | ID | Task | Done when |
 | --- | --- | --- |

@@ -35,24 +35,24 @@ Rules used by several features:
 
 ### F2. Log a post
 - What: one tap per platform; optional link and note; add a forgotten post; delete with undo.
-- How: one tap on a platform logs it with the current time. The toast offers Undo and "Add link or note". The log sheet handles details and past dates. Counts original posts, also the same content on each platform. Not replies, reposts, quotes or stories.
+- How: one tap on a platform logs it with the current time. The toast offers Undo and "Add link or note". The log sheet handles details and past dates; its note stops at the platform's post length (`domain/limits.ts`). Counts original posts, also the same content on each platform. Not replies, reposts, quotes or stories.
 - Why: the data behind every number.
 - Checks: acceptance: 1 tap from Home logs; a past date changes that week. Smell: one `logPost` path for all callers. Slop: confirmation text is under 5 words.
-- Phase 2. Status: planned.
+- Phase 2. Status: built, on the emulator only. A past post opens from a past day in the week strip.
 
 ### F3. Home countdowns
 - What: per platform posts left this week, days left in the week and month (today included), posts this week and month, streak, and one idea card for the suggested platform (furthest behind, or longest since last post when all targets are met).
 - How: computed from posts and this week's targets.
 - Why: shows what to do today.
 - Checks: acceptance: unit tests at week and month edges. Smell: no date maths in components. Slop: numbers, not cheerleading.
-- Phase 2. Status: planned.
+- Phase 2. Status: built, on the emulator only.
 
 ### F4. Streak
 - What: weeks in a row that pass the chosen rule.
 - How: default rule: `sum(min(logged, target)) / sum(target) >= 0.8`. Extra posts on one platform do not cover another. Other rules: every target met, or one streak per platform. The current week counts as soon as it passes. A week with all targets 0 is skipped. Switching the rule recalculates all past weeks against their saved targets.
 - Why: success is measured by week.
 - Checks: acceptance: table tests for all three rules. Smell: one function, rule passed in. Slop: no shaming copy.
-- Phase 2. Status: planned.
+- Phase 2. Status: the 80% and every-target rules are built; one streak per platform and the setting are planned.
 
 ### F5. Calendar and Stats
 - What: a month view and counts with history (date, time, platform, link, note).
@@ -80,7 +80,7 @@ Rules used by several features:
 - How: the pending idea is saved before leaving the app, so the question survives Android closing it. Yes logs the post and marks the idea used. The question expires after 24 hours.
 - Why: joins idea and logging.
 - Checks: acceptance: force-close after Use, reopen, question appears. Smell: platform links live in one file. Slop: the question is one word plus the platform.
-- Phase 4. Status: planned.
+- Phase 4. Status: built, on the emulator only; platform links are not tested on the phone.
 
 ### F9. One idea for all platforms
 - What: type a thought, get one card per enabled platform.
@@ -103,7 +103,7 @@ Rules used by several features:
 - Checks: acceptance: each option survives a restart; extra large at 360 dp clips nothing; all palettes pass the contrast test. Smell: no component reads a setting directly, only the theme. Slop: option names say what changes.
 - Phase 1. Status: planned.
 
-### F12. Reminder buttons and snooze (Phase 3, planned)
+### F12. Reminder buttons and snooze (Phase 3, built; closed app untested)
 - What: the reminder has Posted, Snooze 1 h and More. More offers: in 1 hour, this evening, tomorrow morning.
 - How: Posted opens Nudge and logs the named platform, with Undo. "This evening" uses the follow-up time and "tomorrow morning" the reminder time; a passed choice is hidden. A snooze is saved, so recalculating the schedule keeps it. The follow-up has no Posted button when several platforms are behind; the summary has no buttons.
 - Why: acting takes one tap.
@@ -127,7 +127,7 @@ Rules used by several features:
 - Why: ideas are captured when seen.
 - Checks: acceptance: works with the app closed and open. Smell: same save path as own ideas. Slop: no confirmation screen beyond the form.
 
-### F16. Icon shortcuts (Phase 3, planned)
+### F16. Icon shortcuts (Phase 3, built; opening untested)
 - What: long-press the app icon for "Log a post" and "Get an idea".
 - How: they open the platform chooser or the Ideas screen.
 - Why: fewer taps.
@@ -145,7 +145,7 @@ Rules used by several features:
 - Why: a sideloaded app has no store to update it.
 - Checks: acceptance: offline is silent; newer version is offered. Smell: one version comparison. Slop: shows both version numbers.
 
-### F19. Search and haptics (Phase 2 and 4, planned)
+### F19. Search and haptics (Phase 2 and 4, search built; switch planned)
 - What: search ideas and history; a short vibration on log.
 - How: every typed word must match; haptics have a switch.
 - Why: find old ideas fast and feel that a log worked.

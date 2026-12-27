@@ -16,16 +16,16 @@ At the end of each session that changed code or docs:
 `Not started`, `In progress`, `In review`, `Blocked` (reason in open questions), `Done` (the "done when" passes).
 
 ## Current phase
-Phases 0 and 1: intro and setup run on the emulator.
+Build order stages 1 to 4 (Home, logging, reminders, calendar and stats) run on the emulator. Next: the APK on the phone (T0.3, T3.4), then Ideas.
 
 ## Phase status
 | Phase | Status |
 | --- | --- |
 | 0 Setup and quality | In progress |
 | 1 Data, settings, setup | In progress |
-| 2 Logging and progress | Not started |
-| 3 Nudges | Not started |
-| 4 Ideas and AI | Not started |
+| 2 Logging and progress | In progress |
+| 3 Nudges | In progress |
+| 4 Ideas and AI | In progress |
 | 5 Release v1 | Not started |
 | 6 Backup | Not started |
 | 7 Phone calendar | Not started |
@@ -36,35 +36,35 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | ID | Owner | Status | Note |
 | --- | --- | --- | --- |
 | T0.1 | Agent | Done | Public `khanblair/nudge` |
-| T0.2 | Agent | In progress | No tabs yet |
+| T0.2 | Agent | Done |  |
 | T0.3 | Blair and agent | Not started | Needs the phone |
 | T0.4 | Agent | Done | Seeded checks fail |
 | T0.5 | Agent | Not started |  |
 | T0.6 | Agent | Not started |  |
 | T0.7 | Agent | Not started |  |
 | T0.8 | Agent | Not started |  |
-| T1.1 | Agent | In progress | Setup tables only |
-| T1.2 | Agent | Not started |  |
-| T1.3 | Agent | In progress | Primitives setup needs |
+| T1.1 | Agent | Done | Posts survive a force-close |
+| T1.2 | Agent | Done | Unit tests |
+| T1.3 | Agent | Done | Emulator, light and dark |
 | T1.4 | Agent | Done | Emulator |
 | T1.5 | Agent | Not started |  |
 | T1.7 | Agent | Done | Emulator |
 | T1.6 | Agent | Not started |  |
-| T2.1 | Agent | Not started |  |
-| T2.2 | Agent | Not started |  |
-| T2.3 | Agent | Not started |  |
-| T2.4 | Agent | Not started |  |
-| T2.5 | Agent | Not started |  |
-| T2.6 | Agent | Not started |  |
-| T3.1 | Agent | Not started |  |
-| T3.2 | Agent | Not started |  |
-| T3.3 | Agent | Not started |  |
+| T2.1 | Agent | Done | Emulator |
+| T2.2 | Agent | Done | Unit tests match the board |
+| T2.3 | Agent | In progress | No per-platform rule yet |
+| T2.4 | Agent | Done | Emulator; red days by unit test |
+| T2.5 | Agent | Done | Emulator |
+| T2.6 | Agent | In progress | Search done; tick switch comes with Settings |
+| T3.1 | Agent | Done | Exact alarm granted on the emulator |
+| T3.2 | Agent | Done | Unit tests; one reminder on time |
+| T3.3 | Agent | Done | Unit tests |
 | T3.4 | Blair | Not started | Needs the phone |
-| T3.5 | Agent | Not started |  |
-| T3.6 | Agent | Not started |  |
-| T4.1 | Agent | Not started |  |
+| T3.5 | Agent | In progress | Posted works with the app in the background; closed app and snooze untested |
+| T3.6 | Agent | In progress | Registered; opening them untested |
+| T4.1 | Agent | In progress | Home card; no Ideas tab yet |
 | T4.2 | Agent | Not started |  |
-| T4.3 | Agent | Not started |  |
+| T4.3 | Agent | In progress | Links not tested on the phone |
 | T4.4 | Agent | Not started | Needs a key on the phone |
 | T4.5 | Agent | Not started |  |
 | T4.6 | Agent | Not started |  |
@@ -86,20 +86,16 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 ## Decisions log
 | Date | Decision | Reason | Docs |
 | --- | --- | --- | --- |
-| 2026-12-27 | Android, Expo, local data, no backend | Owner | overview |
-| 2026-12-27 | Weekly targets and streak; AI, pack and own ideas | Owner | scope |
-| 2026-12-27 | DeepSeek and OpenRouter; EAS APK; public repo | Owner | overview |
-| 2026-12-27 | Target 2, times 09:00, 19:00, 20:00, 80% rule, pace formula | Default, accepted by "go with suggested" | scope |
-| 2026-12-27 | Exact alarms, 30-day nudge window, key bound to host, Auto Backup off | Default, not confirmed | architecture, security |
-| 2026-12-27 | Daily reminder continues after targets are met, as "Week done" | Default, not confirmed; a daily message was asked for | scope |
-| 2026-12-27 | EAS builds under the `khanblair` account only | Owner | development |
-| 2026-12-27 | Ship 10 palettes and appearance settings in v1 | Owner | tokens, scope |
-| 2026-12-27 | Default palette Paper orange, size steps, 1.6 text cap | Default, not confirmed | tokens |
 | 2026-12-27 | App font choice and an extra small size | Owner | tokens, scope |
 | 2026-12-27 | v1 adds reminder buttons, snooze, AI test, fill-ins, autosave, share in, shortcuts, improve, update check, search, haptics | Owner | scope, plan |
 | 2026-12-27 | iOS look and feel on Android; Inter as default font | Owner; font by default | tokens, rules |
+| 2026-12-27 | Build in the order of the design screens; reminders before calendar and stats | Owner | plan |
+| 2026-12-27 | Solid tab bar until blur is added; a past day in the week strip adds a past post | Default, not confirmed | tokens, scope |
 | 2026-12-27 | Intro slides are in v1; entrances play once, ambient motion loops | Owner; motion by default | scope |
 | 2026-12-27 | Budgets, code limits, coverage floor, cut order, package id | Default, not confirmed | architecture, standards, plan |
+| 2026-12-27 | Each platform shows its own logo (Font Awesome brands), in one theme colour | Owner asked for proper icons; one colour by default | tokens |
+| 2026-12-27 | Post notes stop at the free-account post length; X Premium has no setting | Owner; only the X figure is from the platform | scope |
+| 2026-12-27 | Every reminder button opens the app; Ideas tap and shortcut open Home until Ideas exists | Default, not confirmed | architecture |
 
 ## Open questions
 | No. | Question | Owner | Date | Status |
@@ -109,6 +105,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | O3 | Default AI model for each preset? Decide at T4.4 | Agent | 2026-12-27 | Open |
 | O4 | Which platform links open the app's composer on the phone? Test at T4.3 | Agent | 2026-12-27 | Open |
 | O5 | Does folder access survive restart for auto backup? Test at T6.2 | Agent | 2026-12-27 | Open |
+| O6 | Should a past post dated before install count toward the streak? Today it does | Blair | 2026-12-27 | Open |
 
 ## Security findings
 | Finding | Severity | Status |
@@ -121,6 +118,8 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Blair and agent | Interview, design, this docs set | Answer O1, start T0.1 |
 | 2026-12-27 | Agent | Repo created and pushed (T0.1) | Answer O1, start T0.2 |
 | 2026-12-27 | Agent | Intro, logo and setup on the emulator (T1.4, T1.7) | Owner review, then T0.2 tabs |
+| 2026-12-27 | Agent | Home, tabs, logging, idea card, "Posted?" on the emulator | Owner review, then stage 3 reminders |
+| 2026-12-27 | Agent | Reminders, snooze, icon shortcuts, Calendar, Stats | APK on the phone, then Ideas |
 
 ## File changes log
 | Date | Change |
@@ -129,6 +128,9 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Added `.gitignore`; removed `DESIGN.md`, `QUESTIONS.md`, `form/` |
 | 2026-12-27 | Added the app: `src/`, `assets/`, config |
 | 2026-12-27 | Setup: a typed niche now enables Next and is added; checked with `npx expo run:android` |
+| 2026-12-27 | Added `(tabs)/`, Home, logging and idea features; removed `src/app/index.tsx` |
+| 2026-12-27 | Added platform logos and `domain/limits.ts` with its test |
+| 2026-12-27 | Added `features/reminders`, `calendar`, `stats`, the reminder planner and `expo-quick-actions` |
 
 ## Doc changes log
 | Date | Change |
@@ -140,6 +142,8 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Removed stale file names from structure and T0.1 |
 | 2026-12-27 | Added the intro to F1, T1.7 and the UI rules |
 | 2026-12-27 | Development: run with `npx expo run:android` |
+| 2026-12-27 | Plan reordered to the design; structure, registry, architecture, tokens and code rules match the Home build |
+| 2026-12-27 | Structure, registry and architecture match reminders, calendar and stats |
 
 ## Notes for later
 - Learn from which ideas get used and favour that style.

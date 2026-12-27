@@ -10,7 +10,8 @@
 | bun | 1.3 | `bun --version` |
 | EAS CLI | 27 | `eas --version` |
 | Expo access to the `khanblair` account | owner | `eas whoami` |
-| Android platform tools (optional) | any | `adb version` |
+| Android SDK with platform tools | any | `adb version` |
+| JDK | 21 | `"$JAVA_HOME/bin/java" -version` |
 | Android phone | Android 7 or later | Settings, About phone |
 
 ## First-time setup (planned)

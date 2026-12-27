@@ -30,16 +30,16 @@ There is no background job of our own.
 
 | Module | Owns | Exposes |
 | --- | --- | --- |
-| `domain/` | Week, pace, streak, platform choice, notification plan. Pure functions | Typed functions, no I/O |
+| `domain/` | Week, pace, streak, platform choice, post length limits, notification plan. Pure functions | Typed functions, no I/O |
 | `data/` | Database, migrations, queries | Repositories |
 | `services/ai` | Requests, prompts, response checks | `generateIdeas`, `rewriteForAll` |
-| `services/notifications` | Permissions, channel, scheduling | `reschedule()` |
+| `services/notifications` | Permissions, channel, buttons, scheduling, taps | `schedulePlan`, `onReminderTap` |
 | `services/secrets` | API keys | get, set, delete per provider |
 | `services/platforms` | Links and copy per platform | `openPlatform` |
 | `services/share` | Incoming shared text and links | `onShared` |
-| `services/shortcuts` | Launcher shortcuts | `registerShortcuts` |
+| `services/shortcuts` | Launcher shortcuts | `registerShortcuts`, `onShortcut` |
 | `services/updates` | Latest release check | `checkForUpdate` |
-| `services/haptics` | Vibration, respects the switch | `tick` |
+| `services/haptics` | Vibration; the switch comes with T2.6 | `tick` |
 | `features/` | Screen logic | Components and hooks |
 
 UI never queries the database or calls the network directly.
@@ -48,20 +48,20 @@ UI never queries the database or calls the network directly.
 
 | Path | Kind | Error and retry rule |
 | --- | --- | --- |
-| Features to data | Async calls | Show an error with Retry; never drop typed text |
+| Features to data | Sync calls (expo-sqlite sync API) | Show an error with Retry; never drop typed text |
 | Data change to UI | Data version counter that reruns queries | None needed |
-| Data change to notifications | `reschedule()` after log, delete, setting change and app open | Log the error, show a banner in Settings |
+| Data change to notifications | `reschedule()` after log, delete, setting change and app open | Log the error; a Settings banner comes with that screen |
 | App to AI | HTTPS `POST {baseUrl}/chat/completions` | 30 second timeout, one retry on network error or 5xx, none on 4xx |
 | App to GitHub | HTTPS `GET https://api.github.com/repos/khanblair/nudge/releases/latest` | Daily at most; failures are silent |
 
 ## Key flows
 
-1. **Log a post:** one tap on a platform saves a row with the current time, refreshes queries, reschedules and shows a toast with Undo and "Add link or note". Failure: the toast says it was not saved and offers Retry. The log sheet keeps typed text on failure.
-2. **Use an idea:** save `pending_post`, copy text, open the platform. On return or next launch ask "Posted?". Yes runs flow 1; No clears the pending row. If the app cannot be opened, open the website; the text is already copied.
-3. **Plan nudges:** posts are only logged in the app, so future state is known at each recalculation. Cancel all scheduled nudges, then schedule dated ones for the next 30 days: a reminder for each day, a follow-up only on days a platform would be behind if nothing more is logged, and a summary each Sunday. Days in later weeks start from zero posts. Summary text is as of the last recalculation. Permission missing: show a banner, schedule nothing.
+1. **Log a post:** one tap on a platform saves a row with the current time, refreshes queries, reschedules and shows a toast with Undo and "Add link or note". A past day in the Home week strip adds a post for that day. Failure: a banner on Home says it was not saved and offers Retry, which keeps the time of the first tap. The log sheet shows the same error and keeps typed text.
+2. **Use an idea:** save `pending_post`, copy text, open the platform. On return or next launch ask "Posted?". Yes runs flow 1 with the time the app was left; No clears the pending row. Undo or delete makes the idea available again. If the app cannot be opened, open the website; the text is already copied.
+3. **Plan nudges:** posts are only logged in the app, so future state is known at each recalculation. Schedule dated nudges for the next 30 days under fixed ids, then cancel any not in the new plan: a reminder for each day, a follow-up only on days a platform would be behind if nothing more is logged, and a summary each Sunday. Days in later weeks start from zero posts. Summary text is as of the last recalculation. Permission missing: show a banner, schedule nothing.
 4. **Refill ideas:** on app open, if a key and network exist, request a batch for each platform below 2 unused AI ideas, at most once per day each. Validate, store, show. Failure: keep what exists and show the error on the Ideas screen.
 
-5. **Reminder button:** Posted opens the app and runs flow 1. Snooze saves `snooze_until` and the platform, then recalculates (flow 3 includes the snoozed nudge).
+5. **Reminder button:** every button opens the app, so nothing runs while it is closed. Posted runs flow 1; the tap is noted first, so a redelivered tap logs nothing. Snooze saves `snooze_until` and the platform, then recalculates (flow 3 includes the snoozed nudge).
 6. **Share in:** Android passes text or a link; the idea form opens prefilled; Save stores it with source `shared`.
 7. **Update check:** compare the release tag with the installed version; if newer, offer to open the release page.
 
@@ -69,7 +69,7 @@ UI never queries the database or calls the network directly.
 
 | Object | States | Events and side effects |
 | --- | --- | --- |
-| Idea | queued, saved, used | Save: queued to saved. Confirm posted: to used. Delete: removed |
+| Idea | queued, saved, used | Save: queued to saved. Confirm posted: `used_at` set, queued to used; a saved idea stays saved. Delete of its post: available again. Delete: removed |
 | Pending post | none, waiting | Use: waiting. Yes: log post. No or 24 hours: none |
 | Post | logged, deleted | Delete shows Undo for 5 seconds, then the row is removed |
 | Week | running, passed, missed | Passed as soon as the rule is met; missed when the week ends without it |
@@ -82,14 +82,14 @@ UI never queries the database or calls the network directly.
 | `niches` | id, name | Free text |
 | `settings` | key, value | Typed in code; no secrets |
 | `posts` | id, platform_id, posted_at, local_date, link, note, idea_id, created_at | Index on (platform_id, local_date) |
-| `ideas` | id, platform_id (empty for shared ideas), source (ai, own, pack, shared), status, hook, format, caption, hashtags, effort, created_at, used_at | Index on (platform_id, status) |
+| `ideas` | id, template_id (pack ideas), niche, platform_id (empty for shared ideas), source (ai, own, pack, shared), status, hook, format, caption, hashtags, effort, created_at, used_at | Index on (platform_id, status) |
 | `week_targets` | week_start, platform_id, target | Primary key (week_start, platform_id). Past rows never change |
 | `pending_post` | idea_id, platform_id, opened_at | At most one row |
 | `drafts` | key, text, updated_at | One row per input; removed on save |
 
-Appearance keys in `settings`: `palette`, `mode`, `text_size`, `density`, `button_size`, `corners`, `app_font`, `title_font`, `high_contrast`, `home_order`. Other keys include `haptics`, `update_check`, `snooze_until` and `snooze_platform`. The theme hook turns them into values; components never read them.
+Appearance keys in `settings`: `palette`, `mode`, `text_size`, `density`, `button_size`, `corners`, `app_font`, `title_font`, `high_contrast`, `home_order`. Other keys include `haptics`, `update_check`, `snooze_until`, `snooze_platform`, `reminder_on`, `followup_on`, `summary_on` and `handled_response`. The theme hook turns them into values; components never read them.
 
-`posted_at` is UTC ISO 8601. `local_date` and `week_start` are the phone's local date. Missing `week_targets` rows for past weeks are filled on app open with the targets then in force; targets can only change in the app, so this is exact. Schema version lives in SQLite `user_version`. Migrations live in `data/migrations`.
+`posted_at` is UTC ISO 8601. `local_date` and `week_start` are the phone's local date. Missing `week_targets` rows for past weeks are filled on app open with the targets then in force; targets can only change in the app, so this is exact. Schema version lives in SQLite `user_version`. Migrations live in `data/db.ts`.
 
 ## API
 

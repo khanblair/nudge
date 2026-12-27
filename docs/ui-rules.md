@@ -15,7 +15,7 @@
 | --- | --- |
 | Large title that shrinks into the bar on scroll | Material top app bar |
 | Grouped inset lists with inset hairlines and chevrons | Full-width Material lists |
-| Translucent, blurred tab and title bars | Elevated solid bars |
+| Translucent, blurred tab and title bars (the tab bar is solid until blur is added) | Elevated solid bars |
 | Segmented controls, round-knob switches, wheel pickers | Material tabs, switches, clock dialog |
 | Sheets with a grabber; action sheets; centred alerts | Floating action button, snackbar with shadow |
 | Press dims the row; springs on movement; light haptics | Ripple |

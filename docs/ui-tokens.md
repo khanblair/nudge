@@ -10,7 +10,8 @@ The user picks one of ten palettes in Settings. Default: Paper orange (default, 
 
 | Token | Use |
 | --- | --- |
-| `bg`, `surface` | Screen; cards, sheets, tab bar |
+| `bg`, `surface` | Screen; cards and sheets |
+| `bar` | Tab bar; solid until blur is added |
 | `text`, `textMuted` | Main and secondary text |
 | `line`, `control` | Decorative dividers; input and control borders, upcoming marks |
 | `accent`, `accentSoft`, `onAccent` | Primary action and progress; selected background; text on accent |
@@ -74,7 +75,7 @@ All are bundled with the app, so they work offline; all are free to ship (open f
 
 | Token | Size / line | Weight | Use |
 | --- | --- | --- | --- |
-| `display` | 40 / 44 | 700 | Days left, streak |
+| `display` | 40 / 48 | 700 | Days left, streak |
 | `largeTitle` | 34 / 41 | 700 | Screen titles |
 | `title` | 22 / 28 | 700 | Section titles, sheet titles |
 | `headline` | 17 / 22 | 600 | Row and card titles |
@@ -121,7 +122,7 @@ A 2 px `accent` ring with 2 px offset for keyboard and switch access. Pressed st
 
 ## Layout sizes and breakpoints
 
-Screen padding 16. Touch target 48. Tab bar 64 plus bottom inset. Target widths: 360 to 430 dp. Base layout has no breakpoint; above 600 dp, content is centred at 600 wide.
+Screen padding 16. Touch target 48; the week strip days are the one exception, about 42 wide, since seven do not fit at 48. Tab bar 64 plus bottom inset. Target widths: 360 to 430 dp. Base layout has no breakpoint; above 600 dp, content is centred at 600 wide.
 
 ## Layers
 
@@ -129,7 +130,7 @@ Screen padding 16. Touch target 48. Tab bar 64 plus bottom inset. Target widths:
 
 ## Icons
 
-Lucide, stroke 1.75, sizes 16, 20, 24. Platforms show their name with a neutral icon, not copied brand logos.
+Lucide, stroke 1.75, sizes 16, 20, 24. Each platform shows its own logo from Font Awesome brands beside its name, in one theme colour (`components/ui/platform-icon.tsx`).
 
 ## Charts
 
@@ -137,4 +138,4 @@ One bar per platform in `accent` on an `accentSoft` track, list order, with the 
 
 ## Themes
 
-React Native has no CSS variables. `src/theme/tokens.ts` exports typed `light` and `dark` objects with the same keys. A theme hook picks palette, mode (phone, light, dark) and size multipliers from settings. Components never branch on the theme name.
+React Native has no CSS variables. `src/theme/tokens.ts` exports typed `light` and `dark` objects with the same keys. `useTheme()` returns colours, fonts, type, radius, spacing and touch size, and `useStyles(make)` builds a style sheet from them. Today it follows the phone's light or dark mode only; palette and size settings arrive with T1.6 and change what the hook returns. Components never branch on the theme name.
