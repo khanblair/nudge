@@ -1,0 +1,23 @@
+.DS_Store
+
+# Local only
+design/
+.alma-snapshots/
+.alma/
+.claude/
+
+# Secrets
+.env
+.env.*
+*.keystore
+*.jks
+
+# Generated
+node_modules/
+.expo/
+dist/
+coverage/
+android/
+ios/
+*.apk
+*.aab
