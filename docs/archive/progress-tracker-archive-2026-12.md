@@ -22,3 +22,8 @@
 | 2026-12-27 | Created all docs; they replace `DESIGN.md` |
 | 2026-12-27 | Added palettes and appearance settings (F11, T1.6) |
 | 2026-12-27 | Added F12 to F19 and their tasks |
+| 2026-12-27 | Budgets, code limits, coverage floor, cut order, package id | Default, not confirmed | architecture, standards, plan |
+| 2026-12-27 | Added `.gitignore`; removed `DESIGN.md`, `QUESTIONS.md`, `form/` |
+| 2026-12-27 | iOS look rules, type scale, components |
+| 2026-12-27 | Each platform shows its own logo (Font Awesome brands), in one theme colour | Owner asked for proper icons; one colour by default | tokens |
+| 2026-12-27 | Removed stale file names from structure and T0.1 |

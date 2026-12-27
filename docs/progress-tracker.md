@@ -16,7 +16,7 @@ At the end of each session that changed code or docs:
 `Not started`, `In progress`, `In review`, `Blocked` (reason in open questions), `Done` (the "done when" passes).
 
 ## Current phase
-Build order stages 1 to 6 run on the emulator. All six are pushed on `feat/home-logging`, not yet merged. Next: the APK on the phone (T0.3, T3.4), then quality and release.
+Build order stages 1 to 6 are on `main`. Version 1.0.0 is published on GitHub releases and the website is at `https://khanblair.github.io/nudge/`. Next: install it on the phone (T0.3, T3.4), then quality (T5).
 
 ## Phase status
 | Phase | Status |
@@ -37,7 +37,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | --- | --- | --- | --- |
 | T0.1 | Agent | Done | Public `khanblair/nudge` |
 | T0.2 | Agent | Done |  |
-| T0.3 | Blair and agent | In progress | EAS linked and profiles written; no build yet, owner starts it |
+| T0.3 | Blair and agent | In progress | Preview APK built locally; not yet installed on the phone |
 | T0.4 | Agent | Done | Seeded checks fail |
 | T0.5 | Agent | Not started |  |
 | T0.6 | Agent | Not started |  |
@@ -74,10 +74,10 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | T4.10 | Agent | In progress | Built; needs a real key |
 | T4.11 | Agent | In progress | Built; not tried on the device |
 | T4.12 | Agent | In progress | Unit tests; no release exists yet |
-| T5.1 | Agent | Not started |  |
+| T5.1 | Agent | In progress | Secrets, APK and permissions checked; key in logs not checked on a device |
 | T5.2 | Agent | Not started |  |
 | T5.3 | Blair and agent | Not started |  |
-| T5.4 | Agent | Not started |  |
+| T5.4 | Agent | In progress | 1.0.0 published; not yet installed on the phone |
 | T6.1 | Agent | Not started | After v1 |
 | T6.2 | Agent | Not started | After v1 |
 | T7.1 | Agent | Not started | After v1 |
@@ -86,14 +86,14 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 ## Decisions log
 | Date | Decision | Reason | Docs |
 | --- | --- | --- | --- |
-| 2026-12-27 | Budgets, code limits, coverage floor, cut order, package id | Default, not confirmed | architecture, standards, plan |
-| 2026-12-27 | Each platform shows its own logo (Font Awesome brands), in one theme colour | Owner asked for proper icons; one colour by default | tokens |
 | 2026-12-27 | Post notes stop at the free-account post length; X Premium has no setting | Owner; only the X figure is from the platform | scope |
 | 2026-12-27 | Every reminder button opens the app; Ideas tap and shortcut open Home until Ideas exists | Default, not confirmed | architecture |
 | 2026-12-27 | Shared text is added to the unfinished new idea; "Posted?" lives in the tabs layout | Default: nothing typed is lost; one place to ask | architecture |
 | 2026-12-27 | Per-platform streaks pass at 80% each; the headline shows the longest | Default, not confirmed | scope |
 | 2026-12-27 | Default models `deepseek-v4-pro`; goals both, styles honest and casual | Checked against the providers; default | architecture |
 | 2026-12-27 | Cloud builds are started by the owner, or on request | Owner | development |
+| 2026-12-27 | Website lives in `site/`, deployed by GitHub Actions; screens come from the design board | Owner: use existing images. `docs/` must not be published | development |
+| 2026-12-27 | Releases are built on the GitHub runner from a version tag, with the EAS keystore | Owner asked for release setup; no EAS cloud build | development |
 
 ## Open questions
 | No. | Question | Owner | Date | Status |
@@ -123,7 +123,6 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 ## File changes log
 | Date | Change |
 | --- | --- |
-| 2026-12-27 | Added `.gitignore`; removed `DESIGN.md`, `QUESTIONS.md`, `form/` |
 | 2026-12-27 | Added the app: `src/`, `assets/`, config |
 | 2026-12-27 | Setup: a typed niche now enables Next and is added; checked with `npx expo run:android` |
 | 2026-12-27 | Added `(tabs)/`, Home, logging and idea features; removed `src/app/index.tsx` |
@@ -131,18 +130,19 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Added `features/reminders`, `calendar`, `stats`, the reminder planner and `expo-quick-actions` |
 | 2026-12-27 | Added `features/settings`, AI, ideas and theme files, Settings routes, `idea.tsx`, `one-idea.tsx` |
 | 2026-12-27 | Added `eas.json`; linked the EAS project in `app.json` |
+| 2026-12-27 | Added `site/` and the pages and release workflows |
 
 ## Doc changes log
 | Date | Change |
 | --- | --- |
-| 2026-12-27 | iOS look rules, type scale, components |
-| 2026-12-27 | Removed stale file names from structure and T0.1 |
 | 2026-12-27 | Added the intro to F1, T1.7 and the UI rules |
 | 2026-12-27 | Development: run with `npx expo run:android` |
 | 2026-12-27 | Plan reordered to the design; structure, registry, architecture, tokens and code rules match the Home build |
 | 2026-12-27 | Structure, registry and architecture match reminders, calendar and stats |
 | 2026-12-27 | Scope, registry, structure, architecture, security, tokens and library notes match stages 5 and 6 |
 | 2026-12-27 | Development: build profiles and who starts builds |
+| 2026-12-27 | Structure and development cover the website |
+| 2026-12-27 | Development: release workflow. Security: CI secret, library permissions |
 
 ## Notes for later
 - Learn from which ideas get used and favour that style.

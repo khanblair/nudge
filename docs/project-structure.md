@@ -17,6 +17,12 @@ assets/art/               Intro artwork taken from the design board
 assets/icon/              App, adaptive, monochrome, notification icons
 scripts/check-slop.ts     Fails on slop words, emoji and em-dash characters (planned)
 .github/workflows/ci.yml  Checks on push and pull request (planned)
+.github/workflows/pages.yml  Publishes site/ to GitHub Pages from main
+.github/workflows/release.yml  Builds and publishes the APK for a version tag
+site/                     Public website: home, guide, download
+  index.html, guide.html, 404.html  Pages; no build step
+  assets/css, assets/js    One stylesheet; theme, tabs, palettes, latest release
+  assets/img, assets/fonts Screens from the design board, art, icons, Inter and Bricolage
 ```
 Local only, listed in `.gitignore`: `design/` (design board) and `.alma-snapshots/` (editor file history).
 ## App source

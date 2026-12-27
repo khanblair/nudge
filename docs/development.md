@@ -52,13 +52,17 @@ Only the AI provider is real. Use a separate test key with a low spend limit. Ty
 
 Run tests with `bun run test` (Jest), not `bun test`.
 
+## Website
+
+`site/` is plain HTML, CSS and JavaScript. Preview it with `python3 -I -m http.server --directory site 8765` and open `http://localhost:8765`. Its screens are exported from the design board, not captured from the app. It publishes to `https://khanblair.github.io/nudge/` when `site/` changes on `main`, through `.github/workflows/pages.yml`.
+
 ## Testing notes
 
 Reset data by clearing the app's storage in Android settings. To test nudges, move the times a few minutes ahead. Cloud builds take more than a minute: run them in the background.
 
 ## Cloud builds
 
-The project is `@khanblair/nudge` on EAS, linked in `app.json`. Profiles are in `eas.json`. No build has been run yet. The owner starts cloud builds; agents start one only when asked.
+The project is `@khanblair/nudge` on EAS, linked in `app.json`. Profiles are in `eas.json`. The first cloud preview build failed on 2026-12-27 because Maven Central rate limited the builder (HTTP 429); the same profile built locally. The owner starts cloud builds; agents start one only when asked. A local build adds `--local --output <file>.apk` and took about 15 minutes on the owner's Mac.
 
 | Profile | Output | Command |
 | --- | --- | --- |
@@ -78,12 +82,13 @@ App version is `major.minor.patch`, starting at 1.0.0, set in `app.json`.
 
 ## Release steps
 
-1. Checks green on the release commit.
-2. Run the release security checklist in [security.md](security.md).
-3. Raise the version, tag `vX.Y.Z`.
-4. Build the preview APK, install it over the old one, then attach it to a GitHub release tagged `vX.Y.Z` (the update check reads this).
-5. Smoke test: open, log a post, check the next scheduled nudge, fetch one AI idea.
-6. Rollback: Android does not install a lower `versionCode`. Revert the change and build again with a higher one.
+1. Run the release security checklist in [security.md](security.md) and merge to `main`.
+2. Raise `version` in `app.json`, merge, then tag that commit `vX.Y.Z` and push the tag.
+3. `.github/workflows/release.yml` runs the checks, builds the APK on the runner with the EAS keystore, and publishes it with its checksum. The update check and the website read that release.
+4. Install the APK over the old one and smoke test: open, log a post, check the next scheduled nudge, fetch one AI idea.
+5. Rollback: Android does not install a lower `versionCode`. Revert the change and release a higher one.
+
+The workflow needs the repository secret `EXPO_TOKEN`, an access token for the `khanblair` Expo account. Create it on expo.dev under account settings, then run `gh secret set EXPO_TOKEN -R khanblair/nudge` and paste it at the prompt. The owner creates and sets it. Version 1.0.0 was uploaded by hand from a local build.
 
 ## Troubleshooting
 
