@@ -41,7 +41,7 @@ export function Sheet({ title, onCancel, children }: Props) {
   );
 }
 
-const makeStyles = ({ radius, space, touch }: Theme) => ({
+const makeStyles = ({ v, radius, space, touch }: Theme) => ({
   fill: { flex: 1 },
   bottom: { justifyContent: 'flex-end' },
   backdrop: { position: 'absolute', inset: 0, backgroundColor: 'rgba(0,0,0,0.34)' },
@@ -51,7 +51,7 @@ const makeStyles = ({ radius, space, touch }: Theme) => ({
     borderTopRightRadius: radius.card,
     boxShadow: '0px -8px 24px rgba(0,0,0,0.16)',
   },
-  grabber: { width: 36, height: 5, borderRadius: 3, alignSelf: 'center', marginTop: space.s2 },
+  grabber: { width: 36, height: 5, borderRadius: 3, alignSelf: 'center', marginTop: v(space.s2) },
   header: { flexDirection: 'row', alignItems: 'center', minHeight: touch, paddingHorizontal: space.s2 },
   side: { width: 80, minHeight: touch, alignItems: 'center', justifyContent: 'center' },
   title: { flex: 1, textAlign: 'center' },

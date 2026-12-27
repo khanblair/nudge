@@ -26,7 +26,7 @@ export function Toast({ message, icon: Icon, actions, bottom, onDone }: Props) {
     return () => clearTimeout(timer);
     // Each new toast passes a new action list, so it gets the full time again.
   }, [message, actions, onDone]);
-  const strong = [type.subheadline, { fontFamily: font.semibold }];
+  const strong = [type.subheadline, { ...font.semibold }];
   return (
     <Animated.View
       entering={FadeInDown.duration(200)}

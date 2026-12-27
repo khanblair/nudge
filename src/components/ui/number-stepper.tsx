@@ -8,10 +8,12 @@ type Props = {
   min: number;
   max: number;
   label: string;
+  /** What the number counts, for screen readers. */
+  unit?: string;
   onChange: (value: number) => void;
 };
 
-export function NumberStepper({ value, min, max, label, onChange }: Props) {
+export function NumberStepper({ value, min, max, label, unit = 'posts for', onChange }: Props) {
   const { colors, type } = useTheme();
   const styles = useStyles(makeStyles);
   const step = (delta: number) => {
@@ -21,7 +23,7 @@ export function NumberStepper({ value, min, max, label, onChange }: Props) {
     return (
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${delta < 0 ? 'Fewer' : 'More'} posts for ${label}`}
+        accessibilityLabel={`${delta < 0 ? 'Fewer' : 'More'} ${unit} ${label}`}
         disabled={off}
         onPress={() => onChange(next)}
         hitSlop={2}

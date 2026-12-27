@@ -44,7 +44,7 @@ export function TabBar({ state, emitter, navigateToTab }: BottomTabBarProps) {
             <Icon size={24} strokeWidth={1.75} color={color} />
             <Text
               maxFontSizeMultiplier={1.3}
-              style={[type.caption, { color }, selected && { fontFamily: font.semibold }]}>
+              style={[type.caption, { color }, selected && { ...font.semibold }]}>
               {tab.label}
             </Text>
           </Pressable>

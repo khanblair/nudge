@@ -1,4 +1,4 @@
-import { X } from 'lucide-react-native';
+import { Check, X } from 'lucide-react-native';
 import { Pressable, Text } from 'react-native';
 
 import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
@@ -36,3 +36,28 @@ const makeStyles = ({ radius, space }: Theme) => ({
     gap: 5,
   },
 }) as const;
+
+/** A choice that can be on or off; on shows a tick, not only a colour. */
+export function ChoiceChip({ label, selected, onPress }: { label: string; selected: boolean; onPress: () => void }) {
+  const { colors, font, type } = useTheme();
+  const styles = useStyles(makeStyles);
+  return (
+    <Pressable
+      accessibilityRole="checkbox"
+      accessibilityState={{ checked: selected }}
+      onPress={onPress}
+      hitSlop={6}
+      style={[
+        styles.chip,
+        {
+          borderColor: selected ? colors.accent : colors.control,
+          backgroundColor: selected ? colors.accentSoft : colors.surface,
+        },
+      ]}>
+      {selected && <Check size={14} strokeWidth={2} color={colors.accent} />}
+      <Text style={[type.subheadline, { color: selected ? colors.accent : colors.text }, selected && font.semibold]}>
+        {label}
+      </Text>
+    </Pressable>
+  );
+}

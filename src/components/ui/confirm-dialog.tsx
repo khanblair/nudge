@@ -25,7 +25,7 @@ export function ConfirmDialog({ title, body, cancel, confirm, onCancel, onConfir
         strong && { borderLeftWidth: 1, borderColor: colors.line },
         pressed && { backgroundColor: colors.accentSoft },
       ]}>
-      <Text style={[type.body, { color: colors.accent }, strong && { fontFamily: font.semibold }]}>{label}</Text>
+      <Text style={[type.body, { color: colors.accent }, strong && { ...font.semibold }]}>{label}</Text>
     </Pressable>
   );
   return (
@@ -51,7 +51,7 @@ export function ConfirmDialog({ title, body, cancel, confirm, onCancel, onConfir
   );
 }
 
-const makeStyles = ({ radius, space, touch }: Theme) => ({
+const makeStyles = ({ v, radius, space, touch }: Theme) => ({
   backdrop: {
     flex: 1,
     alignItems: 'center',
@@ -59,7 +59,7 @@ const makeStyles = ({ radius, space, touch }: Theme) => ({
     backgroundColor: 'rgba(0,0,0,0.34)',
   },
   box: { width: 280, borderRadius: radius.button, overflow: 'hidden', boxShadow: '0px 8px 24px rgba(0,0,0,0.18)' },
-  text: { paddingTop: 20, paddingHorizontal: space.s4, paddingBottom: space.s4, gap: 6 },
+  text: { paddingTop: v(20), paddingHorizontal: space.s4, paddingBottom: v(space.s4), gap: 6 },
   center: { textAlign: 'center' },
   choices: { flexDirection: 'row', borderTopWidth: 1 },
   choice: { flex: 1, minHeight: touch, alignItems: 'center', justifyContent: 'center' },

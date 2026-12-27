@@ -8,6 +8,7 @@ import { faYoutube } from '@fortawesome/free-brands-svg-icons/faYoutube';
 import Svg, { Path } from 'react-native-svg';
 
 import type { PlatformId } from '@/domain/setup';
+import { useTheme } from '@/theme/use-theme';
 
 const LOGOS: Record<PlatformId, IconDefinition> = {
   linkedin: faLinkedinIn,
@@ -22,9 +23,10 @@ const LOGOS: Record<PlatformId, IconDefinition> = {
 
 /** The platform's own logo in one colour, so it follows the theme. */
 export function PlatformIcon({ id, size = 18, color }: { id: PlatformId; size?: number; color: string }) {
+  const { sz } = useTheme();
   const [width, height, , , path] = LOGOS[id].icon;
   return (
-    <Svg width={size} height={size} viewBox={`0 0 ${width} ${height}`}>
+    <Svg width={sz(size)} height={sz(size)} viewBox={`0 0 ${width} ${height}`}>
       <Path d={String(path)} fill={color} />
     </Svg>
   );

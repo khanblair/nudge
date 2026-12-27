@@ -29,6 +29,7 @@ export function Button({ label, onPress, variant = 'primary', disabled, danger, 
       accessibilityState={{ disabled: !!disabled }}
       disabled={disabled}
       onPress={onPress}
+      hitSlop={{ top: 4, bottom: 4 }}
       style={({ pressed }) => [styles.button, { backgroundColor: bg, opacity: pressed ? 0.7 : 1 }]}>
       {icon?.(fg)}
       <Text style={[type.button, { color: fg }]}>{label}</Text>
@@ -36,9 +37,9 @@ export function Button({ label, onPress, variant = 'primary', disabled, danger, 
   );
 }
 
-const makeStyles = ({ radius, space, touch }: Theme) => ({
+const makeStyles = ({ radius, space, buttonHeight }: Theme) => ({
   button: {
-    minHeight: touch,
+    minHeight: buttonHeight,
     borderRadius: radius.button,
     paddingHorizontal: space.s4,
     flexDirection: 'row',

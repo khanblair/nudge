@@ -57,9 +57,9 @@ export function WheelPicker({ items, index, label, onChange, loop = true, width 
   const { colors, font } = useTheme();
   // Look by distance from the centre row: selected, near, far.
   const LOOKS = [
-    { fontSize: 22, opacity: 1, fontFamily: font.semibold },
-    { fontSize: 19, opacity: 0.7, fontFamily: font.regular },
-    { fontSize: 17, opacity: 0.45, fontFamily: font.regular },
+    { fontSize: 22, opacity: 1, ...font.semibold },
+    { fontSize: 19, opacity: 0.7, ...font.regular },
+    { fontSize: 17, opacity: 0.45, ...font.regular },
   ];
   const { scroll, position, onScroll, onRest, go } = useWheel({ items, index, onChange, copies });
   const rows = Array.from({ length: items.length * copies }, (_, i) => items[i % items.length]);

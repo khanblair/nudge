@@ -24,7 +24,7 @@ export function Segmented<K extends string>({ options, value, onChange }: Props<
             onPress={() => onChange(option.key)}
             hitSlop={{ top: 6, bottom: 6 }}
             style={[styles.option, chosen && [styles.chosen, { backgroundColor: colors.surface }]]}>
-            <Text style={[type.footnote, { color: colors.text }, chosen && { fontFamily: font.semibold }]}>
+            <Text style={[type.footnote, { color: colors.text }, chosen && { ...font.semibold }]}>
               {option.label}
             </Text>
           </Pressable>

@@ -59,7 +59,7 @@ const makeStyles = ({ radius, space, font }: Theme) => ({
   fill: { flex: 1 },
   wrap: { position: 'absolute', left: space.s2, right: space.s2, justifyContent: 'flex-end', gap: space.s2 },
   group: { flexShrink: 1, borderRadius: radius.button, overflow: 'hidden' },
-  title: { minHeight: 44, textAlign: 'center', textAlignVertical: 'center', fontFamily: font.semibold },
+  title: { minHeight: 44, textAlign: 'center', textAlignVertical: 'center', ...font.semibold },
   line: { height: 1 },
   row: { minHeight: 52, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
   cancel: { minHeight: 56, borderRadius: radius.button, alignItems: 'center', justifyContent: 'center' },

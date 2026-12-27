@@ -38,16 +38,16 @@ export function Notice({ icon: Icon, tone, text, action, actionIcon: ActionIcon,
   );
 }
 
-const makeStyles = ({ radius, space }: Theme) => ({
+const makeStyles = ({ v, radius, space }: Theme) => ({
   card: {
     marginHorizontal: space.s4,
-    marginBottom: 10,
+    marginBottom: v(10),
     borderWidth: 1,
     borderRadius: radius.card,
-    paddingTop: space.s3,
+    paddingTop: v(space.s3),
     paddingLeft: 14,
     paddingRight: space.s2,
-    paddingBottom: space.s1,
+    paddingBottom: v(space.s1),
   },
   row: { flexDirection: 'row', gap: 10, paddingRight: 6 },
   text: { flex: 1 },
