@@ -1,18 +1,7 @@
 import type { SetupDraft } from '@/domain/setup';
 
 import { getDb } from './db';
-
-function getSetting(key: string): string | null {
-  const row = getDb().getFirstSync<{ value: string }>(
-    'SELECT value FROM settings WHERE key = ?',
-    key,
-  );
-  return row?.value ?? null;
-}
-
-function setSetting(key: string, value: string) {
-  getDb().runSync('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)', key, value);
-}
+import { getSetting, setSetting } from './settings-repo';
 
 export function isIntroSeen(): boolean {
   return getSetting('intro_seen') === '1';
