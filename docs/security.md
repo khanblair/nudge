@@ -36,7 +36,7 @@ Not applicable: one user, no roles or agent permission modes. Android permission
 
 ## Network exposure and remote access
 
-Nudge opens no port and accepts no connections. Remote access: not applicable. Outgoing calls go only to the chosen AI URL and, if the update check is on, to `api.github.com`, both over HTTPS; `http://` URLs are refused. No analytics, ads or crash service in v1.
+Nudge opens no port and accepts no connections. Remote access: not applicable. Outgoing calls go only to the chosen AI URL and, for the update check (daily if on, or by button), to `api.github.com`, both over HTTPS; `http://` URLs are refused. When a typed AI address cannot be reached, one request with no key or data goes to the provider's own address, to tell no network from a wrong address. No analytics, ads or crash service in v1.
 
 ## Webhook verification
 

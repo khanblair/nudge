@@ -52,28 +52,28 @@ Rules used by several features:
 - How: default rule: `sum(min(logged, target)) / sum(target) >= 0.8`. Extra posts on one platform do not cover another. Other rules: every target met, or one streak per platform. The current week counts as soon as it passes. A week with all targets 0 is skipped. Switching the rule recalculates all past weeks against their saved targets.
 - Why: success is measured by week.
 - Checks: acceptance: table tests for all three rules. Smell: one function, rule passed in. Slop: no shaming copy.
-- Phase 2. Status: the 80% and every-target rules are built; one streak per platform and the setting are planned.
+- Phase 2. Status: built; all three rules, chosen in Settings.
 
 ### F5. Calendar and Stats
 - What: a month view and counts with history (date, time, platform, link, note).
 - How: a day is green with a tick if it has a post, red with a cross if it is past, on or after the install date and has none, and plain grey otherwise.
 - Why: makes gaps visible.
 - Checks: acceptance: no red day before install. Smell: history list is virtualised. Slop: no decorative charts.
-- Phase 2. Status: planned.
+- Phase 2. Status: built, on the emulator only.
 
 ### F6. Nudges
 - What: daily reminder (09:00), follow-up (19:00), Sunday summary (20:00). Each has a time and an on/off switch.
 - How: the reminder names the platform furthest behind and an idea. When every target is met it says the week is done and suggests saving an idea. The follow-up is sent only if a platform is behind. See flow 3 in [architecture.md](architecture.md).
 - Why: forgetting and drifting.
 - Checks: acceptance: arrives on the phone at the set time; follow-up disappears once on pace. Smell: planner is a pure function. Slop: one sentence, names the platform and the number.
-- Phase 3. Status: planned.
+- Phase 3. Status: built, on the emulator only.
 
 ### F7. Ideas
 - What: AI ideas, your own saved ideas and a shipped pack. Each card: hook, format, caption, hashtags, effort (quick or long).
 - How: AI batches of 5 per platform are saved on the phone and refilled when fewer than 2 are unused, at most once per platform per day. The pack has about 10 templates per platform with a topic slot filled from your niches. Each template is used once per niche; when none are left, the least recently used ones return. A Get ideas button asks for a batch by hand. Without key or network, pack and saved ideas still work.
 - Why: the main reason for missed days.
 - Checks: acceptance: airplane mode still shows ideas; bad AI output is rejected. Smell: one card component for all sources. Slop: AI and pack text is checked against the word list in the overview; no invented facts about the owner.
-- Phase 4. Status: planned.
+- Phase 4. Status: built; AI batches are untested with a real key.
 
 ### F8. Use an idea
 - What: copy the text, open the platform, and on return ask "Posted?".
@@ -87,21 +87,21 @@ Rules used by several features:
 - How: one AI request; needs key and network.
 - Why: one thought becomes several posts.
 - Checks: acceptance: cards only for enabled platforms. Smell: reuses the AI client and schema. Slop: each card must differ in form, not only length.
-- Phase 4. Status: planned.
+- Phase 4. Status: built; untested with a real key.
 
 ### F10. Settings
 - What: platforms (on/off, targets, order), niches, goals, style, language (English), week start, three times and switches, streak rule, theme (phone, light, dark), AI provider, URL, model, key and batch size.
 - How: saved at once. A target change applies to the current week; past weeks keep theirs. A week-start change takes effect at the next such day, and the running week is cut or extended to meet it.
 - Why: nothing is hardcoded.
 - Checks: acceptance: each setting changes behaviour without a restart. Smell: typed settings in one module. Slop: labels state the effect.
-- Phase 1. Status: planned.
+- Phase 1. Status: built. The week-start change stretches or cuts the running week.
 
 ### F11. Appearance
 - What: ten colour palettes, light, dark or follow the phone, app font, title font, text size (from Extra small), spacing, button size, corners, high contrast, and which block Home shows first (idea or behind pace).
 - How: a section in Settings with a live preview; changes apply at once and are saved. Values are in [ui-tokens.md](ui-tokens.md). Reset returns all to defaults. Reduce motion follows the phone.
 - Why: the user chooses how the app looks and reads.
 - Checks: acceptance: each option survives a restart; extra large at 360 dp clips nothing; all palettes pass the contrast test. Smell: no component reads a setting directly, only the theme. Slop: option names say what changes.
-- Phase 1. Status: planned.
+- Phase 1. Status: built. Lucide icons do not yet follow the text size.
 
 ### F12. Reminder buttons and snooze (Phase 3, built; closed app untested)
 - What: the reminder has Posted, Snooze 1 h and More. More offers: in 1 hour, this evening, tomorrow morning.
@@ -109,19 +109,19 @@ Rules used by several features:
 - Why: acting takes one tap.
 - Checks: acceptance: works with the app closed; a snooze survives a log. Smell: snooze times are a pure function. Slop: button labels are verbs or times.
 
-### F13. Test AI connection (Phase 4, planned)
+### F13. Test AI connection (Phase 4, built; untested with a real key)
 - What: a button beside the AI settings.
 - How: sends one tiny request and shows success with the response time, or the cause of failure.
 - Why: a wrong key shows up before you need an idea.
 - Checks: acceptance: wrong key, wrong URL and no network give different messages. Smell: uses the normal AI client. Slop: cause and fix only.
 
-### F14. Fill-in templates and draft autosave (Phase 4, planned)
+### F14. Fill-in templates and draft autosave (Phase 4, built)
 - What: ideas can hold blanks such as `I learned {what} from {project}`; unfinished text is kept.
 - How: Use asks for each blank; the niche fills the topic by itself. Idea, note and rewrite text is saved while typing and cleared on save.
 - Why: a half-formed idea is quicker to finish than a blank page.
 - Checks: acceptance: force-close and reopen keeps the text. Smell: one blank parser. Slop: blanks ask for one plain thing.
 
-### F15. Share into Nudge (Phase 4, planned)
+### F15. Share into Nudge (Phase 4, built; tried on the emulator with the app open)
 - What: share text or a link from any app to Nudge and it becomes a saved idea.
 - How: Android share menu, then an idea form with an optional platform. No images.
 - Why: ideas are captured when seen.
@@ -133,19 +133,19 @@ Rules used by several features:
 - Why: fewer taps.
 - Checks: acceptance: both work from a closed app. Smell: routes defined once. Slop: two entries only.
 
-### F17. Improve with AI and undo (Phase 4, planned)
+### F17. Improve with AI and undo (Phase 4, built; untested with a real key)
 - What: "Improve" rewrites an idea or your draft.
 - How: one AI request; Undo restores the exact earlier text. Needs key and network.
 - Why: your idea, better worded.
 - Checks: acceptance: undo returns byte-identical text; failure leaves text unchanged. Smell: reuses the AI client. Slop: no invented facts.
 
-### F18. Update check (Phase 4, planned)
+### F18. Update check (Phase 4, built; no release exists yet)
 - What: tells you a newer APK is out.
 - How: once a day and from a button, reads the latest GitHub release and opens its page. It never downloads or installs by itself. Can be turned off.
 - Why: a sideloaded app has no store to update it.
 - Checks: acceptance: offline is silent; newer version is offered. Smell: one version comparison. Slop: shows both version numbers.
 
-### F19. Search and haptics (Phase 2 and 4, search built; switch planned)
+### F19. Search and haptics (Phase 2 and 4, built)
 - What: search ideas and history; a short vibration on log.
 - How: every typed word must match; haptics have a switch.
 - Why: find old ideas fast and feel that a log worked.

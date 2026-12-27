@@ -13,27 +13,27 @@ Primitives in `src/components/ui/`, feature components in `src/features/<area>/`
 | Name | Purpose | Props | States | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
 | Button | Actions | label, variant, danger, onPress | default, pressed, disabled | 1 | done |
-| IconButton | Icon action | icon, label, onPress | default, pressed, disabled | 1 | planned |
-| TextField | Text input, `features/logging/field` | label, count, TextInput props | default, focused | 2 | building |
+| IconButton | Icon action, in `ideas/idea-card` | icon, label, on, danger, onPress | default, on, danger | 1 | done |
+| TextField | Text input, `features/logging/field` | label, count, TextInput props | default, focused | 2 | done |
 | NumberStepper | Targets | value, min, max | default, at limit | 1 | done |
-| TimeField | Reminder times | value, onChange | default, picking, disabled | 1 | planned |
-| SwitchRow | On or off setting | label, value | on, off, disabled | 1 | building |
+| TimeField | Reminder times, a pill that opens `TimeSheet` | value | default, picking | 1 | done |
+| SwitchRow | On or off setting, `settings/rows` `Row` with `Switch` | title, trailing | on, off | 1 | done |
 | SegmentedControl | One of few | options, value | selected, disabled | 1 | done |
-| Chip | Niches, filters | label, selected | default, selected | 1 | done |
+| Chip | Niches (`RemovableChip`), filters and choices (`ChoiceChip`) | label, selected | default, selected | 1 | done |
 | Card | Grouped inset list container | children, inset | default | 1 | done |
 | WheelPicker | Time and date | items, index, onChange, loop, width | resting, scrolling | 1 | done |
 | PlatformIcon | Platform logo | id, color, size | default | 2 | done |
 | ActionSheet | Short choice list | title, actions, onPick, onCancel | open | 2 | done |
 | SwipeRow | Swipe to delete, with a button equivalent | children, onDelete | closed, open | 2 | planned |
 | SearchField | Filter lists | value, onChange | empty, typing, no match | 2 | done |
-| PalettePicker | Choose one of ten palettes | value, onChange | selected, default | 1 | planned |
-| AppearancePreview | Live sample of the theme | none | current theme | 1 | planned |
+| PalettePicker | Choose one of ten palettes, `settings/palette` | from settings | selected | 1 | done |
+| AppearancePreview | Live sample of the theme, `settings/preview` | none | current theme | 1 | done |
 
 ## Layout
 
 | Name | Purpose | Props | States | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| Screen | Safe areas, scroll, title | title, children | loading, ready | 1 | planned |
+| Screen | Settings pages, `SettingsScreen` | title, back, children | ready | 1 | done |
 | TabBar | Five tabs, solid until blur is added | from router | active, inactive | 0 | done |
 | Sheet | Bottom panel above the keyboard | title, onCancel | open | 2 | done |
 
@@ -56,8 +56,8 @@ Primitives in `src/components/ui/`, feature components in `src/features/<area>/`
 | --- | --- | --- | --- | --- | --- |
 | SetupStep | One setup page | title, children, canNext | ready, invalid | 1 | done |
 | LogSheet | Post details or a past post | target, platforms, onClose, onDelete | idle, error | 2 | done |
-| IdeaForm | Own idea or rewrite input | platform, onSave | idle, saving, error | 4 | planned |
-| ProviderForm | AI settings | provider | empty, saved, invalid URL | 4 | planned |
+| IdeaForm | Own, shared or rewritten idea | draftKey, initial, onSave, withImprove, withPlatform | typing, restored, improving, failed | 4 | done |
+| ProviderForm | AI settings, in `settings/ai` | provider | empty, saved, testing, failed, host changed | 4 | done |
 
 ## Feedback
 
@@ -65,7 +65,7 @@ Primitives in `src/components/ui/`, feature components in `src/features/<area>/`
 | --- | --- | --- | --- | --- | --- |
 | Toast | Result, Undo, add details | message, icon, actions | shown, hidden | 2 | done |
 | ConfirmDialog | Two choices | title, body, cancel, confirm | open | 2 | done |
-| EmptyState | Nothing yet, `EmptyScreen` | title, text | default | 1 | building |
+| EmptyState | Nothing yet, drawn by each screen | title, text | default | 1 | done |
 | ErrorNotice | Cause and fix, `Notice` | icon, tone, text, action | default | 1 | done |
 | PermissionBanner | Notifications off, a `Notice` on Home | onAction | shown, hidden | 3 | done |
 
@@ -73,9 +73,12 @@ Primitives in `src/components/ui/`, feature components in `src/features/<area>/`
 
 | Name | Purpose | Props | States | Phase | Status |
 | --- | --- | --- | --- | --- | --- |
-| IdeaCard | One idea | idea, saved, onUse, onSave, onAnother | default, saved | 4 | done |
-| IdeaList | Cards by source | platform, source | loading, empty, ready, error | 4 | planned |
-| PostedPrompt | "Posted?", a `ConfirmDialog` | platform, hook | asking | 4 | done |
+| IdeaCard | One idea from any source | idea, note, onUse, onOpen, children | AI, saved, pack | 4 | done |
+| IdeaList | Cards by source, `(tabs)/ideas` | tab, platform, query | empty, ready, no match | 4 | done |
+| FillSheet | Fill the blanks before use | blanks, text, onDone | incomplete, ready | 4 | done |
+| PostedPrompt | Asks "Posted?", one copy | none | hidden, asking | 4 | done |
+| AiBanner | AI count, Get ideas and problems | data, platform | no key, busy, failed, ready | 4 | done |
+| PlatformEditor | Order, target, on or off | platforms, onChange | resting, dragging | 1 | done |
 
 ## Feature areas: actions and settings
 

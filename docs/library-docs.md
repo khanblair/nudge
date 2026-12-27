@@ -43,6 +43,8 @@ Packages the Expo template and these libraries require (for example navigation p
 | expo-notifications | Create the channel before asking permission on Android 13+; check exact alarm permission | Assuming exact time without it |
 | expo-sqlite | Use parameters and transactions | Building SQL from strings |
 | expo-secure-store | Store only small secrets | Using it as a database |
+| expo-share-intent | Keep `disableIOS: true` in `app.json`; without an `ios` section prebuild fails | Using it in Expo Go |
+| @expo-google-fonts/* | Import one weight by its path, such as `inter/400Regular` | Importing the package root, which bundles every weight |
 | zod | `safeParse` outside data | Casting with `as` |
 | date-fns | Pass `weekStartsOn` from settings | UTC dates for local days |
 | expo-calendar | Test in a development build | Expecting it in Expo Go |

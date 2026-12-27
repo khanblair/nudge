@@ -6,7 +6,7 @@ Nudge looks and feels like an iOS app, although it runs on Android: large titles
 
 ## Colors
 
-The user picks one of ten palettes in Settings. Default: Paper orange (default, not confirmed). Every palette has the same tokens in light and dark. `src/theme/palettes.ts` (planned) becomes the source once it exists. Design board: `design/Nudge design board.html`, local only.
+The user picks one of ten palettes in Settings. Default: Paper orange (default, not confirmed). Every palette has the same tokens in light and dark. `src/theme/palettes.ts` is the source in code; change both together. Design board: `design/Nudge design board.html`, local only.
 
 | Token | Use |
 | --- | --- |
@@ -138,4 +138,6 @@ One bar per platform in `accent` on an `accentSoft` track, list order, with the 
 
 ## Themes
 
-React Native has no CSS variables. `src/theme/tokens.ts` exports typed `light` and `dark` objects with the same keys. `useTheme()` returns colours, fonts, type, radius, spacing and touch size, and `useStyles(make)` builds a style sheet from them. Today it follows the phone's light or dark mode only; palette and size settings arrive with T1.6 and change what the hook returns. Components never branch on the theme name.
+React Native has no CSS variables. `src/theme/palettes.ts` holds the ten palettes and `tokens.ts` the type scale, spacing and fixed sizes. `build-theme.ts` makes one theme from the appearance settings, the light or dark mode and the phone's font size. `useTheme()` returns colours, fonts, type, radius, spacing, `v()` for vertical spacing, `sz()` for sizes that follow the text size, and the button height; `useStyles(make)` builds a style sheet from them. Components never branch on the theme name or read a setting.
+
+Lucide icons do not yet follow the text size.

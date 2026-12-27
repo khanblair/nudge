@@ -12,3 +12,13 @@
 | 2026-12-27 | EAS builds under the `khanblair` account only | Owner | development |
 | 2026-12-27 | Ship 10 palettes and appearance settings in v1 | Owner | tokens, scope |
 | 2026-12-27 | Default palette Paper orange, size steps, 1.6 text cap | Default, not confirmed | tokens |
+| 2026-12-27 | App font choice and an extra small size | Owner | tokens, scope |
+| 2026-12-27 | v1 adds reminder buttons, snooze, AI test, fill-ins, autosave, share in, shortcuts, improve, update check, search, haptics | Owner | scope, plan |
+| 2026-12-27 | iOS look and feel on Android; Inter as default font | Owner; font by default | tokens, rules |
+| 2026-12-27 | Build in the order of the design screens; reminders before calendar and stats | Owner | plan |
+| 2026-12-27 | Solid tab bar until blur is added; a past day in the week strip adds a past post | Default, not confirmed | tokens, scope |
+| 2026-12-27 | Intro slides are in v1; entrances play once, ambient motion loops | Owner; motion by default | scope |
+| 2026-12-27 | Added `docs/` (no code yet) |
+| 2026-12-27 | Created all docs; they replace `DESIGN.md` |
+| 2026-12-27 | Added palettes and appearance settings (F11, T1.6) |
+| 2026-12-27 | Added F12 to F19 and their tasks |

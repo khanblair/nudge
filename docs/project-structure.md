@@ -8,7 +8,7 @@
 docs/                     These documents
 README.md                 Public summary and install note (planned)
 app.json                  Expo config, icons, splash, Auto Backup off
-eas.json                  Build profiles (planned)
+eas.json                  Build profiles: development, preview, production
 package.json, bun.lock    Scripts and dependencies
 tsconfig.json             TypeScript settings
 eslint.config.js          Lint (code smell limits planned)
@@ -27,13 +27,15 @@ src/app/                       Screens (expo-router)
   (tabs)/_layout.tsx           Sends a new install to the intro, then the five tabs
   (tabs)/index.tsx             Home
   (tabs)/calendar.tsx, stats.tsx  Month view; counts and history
-  (tabs)/ideas.tsx, settings.tsx  Title only for now
+  (tabs)/ideas.tsx             AI, saved and pack ideas
+  (tabs)/settings/             Settings list and its pages, in a stack inside the tab
+  idea.tsx, one-idea.tsx       Edit or new idea; one thought, a card per platform
 src/components/ui/             Shared primitives
   button.tsx, card.tsx, chip.tsx, switch.tsx  Actions, grouped list, niche chip, switch
   number-stepper.tsx, wheel-picker.tsx  Targets; time and date wheel
   sheet.tsx, action-sheet.tsx, confirm-dialog.tsx  Bottom panel, choice list, alert
   toast.tsx, notice.tsx        Result with undo; problem with its fix
-  tab-bar.tsx, empty-screen.tsx  Five tabs; a tab without content yet
+  tab-bar.tsx, empty-screen.tsx  Five tabs; a titled page with no content (unused)
   platform-icon.tsx            Logo per platform
   segmented.tsx                One of a few choices
   mark.tsx, radial.tsx         Flat logo; glows and shadows
@@ -62,8 +64,11 @@ src/features/progress/
   platform-list.tsx            Progress and log button per platform
   week-data.ts, use-now.ts     Week counts and streak; the current time
 src/features/ideas/
-  idea-card.tsx                One idea
-  use-idea-flow.ts             Use, "Posted?", another, save
+  idea-card.tsx, idea-form.tsx  One idea; write, save and improve
+  use-idea.tsx, fill-sheet.tsx  Platform and blanks, copy, open the app
+  posted-prompt.tsx, share-in.tsx  "Posted?"; text shared from another app
+  ai-actions.ts, ai-banner.tsx  Refill, cards, improve, test; AI status
+  load-ideas.ts, idea-text.ts  Lists and filters; headline and hashtags
 src/features/reminders/
   reschedule.ts, use-reminders.ts  Build the plan and schedule it
   reminder-responses.tsx       Notification buttons, snooze sheet, icon shortcuts
@@ -72,6 +77,11 @@ src/features/calendar/
 src/features/stats/
   load-stats.ts, stats-header.tsx  Counts, streak and bars
   history-list.tsx, search-field.tsx  All posts by day, search
+src/features/settings/
+  screen.tsx, rows.tsx, save.ts  Page shell, rows, failed-write alert
+  platform-editor.tsx, preview.tsx  Order and targets; live appearance sample
+  update-check.ts              Check for a newer release
+src/features/use-app-open.ts   Idea refill and update check on open
 src/domain/
   setup.ts, week.ts, pace.ts, streak.ts, day.ts, ideas.ts  Pure rules
   limits.ts                    Post length per platform, counted the X way for X
@@ -79,24 +89,32 @@ src/domain/
   plan.ts, snooze.ts           Reminder plan and snooze times
   calendar.ts, search.ts       Month grid and marks; search and link names
   plan.test.ts, calendar.test.ts  Their tests
+  ai.ts, blanks.ts             Prompts, reply checks, errors; fill-in blanks
+  appearance.ts, preferences.ts, version.ts  Choices and their parsing
+  ai.test.ts, week.test.ts, preferences.test.ts  Their tests
 src/data/
   db.ts                        Opens the database, runs migrations
   changes.ts                   Data version counter for the UI
   setup-repo.ts, settings-repo.ts  Intro and setup values; key and value settings
   posts-repo.ts, progress-repo.ts, ideas-repo.ts  Posts, weekly targets, ideas
   reminders-repo.ts            Times, switches, snooze, handled taps
+  ai-repo.ts, appearance-repo.ts, preferences-repo.ts  AI, look and posting settings
+  drafts-repo.ts, updates-repo.ts, week-repo.ts  Unsaved text, releases, week start
 src/services/
   notifications.ts             Permission, channel, buttons, scheduling
   notification-responses.ts    Taps on a reminder
   shortcuts.ts                 Long press on the app icon
   platforms.ts                 Link per platform, opening it
   haptics.ts                   Vibration on log
-  ai/, secrets.ts, share.ts, updates.ts  (planned)
+  ai.ts, secrets.ts, updates.ts  Chat request, key storage, latest release
+  updates.test.ts              Version and release checks
   backup.ts, calendar.ts       (Phase 6 and 7, planned)
 src/content/idea-pack.json     48 shipped templates
-src/theme/tokens.ts            Paper orange colours, type, spacing, radius
-src/theme/use-theme.ts         `useTheme` and `useStyles`
-src/theme/palettes.ts          Ten palettes (planned)
+src/theme/palettes.ts          Ten palettes
+src/theme/tokens.ts            Type scale, spacing, fixed sizes
+src/theme/colors.ts, fonts.ts, build-theme.ts  Theme from the chosen appearance
+src/theme/appearance-store.ts, use-theme.ts  Choices; `useTheme` and `useStyles`
+src/theme/palettes.test.ts     Contrast of every palette
 ```
 ## Generated files
 | Path | Made by | Committed | Note |
