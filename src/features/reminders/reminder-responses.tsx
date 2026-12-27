@@ -52,10 +52,9 @@ export function ReminderResponses({ logging }: { logging: Logging }) {
     router.navigate('/');
   });
 
-  // "Get an idea" opens Home, where the idea card is, until the Ideas screen exists.
   const onPick = useEffectEvent((shortcut: Shortcut) => {
     if (shortcut === 'log') setChoosing(true);
-    router.navigate('/');
+    router.navigate(shortcut === 'log' ? '/' : '/ideas');
   });
 
   useEffect(() => onReminderTap((tap) => onTap(tap)), []);

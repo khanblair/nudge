@@ -1,18 +1,27 @@
-import { Inter_400Regular, Inter_600SemiBold, Inter_700Bold, useFonts } from '@expo-google-fonts/inter';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { ShareIn } from '@/features/ideas/share-in';
+import { getAppearance } from '@/theme/appearance-store';
+import { loadFonts } from '@/theme/fonts';
 import { useTheme } from '@/theme/use-theme';
 
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const { colors } = useTheme();
-  const [loaded, error] = useFonts({ Inter_400Regular, Inter_600SemiBold, Inter_700Bold });
-  const ready = loaded || !!error;
+  const { colors, isDark } = useTheme();
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    const { appFont, titleFont } = getAppearance();
+    // A font that fails to load leaves the phone font, which is still readable.
+    loadFonts(appFont, titleFont)
+      .catch((error) => console.warn('Fonts not loaded', error))
+      .finally(() => setReady(true));
+  }, []);
 
   useEffect(() => {
     if (ready) SplashScreen.hideAsync();
@@ -21,7 +30,7 @@ export default function RootLayout() {
   if (!ready) return null;
   return (
     <SafeAreaProvider>
-      <StatusBar style="auto" />
+      <StatusBar style={isDark ? 'light' : 'dark'} />
       <Stack
         screenOptions={{
           headerShown: false,
@@ -29,6 +38,7 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: colors.bg },
         }}
       />
+      <ShareIn />
     </SafeAreaProvider>
   );
 }
