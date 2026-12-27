@@ -1,0 +1,84 @@
+import { Plus } from 'lucide-react-native';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { Button } from '@/components/ui/button';
+import { RemovableChip } from '@/components/ui/chip';
+import { addNiche } from '@/domain/setup';
+import { radius, space, touch, type } from '@/theme/tokens';
+import { useTheme } from '@/theme/use-theme';
+
+type Props = {
+  niches: string[];
+  onChange: (niches: string[]) => void;
+  text: string;
+  onText: (text: string) => void;
+};
+
+/** Step 2: frames 1.3 and 1.4. */
+export function NichesStep({ niches, onChange, text, onText }: Props) {
+  const { colors } = useTheme();
+  const add = () => {
+    onChange(addNiche(niches, text));
+    onText('');
+  };
+  return (
+    <>
+      {niches.length > 0 && (
+        <View style={styles.chips}>
+          {niches.map((n) => (
+            <RemovableChip key={n} label={n} onRemove={() => onChange(niches.filter((x) => x !== n))} />
+          ))}
+        </View>
+      )}
+      <View style={styles.field}>
+        <Text style={[type.footnote, styles.label, { color: colors.textMuted }]}>Niche</Text>
+        <TextInput
+          accessibilityLabel="Niche"
+          value={text}
+          onChangeText={onText}
+          onSubmitEditing={add}
+          submitBehavior="submit"
+          returnKeyType="done"
+          maxLength={40}
+          placeholder="Type a topic, then tap Add"
+          placeholderTextColor={colors.textMuted}
+          selectionColor={colors.accent}
+          style={[
+            type.body,
+            styles.input,
+            { color: colors.text, borderColor: colors.control, backgroundColor: colors.surface },
+          ]}
+        />
+      </View>
+      <View style={styles.add}>
+        <Button
+          label="Add niche"
+          variant="soft"
+          disabled={!text.trim() && niches.length === 0}
+          onPress={add}
+          icon={(color) => <Plus size={18} strokeWidth={1.75} color={color} />}
+        />
+      </View>
+    </>
+  );
+}
+
+const styles = StyleSheet.create({
+  chips: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: space.s2,
+    paddingHorizontal: space.s4,
+    paddingBottom: space.s3,
+  },
+  field: { paddingHorizontal: space.s4, gap: space.s1 },
+  label: { paddingHorizontal: space.s1 },
+  input: {
+    minHeight: touch,
+    paddingVertical: space.s3,
+    paddingHorizontal: 14,
+    borderWidth: 1,
+    borderRadius: radius.button,
+  },
+  add: { paddingTop: space.s2, paddingHorizontal: space.s4 },
+});
