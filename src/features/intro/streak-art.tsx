@@ -1,9 +1,9 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { SoftSpot } from '@/components/ui/radial';
-import { font, gold, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { gold } from '@/theme/tokens';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import { art } from './art';
 import { motion, useMotion } from './motion';
@@ -19,7 +19,8 @@ const SPARKLES = [
 ];
 
 function WeekCard() {
-  const { colors, isDark } = useTheme();
+  const { colors, isDark, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const move = useMotion();
   const set = isDark ? art.dark : art.light;
   return (
@@ -46,6 +47,7 @@ function WeekCard() {
 
 export function StreakArt() {
   const { colors, isDark } = useTheme();
+  const styles = useStyles(makeStyles);
   const move = useMotion();
   return (
     <>
@@ -76,13 +78,14 @@ export function StreakArt() {
   );
 }
 
-const styles = StyleSheet.create({
-  flame: { width: 260, height: 260, transformOrigin: '50% 84%' },
-  card: { paddingTop: 16, paddingHorizontal: 14, paddingBottom: 18, borderRadius: 22 },
-  head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 },
-  passed: { fontFamily: font.semibold, fontSize: 13, lineHeight: 18 },
-  week: { flexDirection: 'row', justifyContent: 'space-between' },
-  day: { alignItems: 'center', gap: 2 },
-  letter: { fontFamily: font.semibold, fontSize: 12, lineHeight: 16 },
-  coin: { width: 40, height: 40 },
-});
+const makeStyles = ({ font }: Theme) =>
+  ({
+    flame: { width: 260, height: 260, transformOrigin: '50% 84%' },
+    card: { paddingTop: 16, paddingHorizontal: 14, paddingBottom: 18, borderRadius: 22 },
+    head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 },
+    passed: { fontFamily: font.semibold, fontSize: 13, lineHeight: 18 },
+    week: { flexDirection: 'row', justifyContent: 'space-between' },
+    day: { alignItems: 'center', gap: 2 },
+    letter: { fontFamily: font.semibold, fontSize: 12, lineHeight: 16 },
+    coin: { width: 40, height: 40 },
+  }) as const;

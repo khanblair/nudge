@@ -1,11 +1,11 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
 
 import { Mark } from '@/components/ui/mark';
 import { SoftSpot } from '@/components/ui/radial';
-import { font, gold, light, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { gold, light } from '@/theme/tokens';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import { art } from './art';
 import { motion, useMotion } from './motion';
@@ -51,7 +51,8 @@ function Bell() {
 }
 
 function Reminder() {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const move = useMotion();
   const text = { color: colors.text };
   return (
@@ -79,6 +80,7 @@ function Reminder() {
 export function RemindersArt() {
   const { colors } = useTheme();
   const { isDark } = useTheme();
+  const styles = useStyles(makeStyles);
   const move = useMotion();
   return (
     <>
@@ -101,21 +103,22 @@ export function RemindersArt() {
   );
 }
 
-const styles = StyleSheet.create({
-  card: { flexDirection: 'row', gap: 12, padding: 14, borderRadius: 20 },
-  // The app tile keeps the brand colour in both themes.
-  tile: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
-    backgroundColor: light.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  body: { flex: 1 },
-  row: { flexDirection: 'row', justifyContent: 'space-between' },
-  name: { fontFamily: font.semibold, fontSize: 13, lineHeight: 18 },
-  message: { marginTop: 2 },
-  badge: { width: 60, height: 60, alignItems: 'center', justifyContent: 'center' },
-  count: { fontFamily: font.bold, fontSize: 24, color: '#FFFFFF' },
-});
+const makeStyles = ({ font }: Theme) =>
+  ({
+    card: { flexDirection: 'row', gap: 12, padding: 14, borderRadius: 20 },
+    // The app tile keeps the brand colour in both themes.
+    tile: {
+      width: 40,
+      height: 40,
+      borderRadius: 10,
+      backgroundColor: light.accent,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    body: { flex: 1 },
+    row: { flexDirection: 'row', justifyContent: 'space-between' },
+    name: { fontFamily: font.semibold, fontSize: 13, lineHeight: 18 },
+    message: { marginTop: 2 },
+    badge: { width: 60, height: 60, alignItems: 'center', justifyContent: 'center' },
+    count: { fontFamily: font.bold, fontSize: 24, color: '#FFFFFF' },
+  }) as const;

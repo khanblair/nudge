@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Image, View, type ImageSourcePropType, type ViewStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
-import { radius } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
 type BoxProps = { x: number; y: number; w: number; h: number; children?: ReactNode; style?: ViewStyle };
@@ -23,7 +22,7 @@ export function Art({ source, size }: { source: ImageSourcePropType; size: numbe
 }
 
 export function Glass({ children, style }: { children: ReactNode; style?: ViewStyle }) {
-  const { colors } = useTheme();
+  const { colors, radius } = useTheme();
   return (
     <View
       style={[

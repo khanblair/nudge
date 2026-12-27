@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { Card } from '@/components/ui/card';
 import type { ReminderKey, SetupDraft } from '@/domain/setup';
-import { radius, space, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import { TimeSheet } from './time-sheet';
 
@@ -18,7 +17,8 @@ type Props = { times: SetupDraft['times']; onChange: (times: SetupDraft['times']
 
 /** Step 4: frames 1.6 and 1.7. */
 export function TimesStep({ times, onChange }: Props) {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const [editing, setEditing] = useState<ReminderKey | null>(null);
   const row = ROWS.find((r) => r.key === editing);
   return (
@@ -56,7 +56,7 @@ export function TimesStep({ times, onChange }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ space, radius }: Theme) => ({
   row: {
     minHeight: 64,
     flexDirection: 'row',
@@ -69,4 +69,4 @@ const styles = StyleSheet.create({
   text: { flex: 1 },
   time: { minHeight: 40, paddingHorizontal: 14, borderRadius: radius.tile, justifyContent: 'center' },
   digits: { fontVariant: ['tabular-nums'] },
-});
+}) as const;

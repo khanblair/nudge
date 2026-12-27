@@ -1,11 +1,10 @@
 import { useEffect } from 'react';
-import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Text, useWindowDimensions, View } from 'react-native';
 import Animated, { useReducedMotion } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Ring, SoftSpot, TintBackdrop } from '@/components/ui/radial';
-import { font, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import { art } from './art';
 import { motion, useMotion } from './motion';
@@ -16,6 +15,7 @@ const RIPPLES = [600, 1800, 3000];
 
 function Logo() {
   const { colors } = useTheme();
+  const styles = useStyles(makeStyles);
   const move = useMotion();
   return (
     <>
@@ -42,7 +42,8 @@ function Logo() {
 
 /** Frame I.0: shown once, on first launch. */
 export function Splash({ onDone }: { onDone: () => void }) {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const reduced = useReducedMotion();
@@ -76,12 +77,13 @@ export function Splash({ onDone }: { onDone: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  stage: { width: 360, height: STAGE_HEIGHT, alignSelf: 'center', transformOrigin: 'top' },
-  hidden: { opacity: 0 },
-  logo: { width: 220, height: 220 },
-  bleed: { position: 'absolute', left: -20, top: -20, width: 260, height: 260 },
-  name: { fontFamily: font.bold, fontSize: 48, lineHeight: 56, letterSpacing: -1.7, textAlign: 'center' },
-  tagline: { textAlign: 'center' },
-});
+const makeStyles = ({ font }: Theme) =>
+  ({
+    screen: { flex: 1 },
+    stage: { width: 360, height: STAGE_HEIGHT, alignSelf: 'center', transformOrigin: 'top' },
+    hidden: { opacity: 0 },
+    logo: { width: 220, height: 220 },
+    bleed: { position: 'absolute', left: -20, top: -20, width: 260, height: 260 },
+    name: { fontFamily: font.bold, fontSize: 48, lineHeight: 56, letterSpacing: -1.7, textAlign: 'center' },
+    tagline: { textAlign: 'center' },
+  }) as const;

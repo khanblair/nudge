@@ -1,8 +1,7 @@
 import { useState, type ComponentType } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 
-import { font, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import { IdeasArt } from './ideas-art';
 import { PrivateArt } from './private-art';
@@ -41,7 +40,8 @@ type Props = { slide: Slide; width: number; active: boolean };
 
 /** One intro page: artwork that shrinks to fit, then the headline and one line. */
 export function SlidePage({ slide, width, active }: Props) {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const [pageHeight, setPageHeight] = useState(0);
   const [textHeight, setTextHeight] = useState(0);
   const room = pageHeight && textHeight ? pageHeight - textHeight - 16 : ART_HEIGHT;
@@ -71,12 +71,13 @@ export function SlidePage({ slide, width, active }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
-  page: { alignItems: 'center' },
-  spaceTop: { flexGrow: 1 },
-  stage: { position: 'absolute', top: 0, width: ART_WIDTH, height: ART_HEIGHT, transformOrigin: 'top' },
-  text: { marginTop: 4, paddingHorizontal: 16, alignItems: 'center' },
-  title: { fontFamily: font.bold, fontSize: 34, lineHeight: 41, letterSpacing: -0.85, textAlign: 'center' },
-  body: { marginTop: 10, maxWidth: 310, textAlign: 'center' },
-  spaceBottom: { flexGrow: 1, minHeight: 12 },
-});
+const makeStyles = ({ font }: Theme) =>
+  ({
+    page: { alignItems: 'center' },
+    spaceTop: { flexGrow: 1 },
+    stage: { position: 'absolute', top: 0, width: ART_WIDTH, height: ART_HEIGHT, transformOrigin: 'top' },
+    text: { marginTop: 4, paddingHorizontal: 16, alignItems: 'center' },
+    title: { fontFamily: font.bold, fontSize: 34, lineHeight: 41, letterSpacing: -0.85, textAlign: 'center' },
+    body: { marginTop: 10, maxWidth: 310, textAlign: 'center' },
+    spaceBottom: { flexGrow: 1, minHeight: 12 },
+  }) as const;

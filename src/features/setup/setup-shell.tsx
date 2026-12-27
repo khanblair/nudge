@@ -1,9 +1,8 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { space, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 export const STEP_COUNT = 4;
 
@@ -18,7 +17,8 @@ type Props = {
 
 /** One setup page: progress bar, large title, content and a bottom action. */
 export function SetupShell({ step, title, description, footer, hint, children }: Props) {
-  const { colors } = useTheme();
+  const { colors, space, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const insets = useSafeAreaInsets();
   const muted = { color: colors.textMuted };
   return (
@@ -50,7 +50,7 @@ export function SetupShell({ step, title, description, footer, hint, children }:
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ space }: Theme) => ({
   screen: { flex: 1 },
   progress: { paddingTop: space.s2, paddingHorizontal: space.s4 },
   bars: { flexDirection: 'row', gap: 6 },
@@ -61,4 +61,4 @@ const styles = StyleSheet.create({
   description: { paddingHorizontal: space.s4, paddingBottom: space.s3 },
   footer: { paddingHorizontal: space.s4, paddingTop: space.s2, gap: space.s2 },
   hint: { textAlign: 'center' },
-});
+}) as const;

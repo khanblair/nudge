@@ -1,11 +1,10 @@
 import { Plus } from 'lucide-react-native';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { Text, TextInput, View } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { RemovableChip } from '@/components/ui/chip';
 import { addNiche } from '@/domain/setup';
-import { radius, space, touch, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 type Props = {
   niches: string[];
@@ -16,7 +15,8 @@ type Props = {
 
 /** Step 2: frames 1.3 and 1.4. */
 export function NichesStep({ niches, onChange, text, onText }: Props) {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const add = () => {
     onChange(addNiche(niches, text));
     onText('');
@@ -63,7 +63,7 @@ export function NichesStep({ niches, onChange, text, onText }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ space, radius, touch }: Theme) => ({
   chips: {
     flexDirection: 'row',
     flexWrap: 'wrap',
@@ -81,4 +81,4 @@ const styles = StyleSheet.create({
     borderRadius: radius.button,
   },
   add: { paddingTop: space.s2, paddingHorizontal: space.s4 },
-});
+}) as const;

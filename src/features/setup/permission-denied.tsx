@@ -1,14 +1,14 @@
 import { BellOff } from 'lucide-react-native';
-import { Linking, StyleSheet, Text, View } from 'react-native';
+import { Linking, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
-import { space, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 /** Frame 1.9. */
 export function PermissionDenied({ onContinue }: { onContinue: () => void }) {
-  const { colors } = useTheme();
+  const { colors, space, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
@@ -31,10 +31,10 @@ export function PermissionDenied({ onContinue }: { onContinue: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ space }: Theme) => ({
   screen: { flex: 1 },
   body: { flex: 1, paddingTop: 96, paddingHorizontal: space.s8, alignItems: 'center', gap: 14 },
   tile: { width: 72, height: 72, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   center: { textAlign: 'center' },
   footer: { paddingHorizontal: space.s4, gap: space.s2 },
-});
+}) as const;

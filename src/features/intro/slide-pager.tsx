@@ -4,7 +4,6 @@ import {
   Pressable,
   ScrollView,
   type ScrollViewInstance,
-  StyleSheet,
   Text,
   useWindowDimensions,
   View,
@@ -13,8 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button } from '@/components/ui/button';
 import { TintBackdrop } from '@/components/ui/radial';
-import { space, touch, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import { SlidePage, SLIDES } from './slides';
 
@@ -45,6 +43,7 @@ function usePager(width: number) {
 
 function Dots({ index }: { index: number }) {
   const { colors } = useTheme();
+  const styles = useStyles(makeStyles);
   return (
     <View style={styles.dots} accessibilityLabel={`Page ${index + 1} of ${SLIDES.length}`}>
       {SLIDES.map((slide, i) => (
@@ -59,7 +58,8 @@ function Dots({ index }: { index: number }) {
 
 /** Frames I.1 to I.4. */
 export function SlidePager({ onDone }: { onDone: () => void }) {
-  const { colors } = useTheme();
+  const { colors, space, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const { width, height } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const { index, setIndex, scroll, go } = usePager(width);
@@ -93,12 +93,13 @@ export function SlidePager({ onDone }: { onDone: () => void }) {
   );
 }
 
-const styles = StyleSheet.create({
-  screen: { flex: 1 },
-  skipRow: { height: 44, flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: space.s1 },
-  skip: { minHeight: touch, minWidth: touch, paddingHorizontal: space.s4, justifyContent: 'center' },
-  footer: { paddingHorizontal: space.s4, gap: space.s6 },
-  dots: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
-  dot: { width: 8, height: 8, borderRadius: 4 },
-  dotOn: { width: 22 },
-});
+const makeStyles = ({ space, touch }: Theme) =>
+  ({
+    screen: { flex: 1 },
+    skipRow: { height: 44, flexDirection: 'row', justifyContent: 'flex-end', paddingHorizontal: space.s1 },
+    skip: { minHeight: touch, minWidth: touch, paddingHorizontal: space.s4, justifyContent: 'center' },
+    footer: { paddingHorizontal: space.s4, gap: space.s6 },
+    dots: { flexDirection: 'row', justifyContent: 'center', gap: 6 },
+    dot: { width: 8, height: 8, borderRadius: 4 },
+    dotOn: { width: 22 },
+  }) as const;

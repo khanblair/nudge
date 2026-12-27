@@ -1,12 +1,11 @@
 import { useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 
 import { Button } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
 import { ROW, WheelPicker } from '@/components/ui/wheel-picker';
 import { formatTime, MINUTE_STEP, parseTime } from '@/domain/setup';
-import { radius, space } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 const two = (n: number) => String(n).padStart(2, '0');
 const HOURS = Array.from({ length: 24 }, (_, i) => two(i));
@@ -22,6 +21,7 @@ type Props = {
 /** Frame 1.7. */
 export function TimeSheet({ title, value, onCancel, onSet }: Props) {
   const { colors } = useTheme();
+  const styles = useStyles(makeStyles);
   const start = parseTime(value);
   const [hour, setHour] = useState(start.hour);
   const [minute, setMinute] = useState(Math.round(start.minute / MINUTE_STEP));
@@ -40,7 +40,7 @@ export function TimeSheet({ title, value, onCancel, onSet }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = ({ space, radius }: Theme) => ({
   box: {
     marginHorizontal: space.s4,
     marginBottom: space.s3,
@@ -53,4 +53,4 @@ const styles = StyleSheet.create({
   },
   band: { position: 'absolute', left: space.s2, right: space.s2, top: ROW * 2, height: ROW, borderRadius: 9 },
   action: { paddingHorizontal: space.s4 },
-});
+}) as const;

@@ -3,8 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { Ring, SoftSpot } from '@/components/ui/radial';
-import { radius, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import { art } from './art';
 import { motion, useMotion } from './motion';
@@ -20,7 +19,8 @@ const CHIPS: Chip[] = [
 ];
 
 function DataChip({ chip }: { chip: Chip }) {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const move = useMotion();
   return (
     <Box x={chip.x} y={chip.y} w={132} h={44}>
@@ -54,6 +54,7 @@ function Lock() {
 
 export function PrivateArt() {
   const { colors } = useTheme();
+  const styles = useStyles(makeStyles);
   const move = useMotion();
   return (
     <>
@@ -76,16 +77,17 @@ export function PrivateArt() {
   );
 }
 
-const styles = StyleSheet.create({
-  start: { alignItems: 'flex-start' },
-  chip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    height: 42,
-    paddingHorizontal: 14,
-    borderRadius: radius.full,
-  },
-  // Accent at 7 percent; the glow animates the wrapper so the two multiply.
-  disc: { width: 224, height: 224, borderRadius: radius.full, opacity: 0.07 },
-});
+const makeStyles = ({ radius }: Theme) =>
+  ({
+    start: { alignItems: 'flex-start' },
+    chip: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 8,
+      height: 42,
+      paddingHorizontal: 14,
+      borderRadius: radius.full,
+    },
+    // Accent at 7 percent; the glow animates the wrapper so the two multiply.
+    disc: { width: 224, height: 224, borderRadius: radius.full, opacity: 0.07 },
+  }) as const;

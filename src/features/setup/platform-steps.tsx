@@ -11,7 +11,6 @@ import {
   weeklyTotal,
   type PlatformChoice,
 } from '@/domain/setup';
-import { type } from '@/theme/tokens';
 import { useTheme } from '@/theme/use-theme';
 
 import { PLATFORM_INSET, SetupPlatformRow } from './platform-row';
@@ -41,7 +40,7 @@ export function PlatformsStep(props: Props) {
 
 /** Step 3: frame 1.5. */
 export function TargetsStep(props: Props) {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
   const total = weeklyTotal(props.platforms);
   return (
     <>

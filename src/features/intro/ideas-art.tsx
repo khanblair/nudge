@@ -1,10 +1,10 @@
 import { Briefcase, MessageSquareText, SquarePlay, type LucideIcon } from 'lucide-react-native';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import Animated from 'react-native-reanimated';
 
 import { SoftSpot } from '@/components/ui/radial';
-import { font, gold, type } from '@/theme/tokens';
-import { useTheme } from '@/theme/use-theme';
+import { gold } from '@/theme/tokens';
+import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import { art } from './art';
 import { motion, useMotion } from './motion';
@@ -39,7 +39,8 @@ const SPARKLES = [
 ];
 
 function IdeaCard({ card }: { card: Card }) {
-  const { colors } = useTheme();
+  const { colors, type } = useTheme();
+  const styles = useStyles(makeStyles);
   const move = useMotion();
   return (
     <Box x={card.x} y={card.y} w={card.width} h={90}>
@@ -91,9 +92,10 @@ export function IdeasArt() {
   );
 }
 
-const styles = StyleSheet.create({
-  card: { paddingVertical: 10, paddingHorizontal: 12, borderRadius: 16 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  platform: { fontFamily: font.semibold, fontSize: 12, lineHeight: 16 },
-  hook: { marginTop: 4, fontFamily: font.semibold, fontSize: 13, lineHeight: 17 },
-});
+const makeStyles = ({ font }: Theme) =>
+  ({
+    card: { paddingVertical: 10, paddingHorizontal: 12, borderRadius: 16 },
+    row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+    platform: { fontFamily: font.semibold, fontSize: 12, lineHeight: 16 },
+    hook: { marginTop: 4, fontFamily: font.semibold, fontSize: 13, lineHeight: 17 },
+  }) as const;
