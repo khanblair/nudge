@@ -3,8 +3,10 @@ import { parseISO } from 'date-fns';
 import type { PlatformChoice } from '@/domain/setup';
 import { previousWeek, toLocalDate, weekStartOf, type LocalDate } from '@/domain/week';
 
+import { dataChanged } from './changes';
 import { getDb } from './db';
 import { getSetting, setSetting } from './settings-repo';
+import { getWeekRules } from './week-repo';
 
 export function getPlatforms(): PlatformChoice[] {
   return getDb()
@@ -57,14 +59,15 @@ function targetsChanged(weekStart: LocalDate): boolean {
 /** Saves this week's targets as they are now, and fills the weeks the app was not opened. */
 export function syncWeekTargets(now: Date) {
   const db = getDb();
-  const current = weekStartOf(now);
-  const first = weekStartOf(parseISO(installedOn(now)));
+  const rules = getWeekRules();
+  const current = weekStartOf(now, rules);
+  const first = weekStartOf(parseISO(installedOn(now)), rules);
   db.withTransactionSync(() => {
     if (targetsChanged(current)) {
       db.runSync('DELETE FROM week_targets WHERE week_start = ?', current);
       insertTargets(current);
     }
-    for (let week = previousWeek(current); week >= first; week = previousWeek(week)) fillWeek(week);
+    for (let week = previousWeek(current, rules); week >= first; week = previousWeek(week, rules)) fillWeek(week);
   });
 }
 
@@ -75,4 +78,33 @@ export function getWeekTargets(weekStart: LocalDate): WeekTarget[] {
     'SELECT platform_id AS platformId, target FROM week_targets WHERE week_start = ?',
     weekStart,
   );
+}
+
+/**
+ * Saves switches, targets and order. Weeks already over are filled first, so they
+ * keep the targets they were run with.
+ */
+export function savePlatforms(platforms: PlatformChoice[], now = new Date()) {
+  syncWeekTargets(now);
+  getDb().withTransactionSync(() => {
+    platforms.forEach((p, order) => {
+      getDb().runSync(
+        'UPDATE platforms SET enabled = ?, target = ?, sort_order = ? WHERE id = ?',
+        p.enabled ? 1 : 0,
+        p.target,
+        order,
+        p.id,
+      );
+    });
+  });
+  syncWeekTargets(now);
+  dataChanged();
+}
+
+export function saveNiches(niches: string[]) {
+  getDb().withTransactionSync(() => {
+    getDb().runSync('DELETE FROM niches');
+    niches.forEach((name) => getDb().runSync('INSERT INTO niches (name) VALUES (?)', name));
+  });
+  dataChanged();
 }

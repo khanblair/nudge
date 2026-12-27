@@ -3,6 +3,7 @@ import { toLocalDate, weekStartOf, type LocalDate } from '@/domain/week';
 
 import { dataChanged } from './changes';
 import { getDb } from './db';
+import { getWeekRules } from './week-repo';
 import { answerPending, markUsed, releaseIdea } from './ideas-repo';
 import { fillWeek } from './progress-repo';
 
@@ -51,7 +52,7 @@ export function insertPost(input: PostInput): number {
       input.ideaId ?? null,
       new Date().toISOString(),
     ).lastInsertRowId;
-    fillWeek(weekStartOf(input.postedAt));
+    fillWeek(weekStartOf(input.postedAt, getWeekRules()));
     if (input.ideaId) {
       markUsed(input.ideaId, postedAt);
       answerPending(input.ideaId);
@@ -73,7 +74,7 @@ export function updatePost(id: number, input: PostInput) {
       clean(input.note),
       id,
     );
-    fillWeek(weekStartOf(input.postedAt));
+    fillWeek(weekStartOf(input.postedAt, getWeekRules()));
   });
   dataChanged();
 }

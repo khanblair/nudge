@@ -23,6 +23,16 @@ export function getReminderSwitches(): Record<ReminderKey, boolean> {
   return { daily: on('daily'), followUp: on('followUp'), summary: on('summary') };
 }
 
+export function setReminderTime(key: ReminderKey, value: string) {
+  setSetting(KEYS[key].time, value);
+  dataChanged();
+}
+
+export function setReminderOn(key: ReminderKey, on: boolean) {
+  setSetting(KEYS[key].on, on ? '1' : '0');
+  dataChanged();
+}
+
 export function getSnooze(): Snooze | null {
   const until = getSetting('snooze_until');
   const platformId = getSetting('snooze_platform') as PlatformId | null;

@@ -50,6 +50,7 @@ const MIGRATIONS = [
      platform_id TEXT NOT NULL,
      opened_at TEXT NOT NULL
    );`,
+  `CREATE TABLE drafts (key TEXT PRIMARY KEY NOT NULL, text TEXT NOT NULL, updated_at TEXT NOT NULL);`,
 ];
 
 let database: SQLiteDatabase | null = null;
