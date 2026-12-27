@@ -8,13 +8,13 @@
 | --- | --- | --- |
 | Node | 22.13 | `node -v` |
 | bun | 1.3 | `bun --version` |
-| EAS CLI | 27 | `eas --version` |
+| EAS CLI | 28.5 | `eas --version` |
 | Expo access to the `khanblair` account | owner | `eas whoami` |
 | Android SDK with platform tools | any | `adb version` |
 | JDK | 21 | `"$JAVA_HOME/bin/java" -version` |
 | Android phone | Android 7 or later | Settings, About phone |
 
-## First-time setup (planned)
+## First-time setup
 
 1. `git clone git@github.com:khanblair/nudge.git && cd nudge`
 2. `bun install`
@@ -56,9 +56,17 @@ Run tests with `bun run test` (Jest), not `bun test`.
 
 Reset data by clearing the app's storage in Android settings. To test nudges, move the times a few minutes ahead. Cloud builds take more than a minute: run them in the background.
 
-## Production builds and targets (planned)
+## Cloud builds
 
-`eas build -p android --profile preview` with `android.buildType: "apk"` in `eas.json`. Output: a download link to the APK. Target: Android only; package id `com.khanblair.nudge` (default, not confirmed).
+The project is `@khanblair/nudge` on EAS, linked in `app.json`. Profiles are in `eas.json`. No build has been run yet. The owner starts cloud builds; agents start one only when asked.
+
+| Profile | Output | Command |
+| --- | --- | --- |
+| development | Debug APK with the dev client | `eas build -p android --profile development` |
+| preview | Release APK to install on the phone | `eas build -p android --profile preview` |
+| production | App bundle (AAB) for Google Play; it cannot be installed directly | `eas build -p android --profile production` |
+
+The first build asks to create the Android keystore; answer yes. `versionCode` is kept by EAS (`appVersionSource: remote`) and raised on each production build. Package id `com.khanblair.nudge` (default, not confirmed).
 
 ## Signing
 
@@ -66,14 +74,14 @@ Builds belong to the Expo account `khanblair` and no other: set `"owner": "khanb
 
 ## Versions
 
-App version is `major.minor.patch`, starting at 1.0.0. EAS increments the Android `versionCode`.
+App version is `major.minor.patch`, starting at 1.0.0, set in `app.json`.
 
 ## Release steps
 
 1. Checks green on the release commit.
 2. Run the release security checklist in [security.md](security.md).
 3. Raise the version, tag `vX.Y.Z`.
-4. Build the APK, install over the old one, then attach it to a GitHub release tagged `vX.Y.Z` (the update check reads this).
+4. Build the preview APK, install it over the old one, then attach it to a GitHub release tagged `vX.Y.Z` (the update check reads this).
 5. Smoke test: open, log a post, check the next scheduled nudge, fetch one AI idea.
 6. Rollback: Android does not install a lower `versionCode`. Revert the change and build again with a higher one.
 
