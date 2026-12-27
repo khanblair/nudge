@@ -63,22 +63,22 @@ export function NichesStep({ niches, onChange, text, onText }: Props) {
   );
 }
 
-const makeStyles = ({ space, radius, touch }: Theme) => ({
+const makeStyles = ({ v, space, radius, touch }: Theme) => ({
   chips: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: space.s2,
     paddingHorizontal: space.s4,
-    paddingBottom: space.s3,
+    paddingBottom: v(space.s3),
   },
   field: { paddingHorizontal: space.s4, gap: space.s1 },
   label: { paddingHorizontal: space.s1 },
   input: {
     minHeight: touch,
-    paddingVertical: space.s3,
+    paddingVertical: v(space.s3),
     paddingHorizontal: 14,
     borderWidth: 1,
     borderRadius: radius.button,
   },
-  add: { paddingTop: space.s2, paddingHorizontal: space.s4 },
+  add: { paddingTop: v(space.s2), paddingHorizontal: space.s4 },
 }) as const;

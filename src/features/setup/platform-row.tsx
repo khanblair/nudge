@@ -24,16 +24,16 @@ export function SetupPlatformRow({ id, name, children }: Props) {
   );
 }
 
-const makeStyles = ({ space, radius }: Theme) => ({
+const makeStyles = ({ v, space, radius, sz, touch }: Theme) => ({
   row: {
-    minHeight: 60,
+    minHeight: Math.max(touch, v(60)),
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.s3,
-    paddingVertical: space.s1,
+    paddingVertical: v(space.s1),
     paddingLeft: space.s4,
     paddingRight: space.s3,
   },
-  tile: { width: 32, height: 32, borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
+  tile: { width: sz(32), height: sz(32), borderRadius: radius.tile, alignItems: 'center', justifyContent: 'center' },
   name: { flex: 1 },
 }) as const;

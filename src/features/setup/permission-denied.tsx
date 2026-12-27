@@ -31,9 +31,9 @@ export function PermissionDenied({ onContinue }: { onContinue: () => void }) {
   );
 }
 
-const makeStyles = ({ space }: Theme) => ({
+const makeStyles = ({ v, space }: Theme) => ({
   screen: { flex: 1 },
-  body: { flex: 1, paddingTop: 96, paddingHorizontal: space.s8, alignItems: 'center', gap: 14 },
+  body: { flex: 1, paddingTop: v(96), paddingHorizontal: space.s8, alignItems: 'center', gap: 14 },
   tile: { width: 72, height: 72, borderRadius: 22, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   center: { textAlign: 'center' },
   footer: { paddingHorizontal: space.s4, gap: space.s2 },

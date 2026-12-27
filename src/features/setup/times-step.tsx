@@ -56,13 +56,13 @@ export function TimesStep({ times, onChange }: Props) {
   );
 }
 
-const makeStyles = ({ space, radius }: Theme) => ({
+const makeStyles = ({ v, space, radius }: Theme) => ({
   row: {
     minHeight: 64,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space.s3,
-    paddingVertical: space.s1,
+    paddingVertical: v(space.s1),
     paddingLeft: space.s4,
     paddingRight: space.s3,
   },

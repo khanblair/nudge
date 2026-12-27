@@ -4,7 +4,8 @@ import Svg, { Path } from 'react-native-svg';
 
 import { Mark } from '@/components/ui/mark';
 import { SoftSpot } from '@/components/ui/radial';
-import { gold, light } from '@/theme/tokens';
+import { PALETTES } from '@/theme/palettes';
+import { gold } from '@/theme/tokens';
 import { useStyles, useTheme, type Theme } from '@/theme/use-theme';
 
 import { art } from './art';
@@ -111,14 +112,14 @@ const makeStyles = ({ font }: Theme) =>
       width: 40,
       height: 40,
       borderRadius: 10,
-      backgroundColor: light.accent,
+      backgroundColor: PALETTES[0].light.accent,
       alignItems: 'center',
       justifyContent: 'center',
     },
     body: { flex: 1 },
     row: { flexDirection: 'row', justifyContent: 'space-between' },
-    name: { fontFamily: font.semibold, fontSize: 13, lineHeight: 18 },
+    name: { ...font.semibold, fontSize: 13, lineHeight: 18 },
     message: { marginTop: 2 },
     badge: { width: 60, height: 60, alignItems: 'center', justifyContent: 'center' },
-    count: { fontFamily: font.bold, fontSize: 24, color: '#FFFFFF' },
+    count: { ...font.bold, fontSize: 24, color: '#FFFFFF' },
   }) as const;

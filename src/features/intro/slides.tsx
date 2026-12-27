@@ -77,7 +77,7 @@ const makeStyles = ({ font }: Theme) =>
     spaceTop: { flexGrow: 1 },
     stage: { position: 'absolute', top: 0, width: ART_WIDTH, height: ART_HEIGHT, transformOrigin: 'top' },
     text: { marginTop: 4, paddingHorizontal: 16, alignItems: 'center' },
-    title: { fontFamily: font.bold, fontSize: 34, lineHeight: 41, letterSpacing: -0.85, textAlign: 'center' },
+    title: { ...font.bold, fontSize: 34, lineHeight: 41, letterSpacing: -0.85, textAlign: 'center' },
     body: { marginTop: 10, maxWidth: 310, textAlign: 'center' },
     spaceBottom: { flexGrow: 1, minHeight: 12 },
   }) as const;

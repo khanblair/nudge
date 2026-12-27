@@ -84,6 +84,6 @@ const makeStyles = ({ font }: Theme) =>
     hidden: { opacity: 0 },
     logo: { width: 220, height: 220 },
     bleed: { position: 'absolute', left: -20, top: -20, width: 260, height: 260 },
-    name: { fontFamily: font.bold, fontSize: 48, lineHeight: 56, letterSpacing: -1.7, textAlign: 'center' },
+    name: { ...font.bold, fontSize: 48, lineHeight: 56, letterSpacing: -1.7, textAlign: 'center' },
     tagline: { textAlign: 'center' },
   }) as const;

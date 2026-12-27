@@ -50,15 +50,15 @@ export function SetupShell({ step, title, description, footer, hint, children }:
   );
 }
 
-const makeStyles = ({ space }: Theme) => ({
+const makeStyles = ({ v, space }: Theme) => ({
   screen: { flex: 1 },
-  progress: { paddingTop: space.s2, paddingHorizontal: space.s4 },
+  progress: { paddingTop: v(space.s2), paddingHorizontal: space.s4 },
   bars: { flexDirection: 'row', gap: 6 },
   bar: { flex: 1, height: 4, borderRadius: 2 },
-  count: { paddingTop: space.s2 },
-  content: { paddingBottom: space.s4 },
-  title: { paddingTop: space.s1, paddingHorizontal: space.s4, paddingBottom: 10 },
-  description: { paddingHorizontal: space.s4, paddingBottom: space.s3 },
-  footer: { paddingHorizontal: space.s4, paddingTop: space.s2, gap: space.s2 },
+  count: { paddingTop: v(space.s2) },
+  content: { paddingBottom: v(space.s4) },
+  title: { paddingTop: v(space.s1), paddingHorizontal: space.s4, paddingBottom: v(10) },
+  description: { paddingHorizontal: space.s4, paddingBottom: v(space.s3) },
+  footer: { paddingHorizontal: space.s4, paddingTop: v(space.s2), gap: space.s2 },
   hint: { textAlign: 'center' },
 }) as const;

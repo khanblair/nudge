@@ -40,10 +40,10 @@ export function TimeSheet({ title, value, onCancel, onSet }: Props) {
   );
 }
 
-const makeStyles = ({ space, radius }: Theme) => ({
+const makeStyles = ({ v, space, radius }: Theme) => ({
   box: {
     marginHorizontal: space.s4,
-    marginBottom: space.s3,
+    marginBottom: v(space.s3),
     borderWidth: 1,
     borderRadius: radius.card,
     flexDirection: 'row',

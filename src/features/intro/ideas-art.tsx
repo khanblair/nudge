@@ -96,6 +96,6 @@ const makeStyles = ({ font }: Theme) =>
   ({
     card: { paddingVertical: 10, paddingHorizontal: 12, borderRadius: 16 },
     row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-    platform: { fontFamily: font.semibold, fontSize: 12, lineHeight: 16 },
-    hook: { marginTop: 4, fontFamily: font.semibold, fontSize: 13, lineHeight: 17 },
+    platform: { ...font.semibold, fontSize: 12, lineHeight: 16 },
+    hook: { marginTop: 4, ...font.semibold, fontSize: 13, lineHeight: 17 },
   }) as const;

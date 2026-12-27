@@ -83,9 +83,9 @@ const makeStyles = ({ font }: Theme) =>
     flame: { width: 260, height: 260, transformOrigin: '50% 84%' },
     card: { paddingTop: 16, paddingHorizontal: 14, paddingBottom: 18, borderRadius: 22 },
     head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 },
-    passed: { fontFamily: font.semibold, fontSize: 13, lineHeight: 18 },
+    passed: { ...font.semibold, fontSize: 13, lineHeight: 18 },
     week: { flexDirection: 'row', justifyContent: 'space-between' },
     day: { alignItems: 'center', gap: 2 },
-    letter: { fontFamily: font.semibold, fontSize: 12, lineHeight: 16 },
+    letter: { ...font.semibold, fontSize: 12, lineHeight: 16 },
     coin: { width: 40, height: 40 },
   }) as const;
