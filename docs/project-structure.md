@@ -15,6 +15,8 @@ eslint.config.js          Lint (code smell limits planned)
 .gitignore                Keeps private and generated files out
 assets/art/               Intro artwork taken from the design board
 assets/icon/              App, adaptive, monochrome, notification icons
+plugins/with-abi-splits.js  One APK per ARM processor type, plus one with both
+scripts/collect-apks.sh   Names a release's APKs and writes their checksums
 scripts/check-slop.ts     Fails on slop words, emoji and em-dash characters (planned)
 .github/workflows/ci.yml  Checks on push and pull request (planned)
 .github/workflows/pages.yml  Publishes site/ to GitHub Pages from main

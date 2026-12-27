@@ -16,7 +16,7 @@ At the end of each session that changed code or docs:
 `Not started`, `In progress`, `In review`, `Blocked` (reason in open questions), `Done` (the "done when" passes).
 
 ## Current phase
-Build order stages 1 to 6 are on `main`. Version 1.0.0 is published on GitHub releases and the website is at `https://khanblair.github.io/nudge/`. Next: install it on the phone (T0.3, T3.4), then quality (T5).
+Build order stages 1 to 6 are on `main`. Version 1.0.1, with one APK per processor type, is built by the release workflow; 1.0.0 is also published and the website is at `https://khanblair.github.io/nudge/`. Next: install it on the phone (T0.3, T3.4), then quality (T5).
 
 ## Phase status
 | Phase | Status |
@@ -86,7 +86,6 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 ## Decisions log
 | Date | Decision | Reason | Docs |
 | --- | --- | --- | --- |
-| 2026-12-27 | Post notes stop at the free-account post length; X Premium has no setting | Owner; only the X figure is from the platform | scope |
 | 2026-12-27 | Every reminder button opens the app; Ideas tap and shortcut open Home until Ideas exists | Default, not confirmed | architecture |
 | 2026-12-27 | Shared text is added to the unfinished new idea; "Posted?" lives in the tabs layout | Default: nothing typed is lost; one place to ask | architecture |
 | 2026-12-27 | Per-platform streaks pass at 80% each; the headline shows the longest | Default, not confirmed | scope |
@@ -94,6 +93,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Cloud builds are started by the owner, or on request | Owner | development |
 | 2026-12-27 | Website lives in `site/`, deployed by GitHub Actions; screens come from the design board | Owner: use existing images. `docs/` must not be published | development |
 | 2026-12-27 | Releases are built on the GitHub runner from a version tag, with the EAS keystore | Owner asked for release setup; no EAS cloud build | development |
+| 2026-12-27 | Releases ship arm64, armv7 and universal APKs, with compressed libraries and no x86 | Owner: the 105 MB file was too heavy | development |
 
 ## Open questions
 | No. | Question | Owner | Date | Status |
@@ -123,7 +123,6 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 ## File changes log
 | Date | Change |
 | --- | --- |
-| 2026-12-27 | Added the app: `src/`, `assets/`, config |
 | 2026-12-27 | Setup: a typed niche now enables Next and is added; checked with `npx expo run:android` |
 | 2026-12-27 | Added `(tabs)/`, Home, logging and idea features; removed `src/app/index.tsx` |
 | 2026-12-27 | Added platform logos and `domain/limits.ts` with its test |
@@ -131,6 +130,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Added `features/settings`, AI, ideas and theme files, Settings routes, `idea.tsx`, `one-idea.tsx` |
 | 2026-12-27 | Added `eas.json`; linked the EAS project in `app.json` |
 | 2026-12-27 | Added `site/` and the pages and release workflows |
+| 2026-12-27 | Added the ABI split plugin and APK naming script; site lists the three files |
 
 ## Doc changes log
 | Date | Change |
