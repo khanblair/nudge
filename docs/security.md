@@ -33,7 +33,7 @@ Not applicable: one user, no roles or agent permission modes. Android permission
 - The AI key is stored only in secure storage (Android Keystore backed), one entry per provider, never in SQLite, logs, backups, crash text or the repository.
 - A key is bound to the host it was entered for. Changing the URL to another host asks for the key again.
 - The key field is masked after saving.
-- The Android signing keystore is held by EAS on the `khanblair` Expo account. The release workflow needs one repository secret, `EXPO_TOKEN`, to read that keystore; only tag builds use it.
+- The Android signing keystore is held by EAS on the `khanblair` Expo account. The release workflow needs one repository secret, `EXPO_TOKEN`, to read that keystore; only tag builds use it. It belongs to a robot user with the Developer role on that account alone.
 
 ## Network exposure and remote access
 

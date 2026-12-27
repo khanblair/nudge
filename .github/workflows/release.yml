@@ -50,11 +50,13 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: |
           eas build --platform android --profile preview --local --non-interactive \
-            --output "$RUNNER_TEMP/nudge-${GITHUB_REF_NAME#v}.apk"
+            --output "$RUNNER_TEMP/artifact"
+      - name: Name the APKs and write their checksums
+        run: bash scripts/collect-apks.sh "$RUNNER_TEMP/artifact" "${GITHUB_REF_NAME#v}" "$RUNNER_TEMP/release"
       - uses: actions/upload-artifact@v7
         with:
           name: apk
-          path: ${{ runner.temp }}/nudge-*.apk
+          path: ${{ runner.temp }}/release/
           if-no-files-found: error
 
   publish:
@@ -70,6 +72,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          sha256sum ./*.apk > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" ./*.apk SHA256SUMS --repo "$GITHUB_REPOSITORY" \
             --title "Nudge ${GITHUB_REF_NAME#v}" --generate-notes --verify-tag

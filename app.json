@@ -3,7 +3,7 @@
     "name": "Nudge",
     "slug": "nudge",
     "owner": "khanblair",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "orientation": "portrait",
     "scheme": "nudge",
     "userInterfaceStyle": "automatic",
@@ -58,7 +58,17 @@
             "text/*"
           ]
         }
-      ]
+      ],
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "buildArchs": ["arm64-v8a", "armeabi-v7a"],
+            "useLegacyPackaging": true
+          }
+        }
+      ],
+      "./plugins/with-abi-splits"
     ],
     "experiments": {
       "typedRoutes": true

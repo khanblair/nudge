@@ -1,6 +1,6 @@
 {
   "name": "nudge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "main": "expo-router/entry",
   "scripts": {
@@ -23,6 +23,7 @@
     "@fortawesome/free-brands-svg-icons": "^7.3.1",
     "date-fns": "^4.4.0",
     "expo": "~58.1.5",
+    "expo-build-properties": "~58.0.12",
     "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",
     "expo-dev-client": "~58.0.23",

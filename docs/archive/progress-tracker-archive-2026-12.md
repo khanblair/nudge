@@ -27,3 +27,5 @@
 | 2026-12-27 | iOS look rules, type scale, components |
 | 2026-12-27 | Each platform shows its own logo (Font Awesome brands), in one theme colour | Owner asked for proper icons; one colour by default | tokens |
 | 2026-12-27 | Removed stale file names from structure and T0.1 |
+| 2026-12-27 | Post notes stop at the free-account post length; X Premium has no setting | Owner; only the X figure is from the platform | scope |
+| 2026-12-27 | Added the app: `src/`, `assets/`, config |

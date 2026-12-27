@@ -84,11 +84,13 @@ App version is `major.minor.patch`, starting at 1.0.0, set in `app.json`.
 
 1. Run the release security checklist in [security.md](security.md) and merge to `main`.
 2. Raise `version` in `app.json`, merge, then tag that commit `vX.Y.Z` and push the tag.
-3. `.github/workflows/release.yml` runs the checks, builds the APK on the runner with the EAS keystore, and publishes it with its checksum. The update check and the website read that release.
+3. `.github/workflows/release.yml` runs the checks, builds on the runner with the EAS keystore, and publishes `nudge-X.Y.Z-arm64.apk`, `-armv7.apk`, `-universal.apk` and `SHA256SUMS`. The update check and the website read that release.
 4. Install the APK over the old one and smoke test: open, log a post, check the next scheduled nudge, fetch one AI idea.
 5. Rollback: Android does not install a lower `versionCode`. Revert the change and release a higher one.
 
-The workflow needs the repository secret `EXPO_TOKEN`, an access token for the `khanblair` Expo account. Create it on expo.dev under account settings, then run `gh secret set EXPO_TOKEN -R khanblair/nudge` and paste it at the prompt. The owner creates and sets it. Version 1.0.0 was uploaded by hand from a local build.
+The workflow needs the repository secret `EXPO_TOKEN` (set on 2026-12-27): a token for a robot user with the Developer role on the `khanblair` Expo account. To replace it, create a new one on expo.dev and run `gh secret set EXPO_TOKEN -R khanblair/nudge`. Version 1.0.0 was uploaded by hand from a local build.
+
+The APKs are split by processor type through `plugins/with-abi-splits.js`, carry ARM code only, and compress their native libraries. A preview build therefore produces several files; `eas build --local --output <file>` writes them as one `.tar.gz`, which `scripts/collect-apks.sh` unpacks and names.
 
 ## Troubleshooting
 

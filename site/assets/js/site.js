@@ -169,15 +169,27 @@
         return r.json();
       })
       .then(function (release) {
-        var apk =
-          release &&
-          (release.assets || []).filter(function (a) {
-            // Only ever link to a file from this repository's releases.
-            return /\.apk$/i.test(a.name) && a.browser_download_url.indexOf(REPO + 'download/') === 0;
+        var apks = ((release && release.assets) || []).filter(function (a) {
+          // Only ever link to a file from this repository's releases.
+          return /\.apk$/i.test(a.name) && a.browser_download_url.indexOf(REPO + 'download/') === 0;
+        });
+        // A release has one APK per processor type; the name's ending says which.
+        var pick = function (ending) {
+          return apks.filter(function (a) {
+            return a.name.slice(-ending.length) === ending;
           })[0];
+        };
+        var apk = pick('-arm64.apk') || pick('-universal.apk') || apks[0];
         if (!apk) {
           say('The first release is not published yet. It will appear here when it is.');
           return;
+        }
+        var armv7 = pick('-armv7.apk');
+        var universal = pick('-universal.apk');
+        if (armv7 && universal) {
+          document.getElementById('apk-armv7').href = armv7.browser_download_url;
+          document.getElementById('apk-universal').href = universal.browser_download_url;
+          document.getElementById('release-others').hidden = false;
         }
         var date = new Date(release.published_at).toLocaleDateString('en-GB', {
           day: 'numeric',
