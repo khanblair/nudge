@@ -6,7 +6,7 @@ Nudge looks and feels like an iOS app, although it runs on Android: large titles
 
 ## Colors
 
-The user picks one of ten palettes in Settings. Default: Paper orange (default, not confirmed). Every palette has the same tokens in light and dark. `src/theme/palettes.ts` (planned) becomes the source once it exists. Mockup: `design/home-colors.html`, local only.
+The user picks one of ten palettes in Settings. Default: Paper orange (default, not confirmed). Every palette has the same tokens in light and dark. `src/theme/palettes.ts` (planned) becomes the source once it exists. Design board: `design/Nudge design board.html`, local only.
 
 | Token | Use |
 | --- | --- |
@@ -46,6 +46,8 @@ The user picks one of ten palettes in Settings. Default: Paper orange (default, 
 | Espresso | #17120F | #211B17 | #F0E9E2 | #AC9E92 | #382E27 | #7C6D61 | #D9A87E | #352820 | #22140A | #6CC490 | #E0B34A | #F2928A | #2C241F |
 | Olive | #13140F | #1D1F17 | #ECEDE2 | #A2A591 | #31342A | #72766A | #B5C96A | #2A3119 | #161B04 | #6CC490 | #E0B34A | #F2928A | #272A20 |
 | Mono | #000000 | #0E0E0E | #FFFFFF | #BDBDBD | #2B2B2B | #7A7A7A | #FFFFFF | #242424 | #000000 | #7BD6A0 | #F0C35A | #FF9C94 | #1A1A1A |
+
+The intro adds `introTint`, `glass`, `glassLine`, `lift` and `shade` for its wash, floating cards and shadows, and gold `#F2B544` for the logo dot and sparkles. Its art is in `assets/art/` in Paper orange only.
 
 ## Contrast rules
 

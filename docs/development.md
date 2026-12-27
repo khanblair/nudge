@@ -1,6 +1,6 @@
 # Nudge: development
 
-No code exists yet. Commands marked (planned) work after T0.2 and T0.4.
+`bun run lint`, `typecheck` and `test` work. To run the app on an emulator or a connected phone, set `ANDROID_HOME` and a JDK 21 `JAVA_HOME`, then run `npx expo run:android`. It builds a debug app, installs it and starts Metro. The first build takes about 8 minutes.
 
 ## Required tools
 
@@ -40,7 +40,8 @@ Only the AI provider is real. Use a separate test key with a low spend limit. Ty
 
 | Task | Command |
 | --- | --- |
-| Run | `bunx expo start --dev-client` |
+| Build, install and run | `npx expo run:android` |
+| Run an installed dev app | `bunx expo start --dev-client` |
 | Lint | `bun run lint` |
 | Type check | `bun run typecheck` |
 | All tests | `bun run test` |

@@ -26,12 +26,12 @@ Rules used by several features:
 - A platform is **behind** when `logged < floor(target * d / 7)`. With target 2 the first possible day is Thursday; with target 3 it is Wednesday; with target 7 it is Monday.
 - **Furthest behind** means the largest `target - logged`, then the longest time since the last post, then list order.
 
-### F1. Setup
-- What: first launch asks for platforms, at least one niche, targets and reminder times.
-- How: four steps, each editable later. Every platform starts enabled with target 2. Then notification permissions.
+### F1. Intro and setup
+- What: first launch shows a splash and four skippable slides (frames I.0 to I.4), then asks for platforms, at least one niche, targets and reminder times.
+- How: the slides stop moving under Reduce motion. Four steps, each editable later. Every platform starts enabled with target 2. Then notification permissions.
 - Why: nothing is hardcoded.
-- Checks: acceptance: a second launch skips setup. Smell: one component per step. Slop: no welcome text that says nothing.
-- Phase 1. Status: planned.
+- Checks: acceptance: a second launch skips intro and setup. Smell: one component per step. Slop: each slide says one concrete thing.
+- Phase 1. Status: built, on the emulator only.
 
 ### F2. Log a post
 - What: one tap per platform; optional link and note; add a forgotten post; delete with undo.

@@ -40,6 +40,7 @@ Goal: every choice is stored and editable. Depends on: Phase 0.
 | T1.3 | Theme tokens and iOS-style UI primitives | Both themes render; touch targets at least 48 dp |
 | T1.4 | Setup flow | Second launch skips it |
 | T1.5 | Settings screen (all except AI) | Each value persists and takes effect |
+| T1.7 | Splash, four intro slides, logo and app icon | Matches frames I.0 to I.4 on the emulator in light and dark; a second launch skips it |
 | T1.6 | Ten palettes and appearance settings | Contrast test passes for all palettes in both modes; extra large clips nothing at 360 dp; choices survive a restart |
 
 Testing: unit tests for `domain/`; repository tests for migrations.
