@@ -34,3 +34,5 @@
 | 2026-12-27 | Per-platform streaks pass at 80% each; the headline shows the longest | Default, not confirmed | scope |
 | 2026-12-27 | Setup: a typed niche now enables Next and is added; checked with `npx expo run:android` |
 | 2026-12-27 | Added the intro to F1, T1.7 and the UI rules |
+| 2026-12-27 | Default models `deepseek-v4-pro`; goals both, styles honest and casual | Checked against the providers; default | architecture |
+| 2026-12-27 | Added `(tabs)/`, Home, logging and idea features; removed `src/app/index.tsx` |

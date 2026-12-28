@@ -16,7 +16,7 @@ At the end of each session that changed code or docs:
 `Not started`, `In progress`, `In review`, `Blocked` (reason in open questions), `Done` (the "done when" passes).
 
 ## Current phase
-Releasing 1.1.1: backup and phone calendar. The `v1.1.0` build stopped before publishing because its universal APK still held `x86` libraries, so that tag has no release. Nothing new has been tried on a device. The website changes after the release is published.
+Version 1.1.1 is published with backup and the phone calendar. The `v1.1.0` build stopped before publishing, so that tag has no release. Nothing new has been tried on a device. Next: install 1.1.1 on the phone over 1.0.1 and try backup, import, posting slots and event ideas.
 
 ## Phase status
 | Phase | Status |
@@ -86,7 +86,6 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 ## Decisions log
 | Date | Decision | Reason | Docs |
 | --- | --- | --- | --- |
-| 2026-12-27 | Default models `deepseek-v4-pro`; goals both, styles honest and casual | Checked against the providers; default | architecture |
 | 2026-12-27 | Cloud builds are started by the owner, or on request | Owner | development |
 | 2026-12-27 | Website lives in `site/`, deployed by GitHub Actions; screens come from the design board | Owner: use existing images. `docs/` must not be published | development |
 | 2026-12-27 | Releases are built on the GitHub runner from a version tag, with the EAS keystore | Owner asked for release setup; no EAS cloud build | development |
@@ -94,6 +93,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-28 | A backup is a new file each time; only the file this install wrote is removed | Android may not truncate on overwrite, and a reinstall must not replace a good backup | architecture |
 | 2026-12-28 | The AI address does not travel in a backup | A crafted file must not point the key field at another host | security |
 | 2026-12-28 | Turning the calendar off keeps its slot events | Nothing in your calendar is deleted without asking | scope |
+| 2026-12-28 | Backup and phone calendar ship together as 1.1.1, with `x86` libraries deleted after merging | Review fixes spanned both; a packaging exclude lost to "pick first" rules | development |
 
 ## Open questions
 | No. | Question | Owner | Date | Status |
@@ -120,11 +120,11 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Agent | Reminders, snooze, icon shortcuts, Calendar, Stats | APK on the phone, then Ideas |
 | 2026-12-27 | Agent | Stages 5 and 6: Ideas, AI, share-in, update check, Settings, appearance, week start | APK on the phone; a real AI key |
 | 2026-12-28 | Agent | Backup and phone calendar built, with tests; no device check | Release 1.1.0, then try it on the phone |
+| 2026-12-28 | Agent | Released 1.1.1; checked signing key, version code, permissions and no `x86`; website and README updated | Try on the phone |
 
 ## File changes log
 | Date | Change |
 | --- | --- |
-| 2026-12-27 | Added `(tabs)/`, Home, logging and idea features; removed `src/app/index.tsx` |
 | 2026-12-27 | Added platform logos and `domain/limits.ts` with its test |
 | 2026-12-27 | Added `features/reminders`, `calendar`, `stats`, the reminder planner and `expo-quick-actions` |
 | 2026-12-27 | Added `features/settings`, AI, ideas and theme files, Settings routes, `idea.tsx`, `one-idea.tsx` |
@@ -132,6 +132,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Added `site/` and the pages and release workflows |
 | 2026-12-27 | Added the ABI split plugin and APK naming script; site lists the three files |
 | 2026-12-28 | Added backup, calendar, files and slots modules, `events.tsx`, two Settings pages |
+| 2026-12-28 | Added `README.md` and four website screens |
 
 ## Doc changes log
 | Date | Change |
