@@ -117,6 +117,14 @@ var r=document.documentElement;r.dataset.theme=t||(matchMedia('(prefers-color-sc
     </div>
   </div>
 
+  <section class="block wrap reveal" id="backup-calendar">
+    <div class="block-head">
+      <h2>Keep it safe, and fit it into your week</h2>
+      <p class="lead">Back up to a folder you choose. Put posting slots in your phone calendar, and get ideas from what is already in it.</p>
+    </div>
+    <div class="shots"><figure class="item"><figure class="phone"><img src="assets/img/backup-light.webp" data-dark="assets/img/backup-dark.webp" alt="Backup settings with a chosen folder, export and import" width="600" height="1300" decoding="async" loading="lazy"></figure><figcaption><strong>Backup</strong>An automatic file in your folder, plus export and import.</figcaption></figure><figure class="item"><figure class="phone"><img src="assets/img/add-slot-light.webp" data-dark="assets/img/add-slot-dark.webp" alt="Adding a weekly posting slot: platform, day and time" width="600" height="1300" decoding="async" loading="lazy"></figure><figcaption><strong>Posting slots</strong>A weekly event for the platform, day and time you pick.</figcaption></figure><figure class="item"><figure class="phone"><img src="assets/img/event-ideas-light.webp" data-dark="assets/img/event-ideas-dark.webp" alt="One idea for each picked event, saying which event it came from" width="600" height="1300" decoding="async" loading="lazy"></figure><figcaption><strong>Ideas from events</strong>Pick a few events and get one idea for each.</figcaption></figure></div>
+  </section>
+
   <section class="block wrap reveal" id="appearance">
     <div class="picker">
       <figure class="phone" id="palette-screen"><img src="assets/img/pal-paper-light.webp" data-dark="assets/img/pal-paper-dark.webp" alt="Nudge Home screen in the Paper orange palette" width="600" height="1300" decoding="async" loading="lazy"></figure>
@@ -135,9 +143,9 @@ var r=document.documentElement;r.dataset.theme=t||(matchMedia('(prefers-color-sc
         <p class="lead">There is no Nudge server, so there is nothing to sign up to and nothing to collect.</p>
       </div>
       <dl>
-        <div><dt>Your history stays on the phone</dt><dd>Posts, ideas and settings live in the app's own storage. No analytics, no ads, no crash reporting.</dd></div>
+        <div><dt>Your history stays with you</dt><dd>Posts, ideas and settings live in the app's own storage, and in a backup only if you make one. No analytics, no ads, no crash reporting.</dd></div>
         <div><dt>Your AI key stays locked</dt><dd>It is kept in Android's secure storage and sent only to the provider you typed it for.</dd></div>
-        <div><dt>Two kinds of network request</dt><dd>AI requests to your chosen provider, and an update check with GitHub that you can turn off.</dd></div>
+        <div><dt>Two kinds of network request</dt><dd>AI requests to your chosen provider, and an update check with GitHub that you can turn off. From your calendar, only the titles of events you pick are sent.</dd></div>
         <div><dt>It never posts for you</dt><dd>Nudge copies the text and opens the app. You press the button.</dd></div>
       </dl>
     </div>
@@ -171,7 +179,7 @@ var r=document.documentElement;r.dataset.theme=t||(matchMedia('(prefers-color-sc
       <details><summary>Does Nudge post to my accounts?</summary><p>No. It never signs in to any platform. It reminds you, gives you an idea and records what you say you posted.</p></details>
       <details><summary>Do I need an AI key?</summary><p>No. Tracking, reminders, your own ideas and the built-in templates work without one. A DeepSeek or OpenRouter key adds fresh ideas, rewrites and one-thought-to-many posts, billed by that provider.</p></details>
       <details><summary>Does it work offline?</summary><p>Yes, apart from AI requests and the update check.</p></details>
-      <details><summary>Is there a backup?</summary><p>Not yet. Uninstalling the app deletes your history. Install updates over the top of the old version.</p></details>
+      <details><summary>Is there a backup?</summary><p>Yes, from version 1.1.0. Choose a folder under Settings, Backup. Until you do, uninstalling the app deletes your history. <a href="guide.html#backup">How backup works</a>.</p></details>
       <details><summary>Is there an iPhone version?</summary><p>No, Nudge is for Android only.</p></details>
     </div>
   </section>

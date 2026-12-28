@@ -6,7 +6,7 @@
 ## Repository root
 ```
 docs/                     These documents
-README.md                 Public summary and install note (planned)
+README.md                 Public summary and install note
 app.json                  Expo config, icons, splash, Auto Backup off
 eas.json                  Build profiles: development, preview, production
 package.json, bun.lock    Scripts and dependencies
