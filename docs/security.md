@@ -58,7 +58,7 @@ Not applicable: there is no server to receive webhooks.
 
 ## Sandboxing and blast radius
 
-The Android app sandbox holds all data. No storage permission is requested in v1. Worst case for a leaked key is provider spend: use a separate key for Nudge and set a spend limit at the provider.
+The Android app sandbox holds all data. No storage permission is requested; backup uses the folder you pick. Worst case for a leaked key is provider spend: use a separate key for Nudge and set a spend limit at the provider.
 
 ## Supply chain
 

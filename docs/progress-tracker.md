@@ -16,7 +16,7 @@ At the end of each session that changed code or docs:
 `Not started`, `In progress`, `In review`, `Blocked` (reason in open questions), `Done` (the "done when" passes).
 
 ## Current phase
-Version 1.0.1 is published. Backup (1.1.0) and phone calendar (1.2.0) are built on `feat/backup-calendar`, not merged or released, and not tried on a device. Next: try them on the phone, then release. The website still says there is no backup; change it with the release.
+Releasing 1.1.0: backup and phone calendar. Nothing new in it has been tried on a device. The website changes after the release is published.
 
 ## Phase status
 | Phase | Status |
@@ -73,7 +73,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | T4.9 | Agent | In progress | Works with the app open; closed app not tried |
 | T4.10 | Agent | In progress | Built; needs a real key |
 | T4.11 | Agent | In progress | Built; not tried on the device |
-| T4.12 | Agent | In progress | Unit tests; no release exists yet |
+| T4.12 | Agent | In progress | Unit tests; not seen offering a newer release on a device |
 | T5.1 | Agent | In progress | Secrets, APK and permissions checked; key in logs not checked on a device |
 | T5.2 | Agent | Not started |  |
 | T5.3 | Blair and agent | Not started |  |
@@ -119,7 +119,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Agent | Home, tabs, logging, idea card, "Posted?" on the emulator | Owner review, then stage 3 reminders |
 | 2026-12-27 | Agent | Reminders, snooze, icon shortcuts, Calendar, Stats | APK on the phone, then Ideas |
 | 2026-12-27 | Agent | Stages 5 and 6: Ideas, AI, share-in, update check, Settings, appearance, week start | APK on the phone; a real AI key |
-| 2026-12-28 | Agent | Backup and phone calendar built, with tests; no device check | Try on the phone, then release 1.1.0 and 1.2.0 |
+| 2026-12-28 | Agent | Backup and phone calendar built, with tests; no device check | Release 1.1.0, then try it on the phone |
 
 ## File changes log
 | Date | Change |

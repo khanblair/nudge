@@ -139,7 +139,7 @@ Rules used by several features:
 - Why: your idea, better worded.
 - Checks: acceptance: undo returns byte-identical text; failure leaves text unchanged. Smell: reuses the AI client. Slop: no invented facts.
 
-### F18. Update check (Phase 4, built; no release exists yet)
+### F18. Update check (Phase 4, built)
 - What: tells you a newer APK is out.
 - How: once a day and from a button, reads the latest GitHub release and opens its page. It never downloads or installs by itself. Can be turned off.
 - Why: a sideloaded app has no store to update it.
@@ -157,7 +157,7 @@ Rules used by several features:
 - Why: history survives a lost phone.
 - Checks: acceptance: export then import restores counts; the key is absent from the file; a bad file changes nothing. Smell: parsing is pure. Slop: a failure says what happened to your data.
 
-### F21. Phone calendar (Phase 7, built for 1.2.0; not tried on a device)
+### F21. Phone calendar (Phase 7, built for 1.1.0; not tried on a device)
 - What: weekly posting slots as calendar events, and ideas from events you pick. Frames 11.6 to 11.10.
 - How: turn it on in Settings and add or remove slots; turning it off keeps the events. Pick up to 5 events of the next 14 days from Ideas; only their titles go to the AI, one idea each.
 - Why: posting fits the week you already have.
