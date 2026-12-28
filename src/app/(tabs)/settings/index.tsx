@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { Archive, Clock, KeyRound, ListChecks, Palette, RefreshCw, Tag } from 'lucide-react-native';
+import { Archive, CalendarDays, Clock, KeyRound, ListChecks, Palette, RefreshCw, Tag } from 'lucide-react-native';
 import { ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -10,6 +10,7 @@ import { useQuery } from '@/data/changes';
 import { getStyles } from '@/data/preferences-repo';
 import { getNiches, getPlatforms } from '@/data/progress-repo';
 import { getReminderTimes } from '@/data/reminders-repo';
+import { getCalendarOn, listSlots } from '@/data/slots-repo';
 import { getWeekRules } from '@/data/week-repo';
 import { PROVIDERS } from '@/domain/ai';
 import { labelOf, MODES } from '@/domain/appearance';
@@ -38,6 +39,7 @@ function loadSummaries() {
     times: `${times.daily}, ${times.followUp}, ${dayName(lastDay(chosenStart(getWeekRules())))} ${times.summary}`,
     ai: `${PROVIDERS[getProvider()].name}, ${hasKey() ? 'key saved' : 'no key'}`,
     updates: update ? `${update.version} is out` : `Version ${VERSION}`,
+    calendar: getCalendarOn() ? `On, ${listSlots().length} posting ${listSlots().length === 1 ? 'slot' : 'slots'}` : 'Off',
   };
 }
 
@@ -97,6 +99,12 @@ export default function Settings() {
             title="Backup"
             subtitle={backupSummary(backup)}
             onPress={() => router.push('/settings/backup')}
+          />
+          <Row
+            icon={CalendarDays}
+            title="Calendar"
+            subtitle={summaries.calendar}
+            onPress={() => router.push('/settings/calendar')}
           />
         </Card>
         <SectionLabel>About</SectionLabel>
