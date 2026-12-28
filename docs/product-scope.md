@@ -151,13 +151,13 @@ Rules used by several features:
 - Why: find old ideas fast and feel that a log worked.
 - Checks: acceptance: multi-word search; switch off means no vibration. Smell: one match function. Slop: no sound or confetti.
 
-### F20. Backup (Phase 6, built for 1.1.0; not tried on a device)
+### F20. Backup (Phase 6, built for 1.1.1; not tried on a device)
 - What: automatic backup to a chosen folder, export now, import. Frames 11.1 to 11.5.
 - How: one JSON file of every table. The automatic file is written a few seconds after a change, on open and on leaving; each write is a new file and only the previous one this install wrote is removed. Import is confirmed first, saves a copy of the current data to the folder if there is one, replaces everything in one transaction and keeps the AI key, AI address, folder and other phone-only settings.
 - Why: history survives a lost phone.
 - Checks: acceptance: export then import restores counts; the key is absent from the file; a bad file changes nothing. Smell: parsing is pure. Slop: a failure says what happened to your data.
 
-### F21. Phone calendar (Phase 7, built for 1.1.0; not tried on a device)
+### F21. Phone calendar (Phase 7, built for 1.1.1; not tried on a device)
 - What: weekly posting slots as calendar events, and ideas from events you pick. Frames 11.6 to 11.10.
 - How: turn it on in Settings and add or remove slots; turning it off keeps the events. Pick up to 5 events of the next 14 days from Ideas; only their titles go to the AI, one idea each.
 - Why: posting fits the week you already have.

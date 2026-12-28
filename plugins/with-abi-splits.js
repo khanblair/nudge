@@ -13,10 +13,15 @@ android {
             universalApk true
         }
     }
-    // Some libraries ship x86 code ready built, which the universal APK would pick up.
-    packagingOptions {
-        jniLibs {
-            excludes += ["lib/x86/**", "lib/x86_64/**"]
+}
+
+// Some libraries ship x86 code ready built, which the universal APK would pick up. React
+// Native marks several "pick first", which beats a packaging exclude, so they are removed
+// once the native libraries are merged.
+tasks.matching { it.name ==~ /merge.*NativeLibs/ }.configureEach {
+    doLast {
+        outputs.files.each { root ->
+            ["x86", "x86_64"].each { abi -> new File(root, "lib/\${abi}").deleteDir() }
         }
     }
 }

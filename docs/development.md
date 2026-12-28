@@ -90,7 +90,7 @@ App version is `major.minor.patch`, starting at 1.0.0, set in `app.json`.
 
 The workflow needs the repository secret `EXPO_TOKEN` (set on 2026-12-27): a token for a robot user with the Developer role on the `khanblair` Expo account. To replace it, create a new one on expo.dev and run `gh secret set EXPO_TOKEN -R khanblair/nudge`. Version 1.0.0 was uploaded by hand from a local build.
 
-The APKs are split by processor type through `plugins/with-abi-splits.js`, carry ARM code only, and compress their native libraries. A preview build therefore produces several files; `eas build --local --output <file>` writes them as one `.tar.gz`, which `scripts/collect-apks.sh` unpacks and names.
+The APKs are split by processor type through `plugins/with-abi-splits.js`, carry ARM code only, and compress their native libraries. Dependencies ship some `x86` libraries ready built, so the plugin deletes them after Gradle merges native libraries. `scripts/collect-apks.sh` refuses a release that still holds one, or whose universal file lacks a library the single-type files have. A preview build therefore produces several files; `eas build --local --output <file>` writes them as one `.tar.gz`, which `scripts/collect-apks.sh` unpacks and names.
 
 ## Troubleshooting
 
