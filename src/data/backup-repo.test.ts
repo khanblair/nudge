@@ -2,8 +2,12 @@ import { parseBackup } from '@/domain/backup';
 
 import { phoneCounts, readBackup, replaceWithBackup } from './backup-repo';
 import { getDb } from './db';
+import { saveDraft } from './drafts-repo';
+import { createIdea } from './ideas-repo';
+import { syncWeekTargets } from './progress-repo';
 import { getSetting, setSetting } from './settings-repo';
 import { saveSetup } from './setup-repo';
+import { setWeekStart } from './week-repo';
 
 // The app's SQL against a real database, in memory.
 jest.mock('expo-sqlite', () => ({
@@ -52,6 +56,19 @@ beforeAll(() => {
 });
 
 describe('backup and import', () => {
+  it('reads back every kind of data the app writes', () => {
+    syncWeekTargets(new Date(2027, 0, 7));
+    setWeekStart(6, new Date(2027, 0, 7));
+    createIdea('own', { platformId: null, hook: 'A thought', caption: 'x'.repeat(8000), hashtags: '' });
+    saveDraft('idea:new', 'half typed');
+    const written = readBackup(new Date(2027, 0, 7));
+    expect(written.weekTargets.length).toBeGreaterThan(0);
+    const parsed = parseBackup(JSON.stringify(written));
+    if (!parsed.ok) throw new Error(parsed.problem);
+    replaceWithBackup(parsed.backup);
+    expect(readBackup(new Date(2027, 0, 7))).toEqual(written);
+  });
+
   it('puts back what was exported and leaves the phone settings alone', () => {
     addPost('kept');
     setSetting('ai_key_saved_deepseek', '1');
@@ -67,7 +84,7 @@ describe('backup and import', () => {
     replaceWithBackup(parsed.backup);
 
     expect(notes()).toEqual(['kept']);
-    expect(phoneCounts()).toEqual({ posts: 1, saved: 0 });
+    expect(phoneCounts()).toEqual({ posts: 1, saved: 1 });
     expect(getSetting('reminder_time')).toBe('09:00');
     expect(getSetting('ai_key_saved_deepseek')).toBe('1');
     expect(getSetting('backup_folder')).toBe('content://folder');

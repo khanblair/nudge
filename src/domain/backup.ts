@@ -36,7 +36,8 @@ const stamp = z
   .max(40)
   .refine((value) => !Number.isNaN(Date.parse(value)));
 const rowId = z.number().int().positive();
-const text = (max: number) => z.string().max(max);
+/** Far above anything typed in the app; the size of the file is the real bound. */
+const text = z.string().max(200_000);
 const platform = z.enum(PLATFORMS.map((p) => p.id) as [PlatformId, ...PlatformId[]]);
 const weekday = z.number().int().min(0).max(6);
 const weekRules = z.array(
@@ -84,8 +85,8 @@ const posts = z
       platform_id: platform,
       posted_at: stamp,
       local_date: date,
-      link: text(5000).nullable(),
-      note: text(70_000).nullable(),
+      link: text.nullable(),
+      note: text.nullable(),
       idea_id: rowId.nullable(),
       created_at: stamp,
     }),
@@ -99,13 +100,13 @@ const ideas = z
       platform_id: platform.nullable(),
       source: z.enum(['pack', 'ai', 'own', 'shared']),
       status: z.enum(['queued', 'saved', 'used']),
-      hook: text(70_000),
-      format: text(100),
-      caption: text(70_000),
-      hashtags: text(5000),
+      hook: text,
+      format: text,
+      caption: text,
+      hashtags: text,
       effort: z.enum(['quick', 'long']),
-      template_id: text(200).nullable(),
-      niche: text(500).nullable(),
+      template_id: text.nullable(),
+      niche: text.nullable(),
       created_at: stamp,
       used_at: stamp.nullable(),
     }),
@@ -118,10 +119,10 @@ const backupSchema = z.object({
   createdAt: stamp,
   platforms,
   niches: z
-    .array(z.object({ id: rowId, name: text(500) }))
+    .array(z.object({ id: rowId, name: text }))
     .refine(...unique<{ id: number }>((row) => row.id)),
   settings: z
-    .array(z.object({ key: text(100), value: text(20_000) }))
+    .array(z.object({ key: text, value: text }))
     // A key that does not travel is ignored, so a file cannot set one.
     .transform((rows) => rows.filter((row) => BACKUP_KEYS.includes(row.key)))
     .refine((rows) => rows.every(validSetting), 'bad setting')
@@ -132,7 +133,7 @@ const backupSchema = z.object({
     .refine(...unique<{ week_start: string; platform_id: string }>((row) => `${row.week_start} ${row.platform_id}`)),
   ideas,
   drafts: z
-    .array(z.object({ key: text(100), text: text(200_000), updated_at: stamp }))
+    .array(z.object({ key: text, text: text, updated_at: stamp }))
     .refine(...unique<{ key: string }>((row) => row.key)),
 });
 

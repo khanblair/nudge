@@ -40,6 +40,14 @@ function inTurn<T>(job: () => Promise<T>): Promise<T> {
   return next;
 }
 
+/** A file the app would refuse is never written, so it cannot take the place of a good one. */
+function serialize(backup: Backup): string {
+  const text = JSON.stringify(backup);
+  const check = parseBackup(text);
+  if (!check.ok) throw new Error(`Backup would not read back: ${check.problem}`);
+  return text;
+}
+
 async function writeAutomatic() {
   const state = getBackupState();
   if (!state.auto || !state.folder || !isSetupDone()) return;
@@ -48,7 +56,7 @@ async function writeAutomatic() {
   const mark = fingerprint(backup);
   if (mark === state.mark && !state.failed) return;
   try {
-    const file = await createTextFile(state.folder, backupFileName('auto', now), JSON.stringify(backup));
+    const file = await createTextFile(state.folder, backupFileName('auto', now), serialize(backup));
     update({ file, mark, last: now.toISOString(), failed: false });
     if (state.file) removeFile(state.file);
   } catch (error) {
@@ -91,7 +99,7 @@ export async function exportNow(): Promise<boolean> {
   if (!folder) return false;
   const now = new Date();
   try {
-    await inTurn(() => createTextFile(folder, backupFileName('export', now), JSON.stringify(readBackup(now))));
+    await inTurn(() => createTextFile(folder, backupFileName('export', now), serialize(readBackup(now))));
   } catch (error) {
     update({ failed: true });
     throw error;
@@ -116,7 +124,7 @@ export async function importBackup(backup: Backup): Promise<'done' | 'no-copy'> 
     if (folder) {
       const now = new Date();
       try {
-        await createTextFile(folder, backupFileName('before-import', now), JSON.stringify(readBackup(now)));
+        await createTextFile(folder, backupFileName('before-import', now), serialize(readBackup(now)));
       } catch (error) {
         console.warn('Copy before import not written', error);
         update({ failed: true });

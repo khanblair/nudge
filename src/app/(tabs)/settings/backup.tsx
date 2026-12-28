@@ -32,13 +32,14 @@ function useBackupScreen() {
   const [done, setDone] = useState<string | null>(null);
 
   /** Runs one action and shows what went wrong, with the way to try again. */
-  const attempt = async (failure: string, action: string, job: () => Promise<void>) => {
+  const attempt = async (failure: string, action: string, job: () => Promise<void>, fix?: () => void) => {
     setProblem(null);
     try {
       await job();
     } catch (error) {
       console.warn(failure, error);
-      setProblem({ text: failure, action, run: () => attempt(failure, action, job) });
+      // The button does what its label says; without a fix it is the same job again.
+      setProblem({ text: failure, action, run: fix ?? (() => attempt(failure, action, job)) });
     }
   };
 
@@ -60,22 +61,24 @@ function useBackupScreen() {
 
   const replace = (backup: Backup) => {
     setAsking(null);
-    return attempt('Import failed. Your data is unchanged.', 'Pick another file', async () => {
+    const job = async () => {
       if ((await importBackup(backup)) === 'done') return setDone('Backup imported');
       setProblem({
         text: 'Could not save a copy of your data first, so nothing was changed. Choose the folder again.',
         action: 'Choose folder',
         run: folder,
       });
-    });
+    };
+    return attempt('Import failed. Your data is unchanged.', 'Pick another file', job, pick);
   };
-
   const automatic = (on: boolean) =>
-    attempt('Could not turn that on.', 'Choose folder', () => setAutomatic(on));
-  const save = () =>
-    attempt('Could not write to the folder. Choose it again.', 'Choose folder', async () => {
+    attempt('Could not turn that on.', 'Choose folder', () => setAutomatic(on), folder);
+  const save = () => {
+    const job = async () => {
       if (await exportNow()) setDone('Backup saved');
-    });
+    };
+    return attempt('Could not write to the folder. Choose it again.', 'Choose folder', job, folder);
+  };
 
   return { problem, asking, setAsking, done, setDone, pick, replace, folder, automatic, save };
 }

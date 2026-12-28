@@ -67,7 +67,7 @@ UI never queries the database or calls the network directly.
 6. **Share in:** Android passes text or a link; the idea form opens prefilled; Save stores it with source `shared`.
 7. **Update check:** compare the release tag with the installed version; if newer, offer to open the release page.
 
-8. **Back up:** a data change, app open or leaving the app reads every table, and if the content changed writes a new file and removes the previous automatic one. A failure is shown in Settings until a write succeeds.
+8. **Back up:** a data change, app open or leaving the app reads every table, and if the content changed checks that it reads back, writes a new file and removes the previous automatic one. A failure is shown in Settings until a write succeeds.
 9. **Import:** pick a file, check size, version and every value, confirm, save a copy of the current data to the folder if one is chosen (stop if that fails), replace all tables in one transaction, reload appearance and reschedule.
 
 10. **Event ideas:** read the next 14 days, leave out blank titles, repeats and Nudge's own slots, send the picked titles, show one idea per event. An idea is stored only when saved, used or improved; event titles are never stored.
