@@ -9,6 +9,11 @@ export function dataChanged() {
   listeners.forEach((listener) => listener());
 }
 
+/** For work outside React that follows the data. Returns how to stop. */
+export function onDataChanged(listener: () => void) {
+  return subscribe(listener);
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => {
