@@ -42,6 +42,10 @@ function useBackupScreen() {
     }
   };
 
+  const folder = () =>
+    attempt('Could not use that folder.', 'Choose folder', async () => {
+      await chooseFolder();
+    });
   const pick = () =>
     attempt('Could not read that file. Your data is unchanged.', 'Pick another file', async () => {
       const parsed = await pickBackup();
@@ -57,15 +61,15 @@ function useBackupScreen() {
   const replace = (backup: Backup) => {
     setAsking(null);
     return attempt('Import failed. Your data is unchanged.', 'Pick another file', async () => {
-      await importBackup(backup);
-      setDone('Backup imported');
+      if ((await importBackup(backup)) === 'done') return setDone('Backup imported');
+      setProblem({
+        text: 'Could not save a copy of your data first, so nothing was changed. Choose the folder again.',
+        action: 'Choose folder',
+        run: folder,
+      });
     });
   };
 
-  const folder = () =>
-    attempt('Could not use that folder.', 'Choose folder', async () => {
-      await chooseFolder();
-    });
   const automatic = (on: boolean) =>
     attempt('Could not turn that on.', 'Choose folder', () => setAutomatic(on));
   const save = () =>
@@ -126,7 +130,7 @@ export default function BackupScreen() {
       {screen.asking && (
         <ConfirmDialog
           title="Replace all data?"
-          body={replaceWarning(phoneCounts(), backupWhen(screen.asking.createdAt, new Date()))}
+          body={replaceWarning(phoneCounts(), backupWhen(screen.asking.createdAt, new Date()), !!state.folder)}
           cancel="Cancel"
           confirm="Replace"
           danger

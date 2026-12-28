@@ -64,7 +64,13 @@ function useCalendarScreen() {
     await run('Could not add the slot to your calendar.', async () => {
       const start = nextSlotStart(slot.weekday, slot.time, new Date());
       const eventId = await addWeeklyEvent(slotTitle(slot.platformId), start, SLOT_MINUTES);
-      addSlot({ ...slot, eventId });
+      try {
+        addSlot({ ...slot, eventId });
+      } catch (error) {
+        // Without its row the event could never be removed from here.
+        await removeEvent(eventId);
+        throw error;
+      }
     });
     setAdding(false);
   };

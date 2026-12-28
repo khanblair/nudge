@@ -81,9 +81,13 @@ describe('backup text', () => {
     expect(folderLabel('content://com.google.android.apps.docs.storage/tree/abc123')).toBe('Chosen folder');
   });
 
-  it('says what an import replaces', () => {
-    expect(replaceWarning({ posts: 16, saved: 1 }, '3 January')).toBe(
-      '16 posts, 1 saved idea and your settings on this phone are replaced by the backup from 3 January.',
+  it('says what an import replaces and whether a copy is kept', () => {
+    const replaced = '16 posts, 1 saved idea and your settings on this phone are replaced by the backup from 3 January.';
+    expect(replaceWarning({ posts: 16, saved: 1 }, '3 January', true)).toBe(
+      `${replaced} A copy of them is saved to your folder first.`,
+    );
+    expect(replaceWarning({ posts: 16, saved: 1 }, '3 January', false)).toBe(
+      `${replaced} No copy is kept. Export first to keep one.`,
     );
   });
 });

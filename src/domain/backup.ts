@@ -176,8 +176,10 @@ export function fingerprint(backup: Backup): string {
   return `${content.length}.${(hash >>> 0).toString(36)}`;
 }
 
-export const backupFileName = (kind: 'auto' | 'export', now: Date): string =>
-  `nudge-backup-${kind === 'auto' ? 'auto-' : ''}${format(now, 'yyyy-MM-dd-HHmmss')}.json`;
+export type BackupKind = 'auto' | 'export' | 'before-import';
+
+export const backupFileName = (kind: BackupKind, now: Date): string =>
+  `nudge-backup-${kind === 'export' ? '' : `${kind}-`}${format(now, 'yyyy-MM-dd-HHmmss')}.json`;
 
 /** `Today, 09:00`, `3 January` or `3 January 2026`. */
 export function backupWhen(iso: string, now: Date): string {
@@ -195,6 +197,8 @@ export function folderLabel(uri: string): string {
 
 const count = (n: number, one: string) => `${n} ${n === 1 ? one : `${one}s`}`;
 
-export const replaceWarning = (phone: { posts: number; saved: number }, from: string): string =>
+/** `keepsCopy` when there is a folder to put the phone's current data in first. */
+export const replaceWarning = (phone: { posts: number; saved: number }, from: string, keepsCopy: boolean): string =>
   `${count(phone.posts, 'post')}, ${count(phone.saved, 'saved idea')} and your settings on this phone ` +
-  `are replaced by the backup from ${from}.`;
+  `are replaced by the backup from ${from}. ` +
+  (keepsCopy ? 'A copy of them is saved to your folder first.' : 'No copy is kept. Export first to keep one.');

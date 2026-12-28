@@ -153,7 +153,7 @@ Rules used by several features:
 
 ### F20. Backup (Phase 6, built for 1.1.0; not tried on a device)
 - What: automatic backup to a chosen folder, export now, import. Frames 11.1 to 11.5.
-- How: one JSON file of every table. The automatic file is written a few seconds after a change, on open and on leaving; each write is a new file and only the previous one this install wrote is removed. Import is confirmed first, replaces everything in one transaction and keeps the AI key, AI address, folder and other phone-only settings.
+- How: one JSON file of every table. The automatic file is written a few seconds after a change, on open and on leaving; each write is a new file and only the previous one this install wrote is removed. Import is confirmed first, saves a copy of the current data to the folder if there is one, replaces everything in one transaction and keeps the AI key, AI address, folder and other phone-only settings.
 - Why: history survives a lost phone.
 - Checks: acceptance: export then import restores counts; the key is absent from the file; a bad file changes nothing. Smell: parsing is pure. Slop: a failure says what happened to your data.
 

@@ -10,7 +10,7 @@ import { Notice } from '@/components/ui/notice';
 import { Toast } from '@/components/ui/toast';
 import { hasKey } from '@/data/ai-repo';
 import { useQuery } from '@/data/changes';
-import { createAiRow, setSaved } from '@/data/ideas-repo';
+import { createAiRow, removeIdea, setSaved } from '@/data/ideas-repo';
 import { listSlots } from '@/data/slots-repo';
 import { FAILURE_TEXT, type AiEventIdea, type AiFailure } from '@/domain/ai';
 import { EVENT_DAYS, MAX_PICKED, pickableEvents, type PickableEvent } from '@/domain/slots';
@@ -87,26 +87,38 @@ function EventRow({ event, picked, onPress }: { event: PickableEvent; picked: bo
 
 type ResultsProps = { results: Result[]; onBack: () => void };
 
-/** One card per picked event, frame 11.9. A card is stored only once it is kept or used. */
+/** One card per picked event, frame 11.9. A card is stored once it is saved, used or improved. */
 function Results({ results, onBack }: ResultsProps) {
   const [toast, setToast] = useState<ToastState | null>(null);
   const [saved, setSavedCards] = useState<number[]>([]);
   const ideas = useIdea(setToast);
   const rows = useRef(new Map<number, number>());
+  /** Cards that were used or improved: their rows are needed after unsaving. */
+  const needed = useRef(new Set<number>());
   const rowOf = ({ idea }: Result) => {
     const id = rows.current.get(idea.event) ?? createAiRow(idea.platformId, idea);
     rows.current.set(idea.event, id);
     return id;
   };
+  const unsave = (result: Result) => {
+    const event = result.idea.event;
+    if (needed.current.has(event)) return setSaved(rowOf(result), false);
+    removeIdea(rowOf(result));
+    rows.current.delete(event);
+  };
+  const neededRow = (result: Result) => {
+    needed.current.add(result.idea.event);
+    return rowOf(result);
+  };
   const save = (result: Result) => {
     const event = result.idea.event;
     const keep = !saved.includes(event);
-    if (attempt(() => setSaved(rowOf(result), keep))) {
+    if (attempt(() => (keep ? setSaved(rowOf(result), true) : unsave(result)))) {
       setSavedCards(keep ? [...saved, event] : saved.filter((e) => e !== event));
     }
   };
   const improve = (result: Result) =>
-    attempt(() => router.push({ pathname: '/idea', params: { id: String(rowOf(result)), improve: '1' } }));
+    attempt(() => router.push({ pathname: '/idea', params: { id: String(neededRow(result)), improve: '1' } }));
   return (
     <View style={{ flex: 1 }}>
       <SettingsScreen title="Event ideas" back="Back" onBack={onBack}>
@@ -117,7 +129,7 @@ function Results({ results, onBack }: ResultsProps) {
               key={result.idea.event}
               idea={result.idea}
               note={`From: ${result.from}`}
-              onUse={() => ideas.use({ ...result.idea, source: 'ai', row: () => rowOf(result) })}>
+              onUse={() => ideas.use({ ...result.idea, source: 'ai', row: () => neededRow(result) })}>
               <IconButton
                 label={kept ? 'Remove saved idea' : 'Save idea'}
                 icon={kept ? BookmarkCheck : Bookmark}

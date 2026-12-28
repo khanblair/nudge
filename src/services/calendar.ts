@@ -41,13 +41,15 @@ export async function addWeeklyEvent(title: string, start: Date, minutes: number
   return event.id;
 }
 
+/** Returns once the event is gone. Throws when it may still be there, so its slot is kept. */
 export async function removeEvent(id: string) {
+  if (!(await calendarAllowed())) throw new Error('No calendar access');
   let event;
   try {
     event = await Calendar.ExpoCalendarEvent.get(id);
   } catch (error) {
-    // Already deleted in the calendar app.
-    console.warn('Event not found', error);
+    // For an id that is gone the library gets null back and throws a TypeError.
+    if (!(error instanceof TypeError)) throw error;
     return;
   }
   await event.delete();
