@@ -27,7 +27,7 @@ Build order stages 1 to 6 are on `main`. Version 1.0.1, with one APK per process
 | 3 Nudges | In progress |
 | 4 Ideas and AI | In progress |
 | 5 Release v1 | Not started |
-| 6 Backup | Not started |
+| 6 Backup | In progress |
 | 7 Phone calendar | Not started |
 
 ## Tasks
@@ -78,22 +78,22 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | T5.2 | Agent | Not started |  |
 | T5.3 | Blair and agent | Not started |  |
 | T5.4 | Agent | In progress | 1.0.0 published; not yet installed on the phone |
-| T6.1 | Agent | Not started | After v1 |
-| T6.2 | Agent | Not started | After v1 |
+| T6.1 | Agent | In progress | Built; export and import round trip passes on a real database in tests; not tried on a device |
+| T6.2 | Agent | In progress | Built; folder access after a restart not tried on a device |
 | T7.1 | Agent | Not started | After v1 |
 | T7.2 | Agent | Not started | After v1 |
 
 ## Decisions log
 | Date | Decision | Reason | Docs |
 | --- | --- | --- | --- |
-| 2026-12-27 | Every reminder button opens the app; Ideas tap and shortcut open Home until Ideas exists | Default, not confirmed | architecture |
-| 2026-12-27 | Shared text is added to the unfinished new idea; "Posted?" lives in the tabs layout | Default: nothing typed is lost; one place to ask | architecture |
 | 2026-12-27 | Per-platform streaks pass at 80% each; the headline shows the longest | Default, not confirmed | scope |
 | 2026-12-27 | Default models `deepseek-v4-pro`; goals both, styles honest and casual | Checked against the providers; default | architecture |
 | 2026-12-27 | Cloud builds are started by the owner, or on request | Owner | development |
 | 2026-12-27 | Website lives in `site/`, deployed by GitHub Actions; screens come from the design board | Owner: use existing images. `docs/` must not be published | development |
 | 2026-12-27 | Releases are built on the GitHub runner from a version tag, with the EAS keystore | Owner asked for release setup; no EAS cloud build | development |
 | 2026-12-27 | Releases ship arm64, armv7 and universal APKs, with compressed libraries and no x86 | Owner: the 105 MB file was too heavy | development |
+| 2026-12-28 | A backup is a new file each time; only the file this install wrote is removed | Android may not truncate on overwrite, and a reinstall must not replace a good backup | architecture |
+| 2026-12-28 | The AI address does not travel in a backup | A crafted file must not point the key field at another host | security |
 
 ## Open questions
 | No. | Question | Owner | Date | Status |
@@ -102,7 +102,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | O2 | License for the public repo? None means all rights reserved | Blair | 2026-12-27 | Open |
 | O3 | Default AI model for each preset? Decide at T4.4 | Agent | 2026-12-27 | Closed: `deepseek-v4-pro` on both |
 | O4 | Which platform links open the app's composer on the phone? Test at T4.3 | Agent | 2026-12-27 | Open |
-| O5 | Does folder access survive restart for auto backup? Test at T6.2 | Agent | 2026-12-27 | Open |
+| O5 | Does folder access survive restart for auto backup? Test at T6.2 | Agent | 2026-12-27 | Open: the picker asks for persistent access; not tried on a device |
 | O6 | Should a past post dated before install count toward the streak? Today it does | Blair | 2026-12-27 | Open |
 
 ## Security findings

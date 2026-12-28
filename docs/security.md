@@ -53,7 +53,7 @@ Not applicable: there is no server to receive webhooks.
 | Shared text and links from other apps | Huge or unsafe content | Cap length, store as plain text, open only `http` and `https` |
 | GitHub release reply | Wrong link or version | Validate; open only the fixed repository's release page; never auto-install |
 | Calendar titles (later) | Private data, instructions aimed at the AI | Send only picked titles; treat the reply as untrusted |
-| Backup file import (later) | Crafted file | Check version and schema, size cap, confirm before replacing data |
+| Backup file import | Crafted file | Size checked before reading, version and every value checked, only listed setting keys taken (never the AI address or key state), confirm before replacing, one transaction |
 | Imported skills, MCP servers, agent output | Not applicable: the app runs no agents or plugins | |
 
 ## Sandboxing and blast radius
@@ -74,6 +74,7 @@ The Android app sandbox holds all data. No storage permission is requested in v1
 - The update check sends no data of yours; GitHub sees the phone's IP address. The provider's own retention terms apply.
 - Kept until you delete it or uninstall. Android Auto Backup is off (`allowBackup: false`).
 - The public repository holds no personal answers, keys or exported data.
+- A backup file is plain text with your posts, links, notes and ideas. It is written only to the folder you pick; anyone who can read that folder can read it.
 
 ## Audit log
 
@@ -81,7 +82,7 @@ Not applicable: single user, no privileged actions. Post history with creation t
 
 ## Secure defaults
 
-- AI is off until a key is entered. Backup off. No telemetry.
+- AI is off until a key is entered. Automatic backup is off until turned on. No telemetry.
 - Calendar access is not requested until turned on.
 
 ## Release security checklist

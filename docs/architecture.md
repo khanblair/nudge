@@ -39,6 +39,7 @@ There is no background job of our own.
 | `services/shortcuts` | Launcher shortcuts | `registerShortcuts`, `onShortcut` |
 | `services/updates` | Latest release check | `checkForUpdate` |
 | `services/haptics` | Vibration on log | `tick` |
+| `services/files` | Folder and file pickers, writing a new file | `pickFolder`, `pickTextFile`, `createTextFile` |
 | `features/ideas/share-in` | Text and links shared from other apps, through `expo-share-intent` | `ShareIn` |
 | `features/` | Screen logic | Components and hooks |
 
@@ -64,6 +65,9 @@ UI never queries the database or calls the network directly.
 5. **Reminder button:** every button opens the app, so nothing runs while it is closed. Posted runs flow 1; the tap is noted first, so a redelivered tap logs nothing. Snooze saves `snooze_until` and the platform, then recalculates (flow 3 includes the snoozed nudge).
 6. **Share in:** Android passes text or a link; the idea form opens prefilled; Save stores it with source `shared`.
 7. **Update check:** compare the release tag with the installed version; if newer, offer to open the release page.
+
+8. **Back up:** a data change, app open or leaving the app reads every table, and if the content changed writes a new file and removes the previous automatic one. A failure is shown in Settings until a write succeeds.
+9. **Import:** pick a file, check size, version and every value, confirm, replace all tables in one transaction, reload appearance and reschedule. The pre-import automatic file is kept.
 
 ## State machines
 
@@ -111,7 +115,7 @@ Model names are settings. Pick defaults from the provider's current model list a
 | App documents, `nudge.db` | All tables | `data/` | None in v1 |
 | Secure storage | AI key per provider | `services/secrets` | Never |
 | App bundle, `idea-pack.json` | Templates | Build | In the repository |
-| Chosen folder (later) | Backup file | Phase 6 | Is the backup |
+| Chosen folder | `nudge-backup-*.json` | Backup | Is the backup |
 
 ## Security model
 

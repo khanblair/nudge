@@ -79,6 +79,7 @@ Primitives in `src/components/ui/`, feature components in `src/features/<area>/`
 | PostedPrompt | Asks "Posted?", one copy | none | hidden, asking | 4 | done |
 | AiBanner | AI count, Get ideas and problems | data, platform | no key, busy, failed, ready | 4 | done |
 | PlatformEditor | Order, target, on or off | platforms, onChange | resting, dragging | 1 | done |
+| BackupScreen | Folder, export, import, `settings/backup` | none | off, on, failed, confirm replace | 6 | done |
 
 ## Feature areas: actions and settings
 

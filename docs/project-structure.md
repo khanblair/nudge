@@ -89,6 +89,7 @@ src/features/settings/
   screen.tsx, rows.tsx, save.ts  Page shell, rows, failed-write alert
   platform-editor.tsx, preview.tsx  Order and targets; live appearance sample
   update-check.ts              Check for a newer release
+  backup-actions.ts            Automatic backup, export, import
 src/features/use-app-open.ts   Idea refill and update check on open
 src/domain/
   setup.ts, week.ts, pace.ts, streak.ts, day.ts, ideas.ts  Pure rules
@@ -98,6 +99,7 @@ src/domain/
   calendar.ts, search.ts       Month grid and marks; search and link names
   plan.test.ts, calendar.test.ts  Their tests
   ai.ts, blanks.ts             Prompts, reply checks, errors; fill-in blanks
+  backup.ts, backup.test.ts    Backup format, checks and labels
   appearance.ts, preferences.ts, version.ts  Choices and their parsing
   ai.test.ts, week.test.ts, preferences.test.ts  Their tests
 src/data/
@@ -108,6 +110,7 @@ src/data/
   reminders-repo.ts            Times, switches, snooze, handled taps
   ai-repo.ts, appearance-repo.ts, preferences-repo.ts  AI, look and posting settings
   drafts-repo.ts, updates-repo.ts, week-repo.ts  Unsaved text, releases, week start
+  backup-repo.ts, backup-repo.test.ts  Read and replace every table; folder state
 src/services/
   notifications.ts             Permission, channel, buttons, scheduling
   notification-responses.ts    Taps on a reminder
@@ -116,7 +119,8 @@ src/services/
   haptics.ts                   Vibration on log
   ai.ts, secrets.ts, updates.ts  Chat request, key storage, latest release
   updates.test.ts              Version and release checks
-  backup.ts, calendar.ts       (Phase 6 and 7, planned)
+  files.ts                     Folder and file pickers, new backup files
+  calendar.ts                  (Phase 7, planned)
 src/content/idea-pack.json     48 shipped templates
 src/theme/palettes.ts          Ten palettes
 src/theme/tokens.ts            Type scale, spacing, fixed sizes

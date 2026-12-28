@@ -151,8 +151,13 @@ Rules used by several features:
 - Why: find old ideas fast and feel that a log worked.
 - Checks: acceptance: multi-word search; switch off means no vibration. Smell: one match function. Slop: no sound or confetti.
 
+### F20. Backup (Phase 6, built for 1.1.0; not tried on a device)
+- What: automatic backup to a chosen folder, export now, import. Frames 11.1 to 11.5.
+- How: one JSON file of every table. The automatic file is written a few seconds after a change, on open and on leaving; each write is a new file and only the previous one this install wrote is removed. Import is confirmed first, replaces everything in one transaction and keeps the AI key, AI address, folder and other phone-only settings.
+- Why: history survives a lost phone.
+- Checks: acceptance: export then import restores counts; the key is absent from the file; a bad file changes nothing. Smell: parsing is pure. Slop: a failure says what happened to your data.
+
 ### Later
-- **L1. Backup (Phase 6):** automatic backup file to a chosen folder, plus manual export and import. The AI key is never included.
 - **L2. Phone calendar (Phase 7):** add posting slots you choose; get ideas from events you pick. Only the titles of picked events go to the AI.
 
 ## Integrations
@@ -173,21 +178,20 @@ Rules used by several features:
 | Platform APIs to count posts | Hand logging is enough for one user | If logging is often skipped |
 | Login, server, cloud sync, paywall | One user, one phone | If others start using it |
 | iOS | The phone in use is Android | If the phone changes |
-| Backup and phone calendar in v1 | To meet the date | Phases 6 and 7 |
+| Backup and phone calendar in 1.0 | To meet the date | 1.1 and 1.2 |
 
 ## Roadmap beyond v1
 
-Backup, phone calendar, then ideas learned from what you post most. The last one is an idea, not a commitment.
+Ideas learned from what you post most. An idea, not a commitment; it has no design yet.
 
 ## Risks
 
 | Risk | Likelihood | Impact | Mitigation | Owner |
 | --- | --- | --- | --- | --- |
-| Too little time before 28 December | High | High | Cut order in build-plan.md | Blair |
 | Android delays or drops reminders | Medium | High | Exact alarm permission, test on the phone with battery saver | Blair |
 | AI ideas feel generic | Medium | Medium | Niches, style, own ideas | Blair |
 | Logging by hand is skipped | Medium | High | "Posted?" prompt, backfill | Blair |
-| History lost with the phone before backup exists | Low | Medium | Phase 6 next after v1 | Blair |
+| History lost with the phone before backup is turned on | Low | Medium | Backup is off until you choose a folder | Blair |
 | Building replaces posting | Medium | High | Freeze v1 scope | Blair |
 
 ## Open questions
@@ -212,6 +216,4 @@ Go-ahead (O1), repo license (O2), AI models (O3), platform links (O4), backup fo
 | Niche | A topic you post about |
 | Batch | Ideas fetched from the AI in one request |
 | APK | The Android install file |
-| EAS | Expo's cloud build service |
-
-Terms also in the overview are defined there.
+| EAS | Expo's cloud build service. Other terms are in the overview |
