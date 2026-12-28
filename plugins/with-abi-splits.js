@@ -13,6 +13,12 @@ android {
             universalApk true
         }
     }
+    // Some libraries ship x86 code ready built, which the universal APK would pick up.
+    packagingOptions {
+        jniLibs {
+            excludes += ["lib/x86/**", "lib/x86_64/**"]
+        }
+    }
 }
 `;
 
