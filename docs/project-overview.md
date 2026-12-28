@@ -56,7 +56,7 @@ Nudge is an Android app for one person. It suggests what to post, reminds you to
 | Item | Reason |
 | --- | --- |
 | Backup file, export and import | Not in 1.0; added in 1.1.0 |
-| Phone calendar slots and event ideas | After v1, to meet the date |
+| Phone calendar slots and event ideas | Not in 1.0; added in 1.2.0 |
 | Publishing or scheduling posts | Nudge coaches, it does not post |
 | Reading your accounts through platform APIs | Logging by hand is enough for one user |
 | Login, server, cloud sync, paywall | One user, one phone |

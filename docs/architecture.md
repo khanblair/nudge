@@ -39,6 +39,7 @@ There is no background job of our own.
 | `services/shortcuts` | Launcher shortcuts | `registerShortcuts`, `onShortcut` |
 | `services/updates` | Latest release check | `checkForUpdate` |
 | `services/haptics` | Vibration on log | `tick` |
+| `services/calendar` | Permission, weekly events, coming events | `addWeeklyEvent`, `removeEvent`, `upcomingEvents` |
 | `services/files` | Folder and file pickers, writing a new file | `pickFolder`, `pickTextFile`, `createTextFile` |
 | `features/ideas/share-in` | Text and links shared from other apps, through `expo-share-intent` | `ShareIn` |
 | `features/` | Screen logic | Components and hooks |
@@ -69,6 +70,8 @@ UI never queries the database or calls the network directly.
 8. **Back up:** a data change, app open or leaving the app reads every table, and if the content changed writes a new file and removes the previous automatic one. A failure is shown in Settings until a write succeeds.
 9. **Import:** pick a file, check size, version and every value, confirm, replace all tables in one transaction, reload appearance and reschedule. The pre-import automatic file is kept.
 
+10. **Event ideas:** read the next 14 days, leave out blank titles, repeats and Nudge's own slots, send the picked titles, show one idea per event. An idea is stored only when saved or used; event titles are never stored.
+
 ## State machines
 
 | Object | States | Events and side effects |
@@ -90,6 +93,7 @@ UI never queries the database or calls the network directly.
 | `week_targets` | week_start, platform_id, target | Primary key (week_start, platform_id). Past rows never change |
 | `pending_post` | idea_id, platform_id, opened_at | At most one row |
 | `drafts` | key, text, updated_at | One row per input; removed on save |
+| `slots` | id, platform_id, weekday, time, event_id | Phone only; not in a backup |
 
 Appearance keys in `settings`: `palette`, `mode`, `text_size`, `density`, `button_size`, `corners`, `app_font`, `title_font`, `high_contrast`, `home_order`. Other keys include `haptics`, `update_check`, `snooze_until`, `snooze_platform`, `reminder_on`, `followup_on`, `summary_on`, `handled_response`, `streak_rule`, `week_rules`, `goals`, `styles`, `ai_provider`, `ai_url_*`, `ai_model_*`, `ai_batch`, `ai_key_saved_*`, `refill_*` and `update_*`.
 

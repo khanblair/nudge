@@ -157,8 +157,11 @@ Rules used by several features:
 - Why: history survives a lost phone.
 - Checks: acceptance: export then import restores counts; the key is absent from the file; a bad file changes nothing. Smell: parsing is pure. Slop: a failure says what happened to your data.
 
-### Later
-- **L2. Phone calendar (Phase 7):** add posting slots you choose; get ideas from events you pick. Only the titles of picked events go to the AI.
+### F21. Phone calendar (Phase 7, built for 1.2.0; not tried on a device)
+- What: weekly posting slots as calendar events, and ideas from events you pick. Frames 11.6 to 11.10.
+- How: turn it on in Settings and add or remove slots; turning it off keeps the events. Pick up to 5 events of the next 14 days from Ideas; only their titles go to the AI, one idea each.
+- Why: posting fits the week you already have.
+- Checks: acceptance: a slot appears weekly in the phone calendar; no date, place or description reaches the prompt. Smell: event choice is pure. Slop: each card says which event it came from.
 
 ## Integrations
 
@@ -168,7 +171,7 @@ Rules used by several features:
 | GitHub releases | Update check | Out and back | None | Stay silent, try next day |
 | Social apps | Open to post | Out only | None | Open the website instead |
 | Android notifications | Nudges | Out only | Permission | Banner in the app explains |
-| Android calendar (later) | Slots and events | Both | Permission | Feature stays off |
+| Android calendar | Slots and events | Both | Permission | Feature stays off |
 
 ## Out of scope
 
@@ -178,7 +181,6 @@ Rules used by several features:
 | Platform APIs to count posts | Hand logging is enough for one user | If logging is often skipped |
 | Login, server, cloud sync, paywall | One user, one phone | If others start using it |
 | iOS | The phone in use is Android | If the phone changes |
-| Backup and phone calendar in 1.0 | To meet the date | 1.1 and 1.2 |
 
 ## Roadmap beyond v1
 
@@ -215,5 +217,4 @@ Go-ahead (O1), repo license (O2), AI models (O3), platform links (O4), backup fo
 | Idea pack | Templates shipped inside the app |
 | Niche | A topic you post about |
 | Batch | Ideas fetched from the AI in one request |
-| APK | The Android install file |
 | EAS | Expo's cloud build service. Other terms are in the overview |

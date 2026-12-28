@@ -26,7 +26,7 @@ Not applicable: one user, no roles or agent permission modes. Android permission
 | Start after reboot | Keep nudges scheduled | Added by the library | None |
 | Internet | AI requests | Normal permission | AI off |
 | Added by libraries | Vibration, network state, wake lock, biometric (secure storage), push receive, install referrer and launcher badge permissions | Not asked; none is a runtime prompt | None |
-| Calendar (later) | Slots and events | When turned on | Feature off |
+| Calendar (`READ_CALENDAR`, `WRITE_CALENDAR`) | Slots and events | When turned on | Feature off |
 
 ## Secrets and credential storage
 
@@ -52,7 +52,7 @@ Not applicable: there is no server to receive webhooks.
 | Own notes and ideas | SQL injection | Parameterised queries only |
 | Shared text and links from other apps | Huge or unsafe content | Cap length, store as plain text, open only `http` and `https` |
 | GitHub release reply | Wrong link or version | Validate; open only the fixed repository's release page; never auto-install |
-| Calendar titles (later) | Private data, instructions aimed at the AI | Send only picked titles; treat the reply as untrusted |
+| Calendar titles | Private data, instructions aimed at the AI | Only picked titles, cut to 120 characters and quoted; reply checked like any other |
 | Backup file import | Crafted file | Size checked before reading, version and every value checked, only listed setting keys taken (never the AI address or key state), confirm before replacing, one transaction |
 | Imported skills, MCP servers, agent output | Not applicable: the app runs no agents or plugins | |
 
@@ -70,7 +70,7 @@ The Android app sandbox holds all data. No storage permission is requested in v1
 ## Data privacy and retention
 
 - Stored on the phone: posts, ideas, notes, links, niches, settings.
-- Sent to the AI provider: niches, goals, style, language, platform, and text you ask to rewrite or improve (including shared text you choose to improve).
+- Sent to the AI provider: niches, goals, style, language, platform, text you ask to rewrite or improve (including shared text you choose to improve), and the titles of calendar events you pick.
 - The update check sends no data of yours; GitHub sees the phone's IP address. The provider's own retention terms apply.
 - Kept until you delete it or uninstall. Android Auto Backup is off (`allowBackup: false`).
 - The public repository holds no personal answers, keys or exported data.

@@ -16,7 +16,7 @@ At the end of each session that changed code or docs:
 `Not started`, `In progress`, `In review`, `Blocked` (reason in open questions), `Done` (the "done when" passes).
 
 ## Current phase
-Build order stages 1 to 6 are on `main`. Version 1.0.1, with one APK per processor type, is built by the release workflow; 1.0.0 is also published and the website is at `https://khanblair.github.io/nudge/`. Next: install it on the phone (T0.3, T3.4), then quality (T5).
+Version 1.0.1 is published. Backup (1.1.0) and phone calendar (1.2.0) are built on `feat/backup-calendar`, not merged or released, and not tried on a device. Next: try them on the phone, then release. The website still says there is no backup; change it with the release.
 
 ## Phase status
 | Phase | Status |
@@ -28,7 +28,7 @@ Build order stages 1 to 6 are on `main`. Version 1.0.1, with one APK per process
 | 4 Ideas and AI | In progress |
 | 5 Release v1 | Not started |
 | 6 Backup | In progress |
-| 7 Phone calendar | Not started |
+| 7 Phone calendar | In progress |
 
 ## Tasks
 Task text is in [build-plan.md](build-plan.md). Owners are a default.
@@ -80,13 +80,12 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | T5.4 | Agent | In progress | 1.0.0 published; not yet installed on the phone |
 | T6.1 | Agent | In progress | Built; export and import round trip passes on a real database in tests; not tried on a device |
 | T6.2 | Agent | In progress | Built; folder access after a restart not tried on a device |
-| T7.1 | Agent | Not started | After v1 |
-| T7.2 | Agent | Not started | After v1 |
+| T7.1 | Agent | In progress | Built; no event has been written to a real calendar |
+| T7.2 | Agent | In progress | Unit tests show only titles are sent; needs a real key and calendar |
 
 ## Decisions log
 | Date | Decision | Reason | Docs |
 | --- | --- | --- | --- |
-| 2026-12-27 | Per-platform streaks pass at 80% each; the headline shows the longest | Default, not confirmed | scope |
 | 2026-12-27 | Default models `deepseek-v4-pro`; goals both, styles honest and casual | Checked against the providers; default | architecture |
 | 2026-12-27 | Cloud builds are started by the owner, or on request | Owner | development |
 | 2026-12-27 | Website lives in `site/`, deployed by GitHub Actions; screens come from the design board | Owner: use existing images. `docs/` must not be published | development |
@@ -94,6 +93,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Releases ship arm64, armv7 and universal APKs, with compressed libraries and no x86 | Owner: the 105 MB file was too heavy | development |
 | 2026-12-28 | A backup is a new file each time; only the file this install wrote is removed | Android may not truncate on overwrite, and a reinstall must not replace a good backup | architecture |
 | 2026-12-28 | The AI address does not travel in a backup | A crafted file must not point the key field at another host | security |
+| 2026-12-28 | Turning the calendar off keeps its slot events | Nothing in your calendar is deleted without asking | scope |
 
 ## Open questions
 | No. | Question | Owner | Date | Status |
@@ -119,11 +119,11 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Agent | Home, tabs, logging, idea card, "Posted?" on the emulator | Owner review, then stage 3 reminders |
 | 2026-12-27 | Agent | Reminders, snooze, icon shortcuts, Calendar, Stats | APK on the phone, then Ideas |
 | 2026-12-27 | Agent | Stages 5 and 6: Ideas, AI, share-in, update check, Settings, appearance, week start | APK on the phone; a real AI key |
+| 2026-12-28 | Agent | Backup and phone calendar built, with tests; no device check | Try on the phone, then release 1.1.0 and 1.2.0 |
 
 ## File changes log
 | Date | Change |
 | --- | --- |
-| 2026-12-27 | Setup: a typed niche now enables Next and is added; checked with `npx expo run:android` |
 | 2026-12-27 | Added `(tabs)/`, Home, logging and idea features; removed `src/app/index.tsx` |
 | 2026-12-27 | Added platform logos and `domain/limits.ts` with its test |
 | 2026-12-27 | Added `features/reminders`, `calendar`, `stats`, the reminder planner and `expo-quick-actions` |
@@ -131,11 +131,11 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Added `eas.json`; linked the EAS project in `app.json` |
 | 2026-12-27 | Added `site/` and the pages and release workflows |
 | 2026-12-27 | Added the ABI split plugin and APK naming script; site lists the three files |
+| 2026-12-28 | Added backup, calendar, files and slots modules, `events.tsx`, two Settings pages |
 
 ## Doc changes log
 | Date | Change |
 | --- | --- |
-| 2026-12-27 | Added the intro to F1, T1.7 and the UI rules |
 | 2026-12-27 | Development: run with `npx expo run:android` |
 | 2026-12-27 | Plan reordered to the design; structure, registry, architecture, tokens and code rules match the Home build |
 | 2026-12-27 | Structure, registry and architecture match reminders, calendar and stats |
@@ -143,6 +143,7 @@ Task text is in [build-plan.md](build-plan.md). Owners are a default.
 | 2026-12-27 | Development: build profiles and who starts builds |
 | 2026-12-27 | Structure and development cover the website |
 | 2026-12-27 | Development: release workflow. Security: CI secret, library permissions |
+| 2026-12-28 | Scope, plan, architecture, security, structure and registry cover backup and calendar |
 
 ## Notes for later
 - Learn from which ideas get used and favour that style.

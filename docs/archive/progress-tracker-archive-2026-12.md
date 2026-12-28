@@ -31,3 +31,6 @@
 | 2026-12-27 | Added the app: `src/`, `assets/`, config |
 | 2026-12-27 | Every reminder button opens the app; Ideas tap and shortcut open Home until Ideas exists | Default, not confirmed | architecture |
 | 2026-12-27 | Shared text is added to the unfinished new idea; "Posted?" lives in the tabs layout | Default: nothing typed is lost; one place to ask | architecture |
+| 2026-12-27 | Per-platform streaks pass at 80% each; the headline shows the longest | Default, not confirmed | scope |
+| 2026-12-27 | Setup: a typed niche now enables Next and is added; checked with `npx expo run:android` |
+| 2026-12-27 | Added the intro to F1, T1.7 and the UI rules |

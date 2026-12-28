@@ -30,7 +30,7 @@ Check this file first. A new library needs: a clear need, recent releases and an
 | Icons | @fortawesome/free-brands-svg-icons | 7 | Platform logos, drawn with react-native-svg | Has all six; icons CC BY 4.0, code MIT |
 | Font | expo-font, @expo-google-fonts/* (bricolage-grotesque, inter, dm-sans, manrope, nunito, space-grotesk, lora, atkinson-hyperlegible, jetbrains-mono) | 58, 0.4 | User-chosen fonts | Bundled, offline |
 | Backup | expo-file-system | 58 | Folder access, backup and import files | Official; its pickers replace expo-document-picker |
-| Later | expo-calendar | 58 | Phone calendar | Official |
+| Calendar | expo-calendar | 58 | Phone calendar | Official; use the default export, not `expo-calendar/legacy` |
 | Test | jest, jest-expo, @testing-library/react-native | 29 or 30, 58, 14 | Tests | Expo preset |
 | Lint | eslint, eslint-config-expo | 8.10 or later, 58 | Lint | Expo preset |
 
