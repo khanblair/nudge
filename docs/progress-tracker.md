@@ -16,7 +16,7 @@ At the end of each session that changed code or docs:
 `Not started`, `In progress`, `In review`, `Blocked` (reason in open questions), `Done` (the "done when" passes).
 
 ## Current phase
-Releasing 1.1.0: backup and phone calendar. Nothing new in it has been tried on a device. The website changes after the release is published.
+Releasing 1.1.1: backup and phone calendar. The `v1.1.0` build stopped before publishing because its universal APK still held `x86` libraries, so that tag has no release. Nothing new has been tried on a device. The website changes after the release is published.
 
 ## Phase status
 | Phase | Status |

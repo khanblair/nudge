@@ -18,7 +18,7 @@ A stage also builds whatever it needs from a later one, and the task stays open 
 | 5 | Ideas and AI | Ideas | T4.2, T4.4 to T4.11 |
 | 6 | Settings and appearance | Settings | T1.5, T1.6, T4.12 |
 | 7 | Quality and release | All | T0.5 to T0.8, T5.1 to T5.4 |
-| 1.1.0 | Backup and phone calendar | 11.1 to 11.10 | T6.x, T7.x |
+| 1.1.1 | Backup and phone calendar | 11.1 to 11.10 | T6.x, T7.x |
 
 ## Milestones
 
