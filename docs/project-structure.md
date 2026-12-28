@@ -38,6 +38,7 @@ src/app/                       Screens (expo-router)
   (tabs)/ideas.tsx             AI, saved and pack ideas
   (tabs)/settings/             Settings list and its pages, in a stack inside the tab
   idea.tsx, one-idea.tsx       Edit or new idea; one thought, a card per platform
+  events.tsx                   Pick coming events, one idea for each
 src/components/ui/             Shared primitives
   button.tsx, card.tsx, chip.tsx, switch.tsx  Actions, grouped list, niche chip, switch
   number-stepper.tsx, wheel-picker.tsx  Targets; time and date wheel
@@ -88,18 +89,19 @@ src/features/stats/
 src/features/settings/
   screen.tsx, rows.tsx, save.ts  Page shell, rows, failed-write alert
   platform-editor.tsx, preview.tsx  Order and targets; live appearance sample
-  update-check.ts              Check for a newer release
+  update-check.ts, backup-actions.ts  Newer release; backup, export and import
+src/features/phone-calendar/
+  slot-sheet.tsx, use-calendar-access.ts  Add a slot; permission state
 src/features/use-app-open.ts   Idea refill and update check on open
 src/domain/
   setup.ts, week.ts, pace.ts, streak.ts, day.ts, ideas.ts  Pure rules
   limits.ts                    Post length per platform, counted the X way for X
-  setup.test.ts, progress.test.ts, ideas.test.ts, limits.test.ts  Their tests
+  *.test.ts                    Each module's tests, beside it
   plan.ts, snooze.ts           Reminder plan and snooze times
   calendar.ts, search.ts       Month grid and marks; search and link names
-  plan.test.ts, calendar.test.ts  Their tests
   ai.ts, blanks.ts             Prompts, reply checks, errors; fill-in blanks
+  backup.ts, slots.ts          Backup format and checks; slot times and events
   appearance.ts, preferences.ts, version.ts  Choices and their parsing
-  ai.test.ts, week.test.ts, preferences.test.ts  Their tests
 src/data/
   db.ts                        Opens the database, runs migrations
   changes.ts                   Data version counter for the UI
@@ -108,6 +110,8 @@ src/data/
   reminders-repo.ts            Times, switches, snooze, handled taps
   ai-repo.ts, appearance-repo.ts, preferences-repo.ts  AI, look and posting settings
   drafts-repo.ts, updates-repo.ts, week-repo.ts  Unsaved text, releases, week start
+  backup-repo.ts, backup-repo.test.ts  Read and replace every table; folder state
+  slots-repo.ts                Posting slots and the calendar switch
 src/services/
   notifications.ts             Permission, channel, buttons, scheduling
   notification-responses.ts    Taps on a reminder
@@ -116,7 +120,8 @@ src/services/
   haptics.ts                   Vibration on log
   ai.ts, secrets.ts, updates.ts  Chat request, key storage, latest release
   updates.test.ts              Version and release checks
-  backup.ts, calendar.ts       (Phase 6 and 7, planned)
+  files.ts                     Folder and file pickers, new backup files
+  calendar.ts                  Calendar permission, weekly events, coming events
 src/content/idea-pack.json     48 shipped templates
 src/theme/palettes.ts          Ten palettes
 src/theme/tokens.ts            Type scale, spacing, fixed sizes

@@ -29,8 +29,8 @@ Check this file first. A new library needs: a clear need, recent releases and an
 | Icons | react-native-svg | 15 | Needed by icons | Expo supported |
 | Icons | @fortawesome/free-brands-svg-icons | 7 | Platform logos, drawn with react-native-svg | Has all six; icons CC BY 4.0, code MIT |
 | Font | expo-font, @expo-google-fonts/* (bricolage-grotesque, inter, dm-sans, manrope, nunito, space-grotesk, lora, atkinson-hyperlegible, jetbrains-mono) | 58, 0.4 | User-chosen fonts | Bundled, offline |
-| Later | expo-file-system, expo-document-picker | 58 | Backup and import | Official |
-| Later | expo-calendar | 58 | Phone calendar | Official |
+| Backup | expo-file-system | 58 | Folder access, backup and import files | Official; its pickers replace expo-document-picker |
+| Calendar | expo-calendar | 58 | Phone calendar | Official; use the default export, not `expo-calendar/legacy` |
 | Test | jest, jest-expo, @testing-library/react-native | 29 or 30, 58, 14 | Tests | Expo preset |
 | Lint | eslint, eslint-config-expo | 8.10 or later, 58 | Lint | Expo preset |
 
@@ -46,6 +46,7 @@ Packages the Expo template and these libraries require (for example navigation p
 | expo-share-intent | Keep `disableIOS: true` in `app.json`; without an `ios` section prebuild fails | Using it in Expo Go |
 | @expo-google-fonts/* | Import one weight by its path, such as `inter/400Regular` | Importing the package root, which bundles every weight |
 | zod | `safeParse` outside data | Casting with `as` |
+| expo-file-system | Write a new file, then delete the old one | Overwriting a picked file; Android may keep the old tail |
 | date-fns | Pass `weekStartsOn` from settings | UTC dates for local days |
 | expo-calendar | Test in a development build | Expecting it in Expo Go |
 

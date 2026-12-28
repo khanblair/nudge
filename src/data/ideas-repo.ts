@@ -237,17 +237,23 @@ export function showAnother() {
   dataChanged();
 }
 
-/** A card from "One idea" gets a row when it is used, so "Posted?" can name it. */
-export function createAiCard(platformId: PlatformId, format: string, hook: string, caption: string): number {
+/** A generated idea that was shown but not stored gets its row when it is first kept or used. */
+export function createAiRow(platformId: PlatformId, idea: AiIdea): number {
   const id = getDb().runSync(
     `INSERT INTO ideas (platform_id, source, status, hook, format, caption, hashtags, effort, created_at)
-     VALUES (?, 'ai', 'queued', ?, ?, ?, '', 'quick', ?)`,
+     VALUES (?, 'ai', 'queued', ?, ?, ?, ?, ?, ?)`,
     platformId,
-    hook,
-    format,
-    caption,
+    idea.hook,
+    idea.format,
+    idea.caption,
+    idea.hashtags,
+    idea.effort,
     new Date().toISOString(),
   ).lastInsertRowId;
   dataChanged();
   return id;
 }
+
+/** A card from "One idea" gets a row when it is used, so "Posted?" can name it. */
+export const createAiCard = (platformId: PlatformId, format: string, hook: string, caption: string): number =>
+  createAiRow(platformId, { format, hook, caption, hashtags: '', effort: 'quick' });

@@ -1,5 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
-import { Bookmark, BookmarkCheck, Layers, Plus, Sparkles, Trash2 } from 'lucide-react-native';
+import { Bookmark, BookmarkCheck, CalendarDays, Layers, Plus, Sparkles, Trash2 } from 'lucide-react-native';
 import { useCallback, useState } from 'react';
 import { FlatList, Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -18,6 +18,7 @@ import {
   toggleSaved,
   type StoredIdea,
 } from '@/data/ideas-repo';
+import { getCalendarOn } from '@/data/slots-repo';
 import { platformName, type PlatformId } from '@/domain/setup';
 import { AiBanner } from '@/features/ideas/ai-banner';
 import { IconButton, IdeaCard } from '@/features/ideas/idea-card';
@@ -117,6 +118,7 @@ export default function Ideas() {
   const styles = useStyles(makeStyles);
   const insets = useSafeAreaInsets();
   const data = useQuery(loadIdeas);
+  const calendarOn = useQuery(getCalendarOn);
   const [tab, setTab] = useState<Tab>('ai');
   const [platform, setPlatform] = useState<PlatformId | null>(null);
   const [query, setQuery] = useState('');
@@ -160,6 +162,7 @@ export default function Ideas() {
         <Text accessibilityRole="header" style={[type.largeTitle, styles.flex, { color: colors.text }]}>
           Ideas
         </Text>
+        {calendarOn && headerButton('Ideas from your calendar', CalendarDays, () => router.push('/events'))}
         {headerButton('One idea for all platforms', Layers, () => router.push('/one-idea'))}
         {headerButton('Add an idea', Plus, () => setAdding(true))}
       </View>

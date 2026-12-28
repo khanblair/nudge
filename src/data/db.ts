@@ -51,6 +51,13 @@ const MIGRATIONS = [
      opened_at TEXT NOT NULL
    );`,
   `CREATE TABLE drafts (key TEXT PRIMARY KEY NOT NULL, text TEXT NOT NULL, updated_at TEXT NOT NULL);`,
+  `CREATE TABLE slots (
+     id INTEGER PRIMARY KEY AUTOINCREMENT,
+     platform_id TEXT NOT NULL,
+     weekday INTEGER NOT NULL,
+     time TEXT NOT NULL,
+     event_id TEXT NOT NULL
+   );`,
 ];
 
 let database: SQLiteDatabase | null = null;

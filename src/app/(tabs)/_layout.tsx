@@ -5,6 +5,7 @@ import { TabBar } from '@/components/ui/tab-bar';
 import { isIntroSeen, isSetupDone } from '@/data/setup-repo';
 import { PostedPrompt } from '@/features/ideas/posted-prompt';
 import { useReminders } from '@/features/reminders/use-reminders';
+import { useAutoBackup } from '@/features/settings/backup-actions';
 import { useAppOpen } from '@/features/use-app-open';
 import { useTheme } from '@/theme/use-theme';
 
@@ -13,6 +14,7 @@ export default function TabsLayout() {
   const { colors } = useTheme();
   useReminders();
   useAppOpen();
+  useAutoBackup();
   if (!isSetupDone()) return <Redirect href={isIntroSeen() ? '/setup' : '/intro'} />;
   return (
     <>

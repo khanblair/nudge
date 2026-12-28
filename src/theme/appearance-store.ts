@@ -27,6 +27,15 @@ export async function setAppearance(patch: Partial<Appearance>) {
 
 export const resetAppearance = () => setAppearance(DEFAULT_APPEARANCE);
 
+/** Reads the stored choices again, after an import replaced them. */
+export async function reloadAppearance() {
+  const next = readAppearance();
+  // A font that fails to load leaves the phone font, which is still readable.
+  await loadFonts(next.appFont, next.titleFont).catch((error) => console.warn('Fonts not loaded', error));
+  current = next;
+  listeners.forEach((listener) => listener());
+}
+
 function subscribe(listener: () => void) {
   listeners.add(listener);
   return () => {

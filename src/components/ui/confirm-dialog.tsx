@@ -8,12 +8,14 @@ type Props = {
   body: string;
   cancel: string;
   confirm: string;
+  /** For a choice that removes something. */
+  danger?: boolean;
   onCancel: () => void;
   onConfirm: () => void;
 };
 
 /** Centred alert with two choices, frame 3.5. */
-export function ConfirmDialog({ title, body, cancel, confirm, onCancel, onConfirm }: Props) {
+export function ConfirmDialog({ title, body, cancel, confirm, danger, onCancel, onConfirm }: Props) {
   const { colors, font, type } = useTheme();
   const styles = useStyles(makeStyles);
   const choice = (label: string, onPress: () => void, strong: boolean) => (
@@ -25,7 +27,9 @@ export function ConfirmDialog({ title, body, cancel, confirm, onCancel, onConfir
         strong && { borderLeftWidth: 1, borderColor: colors.line },
         pressed && { backgroundColor: colors.accentSoft },
       ]}>
-      <Text style={[type.body, { color: colors.accent }, strong && { ...font.semibold }]}>{label}</Text>
+      <Text style={[type.body, { color: strong && danger ? colors.danger : colors.accent }, strong && { ...font.semibold }]}>
+        {label}
+      </Text>
     </Pressable>
   );
   return (

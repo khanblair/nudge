@@ -3,7 +3,7 @@
     "name": "Nudge",
     "slug": "nudge",
     "owner": "khanblair",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "orientation": "portrait",
     "scheme": "nudge",
     "userInterfaceStyle": "automatic",
@@ -50,6 +50,7 @@
         }
       ],
       "expo-secure-store",
+      "expo-calendar",
       [
         "expo-share-intent",
         {

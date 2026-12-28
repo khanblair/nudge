@@ -8,11 +8,13 @@ import {
   AiError,
   cardsPrompt,
   eachBatch,
+  eventsPrompt,
   hostOf,
   ideasPrompt,
   improvePrompt,
   NOT_SENT,
   parseCards,
+  parseEventIdeas,
   parseIdeas,
   parseRewrite,
   REFILL_BELOW,
@@ -57,6 +59,11 @@ export async function testConnection(config: AiConfig, key: string): Promise<num
 export async function makeCards(thought: string) {
   const platforms = getPlatforms().filter((p) => p.enabled).map((p) => p.id);
   return parseCards(await ask(() => cardsPrompt(context(), thought, platforms)), platforms);
+}
+
+export async function makeEventIdeas(titles: string[]) {
+  const platforms = getPlatforms().filter((p) => p.enabled).map((p) => p.id);
+  return parseEventIdeas(await ask(() => eventsPrompt(context(), titles, platforms)), titles.length, platforms);
 }
 
 export async function improve(text: string, platformId: PlatformId | null) {
