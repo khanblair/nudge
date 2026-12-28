@@ -50,6 +50,7 @@
         }
       ],
       "expo-secure-store",
+      "expo-calendar",
       [
         "expo-share-intent",
         {
